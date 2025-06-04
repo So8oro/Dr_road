@@ -1,0 +1,62 @@
+cmake_minimum_required(VERSION 3.5)
+
+project(Dr_road VERSION 0.1 LANGUAGES CXX)
+
+set(CMAKE_INCLUDE_CURRENT_DIR ON)
+
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# ? ÇÑ ¹ø¸¸ ¼±¾ð, ÇÊ¿äÇÑ ¸ðµç ¸ðµâ ÇÔ²²
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets SerialPort)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets SerialPort)
+
+set(PROJECT_SOURCES
+    main.cpp
+    mainwindow.cpp
+    mainwindow.h
+    mainwindow.ui
+    gps_handler.cpp
+    gps_handler.h
+    camera_handler.cpp
+    camera_handler.h
+)
+
+if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
+    qt_add_executable(Dr_road
+        MANUAL_FINALIZATION
+        ${PROJECT_SOURCES}
+    )
+else()
+    if(ANDROID)
+        add_library(Dr_road SHARED
+            ${PROJECT_SOURCES}
+        )
+    else()
+        add_executable(Dr_road
+            ${PROJECT_SOURCES}
+        )
+    endif()
+endif()
+
+# ? ¿©±â¼­¸¸ ÇÊ¿äÇÑ ¸ðµâ ¸µÅ©
+target_link_libraries(Dr_road PRIVATE
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::SerialPort
+)
+
+set_target_properties(Dr_road PROPERTIES
+    MACOSX_BUNDLE_GUI_IDENTIFIER my.example.com
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
+
+if(QT_VERSION_MAJOR EQUAL 6)
+    qt_finalize_executable(Dr_road)
+endif()
