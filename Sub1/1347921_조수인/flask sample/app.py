@@ -7,7 +7,7 @@ from flask import Flask, render_template, request
 app = Flask(__name__)
 
 # --- API 키 설정 (환경 변수에서 가져오기) ---
-WEATHER_SERVICE_KEY = os.environ.get('WEATHER_SERVICE_KEY', 'HsSjDB6z8fupqayxGp+GGFNtT03vyMlnfYz8f3589IO+2xs5xmj3eeu4aJWfCLnOkrfoK0bF9S+sMcoPNIW/6g==')
+WEATHER_SERVICE_KEY = os.environ.get('WEATHER_SERVICE_KEY', 'l+0hns3/LaeUN5/VtwfZHta+20dGkCoKoGk/JLjM5nlqhulsnkmqbwZZLrDFR1yyNweq9+LHyB9gTO/to3V+qA==')
 
 # --- 날짜 및 시간 관련 함수 ---
 def get_current_date_string():
