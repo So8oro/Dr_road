@@ -26,13 +26,13 @@ public class Carline {
     private Long sectionId;
 
     @Column(nullable = false)
-    private BigDecimal x;
+    private Double x;
 
     @Column(nullable = false)
-    private BigDecimal y;
+    private Double y;
 
     @Column(name = "dmg_perc", nullable = false)
-    private int dmgPerc;
+    private Double dmgPerc;
 
     @Setter
     @Column(nullable = false)
