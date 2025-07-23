@@ -12,14 +12,13 @@ import org.springframework.http.HttpStatus;
 @Builder
 public class ApiResponse<T> {
 
-    private Boolean success;
     private Integer code;
     private String message;
     private T data;
 
+
     public static <T> ApiResponse<T> success(HttpStatus httpStatus, String message, T data) {
         return ApiResponse.<T>builder()
-                .success(true)
                 .code(httpStatus.value())
                 .message(message)
                 .data(data)
