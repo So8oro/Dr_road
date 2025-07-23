@@ -1,4 +1,4 @@
-package com.ssafy.carline.global;
+package com.ssafy.carline.global.common;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,7 +25,7 @@ public class ApiResponse<T> {
                 .data(data)
                 .build();
     }
-    public static ApiResponse success(HttpStatus httpStatus, String message) {
+    public static <T> ApiResponse<T> success(HttpStatus httpStatus, String message) {
         return success(httpStatus, message, null);
     }
 
