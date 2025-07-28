@@ -14,16 +14,26 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # ? ÇÑ ¹ø¸¸ ¼±¾ð, ÇÊ¿äÇÑ ¸ðµç ¸ðµâ ÇÔ²²
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets SerialPort)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets SerialPort)
+find_package(OpenCV REQUIRED)
 
 set(PROJECT_SOURCES
     main.cpp
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    form.ui
     gps_handler.cpp
     gps_handler.h
     camera_handler.cpp
     camera_handler.h
+    magnetometer_handler.cpp
+    magnetometer_handler.h
+    gps.h
+    com.h
+    mag_module.cpp
+    mag_module.h
+    i2c_helper.cpp
+    i2c_helper.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -47,6 +57,7 @@ endif()
 target_link_libraries(Dr_road PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::SerialPort
+    ${OpenCV_LIBS}
 )
 
 set_target_properties(Dr_road PROPERTIES

@@ -1,31 +1,18 @@
+#ifndef GPS_THREAD_H
+#define GPS_THREAD_H
 
-#pragma once
+#include <QThread>
+#include <QString>
 
-#include <QObject>
-#include <QSerialPort>
-#include <QTimer>
-
-class GPSHandler : public QObject {
+// ±âÁ¸ gps.h ±¸Á¶Ã¼¸¦ Á÷Á¢ ¾²°Å³ª ¿©±â¼­ ÀçÁ¤ÀÇ °¡´É
+class GpsThread : public QThread
+{
     Q_OBJECT
 public:
-    explicit GPSHandler(QObject *parent = nullptr); //generator
-    ~GPSHandler();
-
-    void start(const QString &portName);    //open serial port
-    void stop();    //close serialport
+    void run() override;
 
 signals:
-    void newGPSData(QString latitude, QString longitude);   //extract lat,long
-    //if connect to GUI, can show QLabel, QTextEdit
-
-private slots:
-    void readSerial(); //if receive, called.
-
-private:
-    QSerialPort *serial;    //serialport instance
-    QByteArray buffer;      //received raw data buffer
-
-    void parseGPSLine(const QString &line);     //string parsing, such as $GNRMC,$GPRMC
-    void resetBuffer(char *buf, int len);
-    QString extractField(const QStringList &tokens, int index);
+    void gpsUpdated(QString utc, QString lat, QString lon);
 };
+
+#endif // GPS_THREAD_H
