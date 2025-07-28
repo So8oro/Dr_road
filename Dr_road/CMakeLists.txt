@@ -15,13 +15,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets SerialPort)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets SerialPort)
 find_package(OpenCV REQUIRED)
+find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
+
+include_directories(${Python3_INCLUDE_DIRS})
+link_directories(${Python3_LIBRARY_DIRS}) # º¸Åë ÇÊ¿ä ¾øÀ½
+
 
 set(PROJECT_SOURCES
     main.cpp
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
-    form.ui
     gps_handler.cpp
     gps_handler.h
     camera_handler.cpp
@@ -34,6 +38,7 @@ set(PROJECT_SOURCES
     mag_module.h
     i2c_helper.cpp
     i2c_helper.h
+    python_wrapper.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -58,6 +63,7 @@ target_link_libraries(Dr_road PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::SerialPort
     ${OpenCV_LIBS}
+    ${Python3_LIBRARIES}
 )
 
 set_target_properties(Dr_road PROPERTIES
