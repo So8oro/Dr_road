@@ -19,11 +19,12 @@ public:
     ~MainWindow();
 
 private slots:
-    void updateFrame();  // Ä«¸Þ¶ó ÇÁ·¹ÀÓ ¾÷µ¥ÀÌÆ®¿ë ½½·Ô
+    //void updateFrame();  // Ä«¸Þ¶ó ÇÁ·¹ÀÓ ¾÷µ¥ÀÌÆ®¿ë ½½·Ô
+    void onDefectDetected(const QImage &img);
+    void onFrameReady(const QImage &img);
 
 private:
     Ui::MainWindow *ui;
-    cv::VideoCapture cap;
     QTimer *timer;
 };
 

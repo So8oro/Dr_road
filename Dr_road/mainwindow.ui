@@ -42,7 +42,7 @@
           <item row="0" column="0">
            <layout class="QVBoxLayout" name="verticalLayout_2" stretch="5">
             <item>
-             <layout class="QHBoxLayout" name="videostat" stretch="5,1">
+             <layout class="QHBoxLayout" name="videostat" stretch="4,2">
               <item>
                <widget class="QLabel" name="label_camera">
                 <property name="sizePolicy">
@@ -63,7 +63,10 @@
                </widget>
               </item>
               <item>
-               <layout class="QVBoxLayout" name="stat">
+               <layout class="QVBoxLayout" name="stat" stretch="0,2,2,14">
+                <property name="spacing">
+                 <number>20</number>
+                </property>
                 <item>
                  <layout class="QHBoxLayout" name="long_2">
                   <item>
@@ -73,6 +76,12 @@
                       <horstretch>0</horstretch>
                       <verstretch>0</verstretch>
                      </sizepolicy>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>284</width>
+                      <height>16777215</height>
+                     </size>
                     </property>
                     <property name="text">
                      <string>long</string>
@@ -84,6 +93,12 @@
                   </item>
                   <item>
                    <widget class="QLabel" name="label_3">
+                    <property name="maximumSize">
+                     <size>
+                      <width>20</width>
+                      <height>17</height>
+                     </size>
+                    </property>
                     <property name="text">
                      <string>val</string>
                     </property>
@@ -167,7 +182,7 @@
                  </layout>
                 </item>
                 <item>
-                 <widget class="QLabel" name="img">
+                 <widget class="QLabel" name="label_defect">
                   <property name="sizePolicy">
                    <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                     <horstretch>0</horstretch>
@@ -197,6 +212,16 @@
          <attribute name="title">
           <string>Tab 2</string>
          </attribute>
+         <widget class="QPlainTextEdit" name="plainTextEdit">
+          <property name="geometry">
+           <rect>
+            <x>30</x>
+            <y>20</y>
+            <width>901</width>
+            <height>501</height>
+           </rect>
+          </property>
+         </widget>
         </widget>
        </widget>
       </item>

@@ -39,6 +39,7 @@ set(PROJECT_SOURCES
     i2c_helper.cpp
     i2c_helper.h
     python_wrapper.h
+    detect.py
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
