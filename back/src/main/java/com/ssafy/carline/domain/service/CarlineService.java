@@ -1,10 +1,12 @@
 package com.ssafy.carline.domain.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ssafy.carline.domain.dto.request.AddressDto;
 import com.ssafy.carline.domain.dto.request.BoxDto;
+import com.ssafy.carline.domain.dto.request.CarlineSaveDto;
 import com.ssafy.carline.domain.dto.request.EmbedRequestDto;
-import com.ssafy.carline.domain.repository.CarlineRepository;
-import com.ssafy.carline.global.util.SectorUtils;
 import com.ssafy.carline.global.util.CoordUtils;
+import com.ssafy.carline.global.util.SectorUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -19,9 +21,10 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class CarlineService {
 
-    private final CarlineRepository carlineRepository;
     private final RedisTemplate<String, String> redisTemplate;
     private final S3Service s3Service;
+    private final ObjectMapper objectMapper;
+    private final KakaoApi kakaoApi;
 
     public void receiveCarline(MultipartFile img, EmbedRequestDto requestDto) throws IOException {
 
@@ -42,6 +45,7 @@ public class CarlineService {
 
             // 캐시 키 (DB + 신규 포함 전체 차선 조회/중복 검증용)
             String cacheKey = SectorUtils.getSectorKey(centerLat, centerLon);
+            Long sectorId = SectorUtils.sectorKeyToId(cacheKey);
 
             // 신규 데이터 적재 후보 키
             String newKey = cacheKey.replace("sector:", "sector:new:");
@@ -53,9 +57,6 @@ public class CarlineService {
 
             boolean duplicated = false;
             duplicated = isDuplicated(centerLat, centerLon, cachePoints, duplicated);
-            if (!duplicated) {
-                duplicated = isDuplicated(centerLat, centerLon, newPoints, duplicated);
-            }
 
             // 신규일 경우만 두 키 모두에 저장
             if (!duplicated) {
@@ -64,7 +65,15 @@ public class CarlineService {
                 log.info("[S3 업로드 성공] 이미지 URL: {}", imageUrl);
 
                 redisTemplate.opsForSet().add(cacheKey, centerLat + "," + centerLon); // 캐시용
-                redisTemplate.opsForSet().add(newKey, centerLat + "," + centerLon);   // 신규 적재 후보
+
+                // 실제 차선 중심 좌표로 행정동 추출!
+                AddressDto addressDto = kakaoApi.getAddress(centerLat, centerLon);
+
+                String json = objectMapper.writeValueAsString(
+                        CarlineSaveDto.toDto(sectorId, box.category(), centerLat, centerLon, requestDto.dmgPerc(), addressDto)
+                );
+
+                redisTemplate.opsForSet().add(newKey, json);
                 log.info("[Redis 저장 완료] cacheKey={}, newKey={}", cacheKey, newKey);
             }
         }
@@ -89,5 +98,4 @@ public class CarlineService {
         double dLon = lon1 - lon2;
         return (dLat * dLat + dLon * dLon) <= (range * range);
     }
-
 }
