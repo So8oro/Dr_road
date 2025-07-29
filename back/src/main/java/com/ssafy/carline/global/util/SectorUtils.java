@@ -36,7 +36,7 @@ public class SectorUtils {
         double lon = Double.parseDouble(split[2]);
         int row = (int) ((lat - MIN_LATITUDE) / SECTOR_SIZE);
         int col = (int) ((lon - MIN_LONGITUDE) / SECTOR_SIZE);
-        return row * COL_COUNT + col;
+        return (long) row * COL_COUNT + col;
     }
 
 }
