@@ -39,10 +39,40 @@
           <string>Tab 1</string>
          </attribute>
          <layout class="QGridLayout" name="gridLayout_2">
-          <item row="0" column="0">
-           <layout class="QVBoxLayout" name="verticalLayout_2" stretch="5">
+          <item row="2" column="0">
+           <layout class="QHBoxLayout" name="clock_layout" stretch="1,1">
+            <property name="spacing">
+             <number>1</number>
+            </property>
+            <property name="leftMargin">
+             <number>50</number>
+            </property>
+            <property name="rightMargin">
+             <number>700</number>
+            </property>
             <item>
-             <layout class="QHBoxLayout" name="videostat" stretch="4,2">
+             <widget class="QLabel" name="label_date">
+              <property name="text">
+               <string>TextLabel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_time">
+              <property name="text">
+               <string>TextLabel</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item row="13" column="0">
+           <layout class="QVBoxLayout" name="verticalLayout_2" stretch="5,0">
+            <item>
+             <layout class="QHBoxLayout" name="videostat" stretch="0,4,2">
+              <item>
+               <layout class="QHBoxLayout" name="horizontalLayout"/>
+              </item>
               <item>
                <widget class="QLabel" name="label_camera">
                 <property name="sizePolicy">
@@ -63,56 +93,32 @@
                </widget>
               </item>
               <item>
-               <layout class="QVBoxLayout" name="stat" stretch="0,2,2,14">
+               <layout class="QVBoxLayout" name="stat" stretch="1,1,1,10">
                 <property name="spacing">
-                 <number>20</number>
+                 <number>15</number>
                 </property>
                 <item>
-                 <layout class="QHBoxLayout" name="long_2">
+                 <layout class="QHBoxLayout" name="long_2" stretch="2,2">
                   <item>
-                   <widget class="QLabel" name="label_2">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>284</width>
-                      <height>16777215</height>
-                     </size>
-                    </property>
+                   <widget class="QLabel" name="name_lat">
                     <property name="text">
-                     <string>long</string>
-                    </property>
-                    <property name="scaledContents">
-                     <bool>true</bool>
+                     <string>Latitude</string>
                     </property>
                    </widget>
                   </item>
                   <item>
-                   <widget class="QLabel" name="label_3">
-                    <property name="maximumSize">
-                     <size>
-                      <width>20</width>
-                      <height>17</height>
-                     </size>
-                    </property>
+                   <widget class="QLabel" name="label_lat">
                     <property name="text">
                      <string>val</string>
-                    </property>
-                    <property name="scaledContents">
-                     <bool>true</bool>
                     </property>
                    </widget>
                   </item>
                  </layout>
                 </item>
                 <item>
-                 <layout class="QHBoxLayout" name="lat">
+                 <layout class="QHBoxLayout" name="lat" stretch="2,2">
                   <item>
-                   <widget class="QLabel" name="label_4">
+                   <widget class="QLabel" name="name_lon">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                       <horstretch>0</horstretch>
@@ -120,7 +126,7 @@
                      </sizepolicy>
                     </property>
                     <property name="text">
-                     <string>lat</string>
+                     <string>longitude</string>
                     </property>
                     <property name="scaledContents">
                      <bool>true</bool>
@@ -128,7 +134,7 @@
                    </widget>
                   </item>
                   <item>
-                   <widget class="QLabel" name="label_5">
+                   <widget class="QLabel" name="label_lon">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                       <horstretch>0</horstretch>
@@ -146,9 +152,9 @@
                  </layout>
                 </item>
                 <item>
-                 <layout class="QHBoxLayout" name="azi">
+                 <layout class="QHBoxLayout" name="azi" stretch="2,2">
                   <item>
-                   <widget class="QLabel" name="label_6">
+                   <widget class="QLabel" name="name_azi">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                       <horstretch>0</horstretch>
@@ -156,7 +162,7 @@
                      </sizepolicy>
                     </property>
                     <property name="text">
-                     <string>azi</string>
+                     <string>azimuth</string>
                     </property>
                     <property name="scaledContents">
                      <bool>true</bool>
@@ -164,7 +170,7 @@
                    </widget>
                   </item>
                   <item>
-                   <widget class="QLabel" name="label_7">
+                   <widget class="QLabel" name="label_azi">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                       <horstretch>0</horstretch>
@@ -198,9 +204,43 @@
                   <property name="scaledContents">
                    <bool>true</bool>
                   </property>
+                  <property name="margin">
+                   <number>10</number>
+                  </property>
                  </widget>
                 </item>
                </layout>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="connect" stretch="10,5,5">
+              <property name="spacing">
+               <number>2</number>
+              </property>
+              <property name="leftMargin">
+               <number>500</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="name_connect">
+                <property name="text">
+                 <string>connect :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_connect_gps">
+                <property name="text">
+                 <string>TextLabel</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_connect_mpu">
+                <property name="text">
+                 <string>TextLabel</string>
+                </property>
+               </widget>
               </item>
              </layout>
             </item>

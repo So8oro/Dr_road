@@ -6,6 +6,8 @@
 #include <QImage>
 #include <QPixmap>
 #include <opencv2/opencv.hpp>
+#include <QDate>
+#include <QTime>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -22,6 +24,9 @@ private slots:
     //void updateFrame();  // Ä«¸Þ¶ó ÇÁ·¹ÀÓ ¾÷µ¥ÀÌÆ®¿ë ½½·Ô
     void onDefectDetected(const QImage &img);
     void onFrameReady(const QImage &img);
+    void updateDateTime();
+    void onMagStatusChanged(bool connect);
+    void onGpsStatusChanged(bool connect);
 
 private:
     Ui::MainWindow *ui;

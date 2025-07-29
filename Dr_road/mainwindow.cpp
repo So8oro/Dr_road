@@ -1,13 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "camera_handler.h"
-
-void MainWindow::onDefectDetected(const QImage &img) {
-    ui->label_defect->setPixmap(QPixmap::fromImage(img).scaled(
-        ui->label_defect->size(),
-        Qt::KeepAspectRatio,
-        Qt::SmoothTransformation));
-}
+#include "gps_handler.h"
+#include "magnetometer_handler.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -15,15 +10,33 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    // Ä«¸Þ¶ó QLabel ¼³Á¤ (½Ç½Ã°£ ÇÁ·¹ÀÓ)
+    ui->label_camera->setScaledContents(true);
+    ui->label_camera->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+
+    // °áÇÔ ÀÌ¹ÌÁö QLabel ¼³Á¤
+    ui->label_defect->setScaledContents(true);
+    ui->label_camera->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+
+    // Ä«¸Þ¶ó ½º·¹µå »ý¼º ¹× ¿¬°á
     CameraThread *cameraThread = new CameraThread();
+    GpsThread *gpsHandler = new GpsThread();
+    MagThread *magHandler = new MagThread();
+    connect(cameraThread, &CameraThread::frameReady, this, &MainWindow::onFrameReady);
+    connect(cameraThread, &CameraThread::defectDetected, this, &MainWindow::onDefectDetected);
+    connect(gpsHandler, &GpsThread::gpsConnect, this, &MainWindow::onGpsStatusChanged);
+    connect(magHandler, &MagThread::magConnect, this, &MainWindow::onMagStatusChanged);
 
-    connect(cameraThread, &CameraThread::defectDetected,
-            this, &MainWindow::onDefectDetected);
+    cameraThread->start();
+    gpsHandler->start();       // ? ÀÌ ÁÙÀ» Ãß°¡ÇÏ¼¼¿ä (run() ½ÇÇà)
+    magHandler->start();       // ? ÀÚ·Â°èµµ ÇÊ¿äÇÏ¸é ½ÃÀÛ
 
-    connect(cameraThread, &CameraThread::frameReady,
-            this, &MainWindow::onFrameReady);  // ÇÁ·¹ÀÓ ½Ç½Ã°£ Ç¥½Ã¿ë ½½·Ô
 
-    cameraThread->start();  // QThread ½ÇÇà
+    // ½Ã°£ Ç¥½Ã Å¸ÀÌ¸Ó
+    QTimer *timer = new QTimer(this);
+    connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
+    timer->start(1000);  // 1ÃÊ¸¶´Ù °»½Å
+    updateDateTime();     // ÃÊ±â Ç¥½Ã
 }
 
 MainWindow::~MainWindow() {
@@ -31,8 +44,31 @@ MainWindow::~MainWindow() {
 }
 
 void MainWindow::onFrameReady(const QImage &img) {
-    ui->label_camera->setPixmap(QPixmap::fromImage(img).scaled(
-        ui->label_camera->size(),
-        Qt::KeepAspectRatio,
-        Qt::SmoothTransformation));
+    ui->label_camera->setPixmap(QPixmap::fromImage(img));
+}
+
+void MainWindow::onDefectDetected(const QImage &img) {
+    ui->label_defect->setPixmap(QPixmap::fromImage(img));
+}
+
+void MainWindow::updateDateTime() {
+    QDate today = QDate::currentDate();
+    QTime now = QTime::currentTime();
+    ui->label_date->setText(today.toString("yyyy-MM-dd"));
+    ui->label_time->setText(now.toString("hh:mm:ss"));
+}
+void MainWindow::onGpsStatusChanged(bool connected) {
+    if (connected) {
+        ui->label_connect_gps->setText("GPS : ON");
+    } else {
+        ui->label_connect_gps->setText("GPS : OFF");
+    }
+}
+
+void MainWindow::onMagStatusChanged(bool connected) {
+    if (connected) {
+        ui->label_connect_mpu->setText("MAG : ON");
+    } else {
+        ui->label_connect_mpu->setText("MAG : OFF");
+    }
 }

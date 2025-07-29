@@ -2,10 +2,26 @@
 #include "com.h"
 #include "gps.h"  // ±âÁ¸ C Çì´õ ±×´ë·Î »ç¿ë
 
+bool GpsThread::initGps(){
+    int fd = open_port("/dev/ttyACM0");
+
+    if(fd <0){
+        emit gpsConnect(false);
+        return false;
+    }
+    emit gpsConnect(true);
+    return true;
+}
+
 void GpsThread::run()
 {
+
     int fd = open_port("/dev/ttyACM0");
-    if (set_com_config(fd, 115200, 8, 'N', 1) < 0) return;
+       if (set_com_config(fd, 115200, 8, 'N', 1) < 0) {
+           emit gpsConnect(false);
+           return;
+       }
+       emit gpsConnect(true);
 
     char buffer[BUFFER_SIZE];
     while (true)

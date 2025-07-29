@@ -7,7 +7,9 @@ class MagThread : public QThread {
 
 public:
     void run() override;
+    bool initMag();
 
 signals:
     void newMagData(int mx, int my, int mz);
+    void magConnect(bool connected);
 };
