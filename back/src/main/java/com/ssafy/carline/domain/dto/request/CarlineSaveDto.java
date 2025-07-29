@@ -3,6 +3,7 @@ package com.ssafy.carline.domain.dto.request;
 import java.time.LocalDateTime;
 
 public record CarlineSaveDto(
+        Long lineImageId,
         Long sectionId,
         String category,
         Double latitude,
@@ -13,8 +14,9 @@ public record CarlineSaveDto(
         String city,
         String district
 ) {
-    public static CarlineSaveDto toDto(Long sectionId, String category, Double latitude, Double longitude, Double dmgPerc, AddressDto dto) {
+    public static CarlineSaveDto toDto(Long lineImageId, Long sectionId, String category, Double latitude, Double longitude, Double dmgPerc, AddressDto dto) {
         return new CarlineSaveDto(
+                lineImageId,
                 sectionId,
                 category,
                 latitude,

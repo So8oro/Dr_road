@@ -21,6 +21,10 @@ public class Carline {
     @Column(name = "carline_id")
     private Long carlineId;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "line_image_id", nullable = false)
+    private LineImage lineImage;
+
     @Column(name = "section_id", nullable = false)
     private Long sectionId;
 
@@ -63,8 +67,9 @@ public class Carline {
     @Column(nullable = false)
     private String district;
 
-    public static Carline of(Long sectionId, String category, Double latitude, Double longitude, Double dmgPerc, String province, String city, String district) {
+    public static Carline of(LineImage lineImage, Long sectionId, String category, Double latitude, Double longitude, Double dmgPerc, String province, String city, String district) {
         return Carline.builder()
+                .lineImage(lineImage)
                 .sectionId(sectionId)
                 .category(CategoryType.TRAFFIC_LANE)
                 .latitude(latitude)
@@ -75,7 +80,6 @@ public class Carline {
                 .district(district)
                 .isDeleted(false)
                 .isRepaired(false)
-                .foundAt(LocalDateTime.now())
                 .repairedAt(LocalDateTime.now())
                 .build();
     }

@@ -32,7 +32,10 @@ public class LineImage {
     @Column(name = "is_deleted", nullable = false)
     private Boolean isDeleted;
 
-    @OneToOne
-    @JoinColumn(name = "carline_id", nullable = false, unique = true)
-    private Carline carline;
+    public static LineImage of(String imageUrl) {
+        return LineImage.builder()
+                .imageUrl(imageUrl)
+                .isDeleted(false)
+                .build();
+    }
 }

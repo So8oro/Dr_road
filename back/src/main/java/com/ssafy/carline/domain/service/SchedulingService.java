@@ -3,7 +3,9 @@ package com.ssafy.carline.domain.service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssafy.carline.domain.dto.request.CarlineSaveDto;
 import com.ssafy.carline.domain.entity.Carline;
+import com.ssafy.carline.domain.entity.LineImage;
 import com.ssafy.carline.domain.repository.CarlineRepository;
+import com.ssafy.carline.domain.repository.LineImageRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -11,6 +13,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
 import java.util.Set;
 
 @Slf4j(topic = "SchedulingService")
@@ -20,6 +23,7 @@ public class SchedulingService {
 
     private final RedisTemplate<String, String> redisTemplate;
     private final CarlineRepository carlineRepository;
+    private final LineImageRepository lineImageRepository;
     private final ObjectMapper objectMapper;
 
     // 5분마다 실행
@@ -46,17 +50,12 @@ public class SchedulingService {
                     // JSON → DTO 역직렬화
                     CarlineSaveDto dto = objectMapper.readValue(json, CarlineSaveDto.class);
 
-                    // DTO → 엔티티 변환 (필요한 필드 모두 넘겨야 함)
-                    Carline carline = Carline.of(
-                            dto.sectionId(),
-                            dto.category(),
-                            dto.latitude(),
-                            dto.longitude(),
-                            dto.dmgPerc(),
-                            dto.province(),
-                            dto.city(),
-                            dto.district()
-                    );
+                    Optional<LineImage> lineImage = lineImageRepository.findById(dto.lineImageId());
+                    if (lineImage.isEmpty()) {
+                        throw new IllegalArgumentException("에러");
+                    }
+
+                    Carline carline = Carline.of(lineImage.get(), dto.sectionId(), dto.category(), dto.latitude(), dto.longitude(), dto.dmgPerc(), dto.province(), dto.city(), dto.district());
                     carlineRepository.save(carline);
 
                     // 저장 성공한 데이터는 set에서 삭제
