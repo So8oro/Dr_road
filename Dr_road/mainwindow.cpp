@@ -1,3 +1,8 @@
+
+#include <QFile>
+#include <QTextStream>
+#include <QDateTime>
+#include <QDir>
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "camera_handler.h"
@@ -51,6 +56,7 @@ void MainWindow::onFrameReady(const QImage &img) {
 
 void MainWindow::onDefectDetected(const QImage &img) {
     ui->label_defect->setPixmap(QPixmap::fromImage(img));
+    writeLog("Defect detected");
 }
 
 void MainWindow::updateDateTime() {
@@ -62,16 +68,20 @@ void MainWindow::updateDateTime() {
 void MainWindow::onGpsStatusChanged(bool connected) {
     if (connected) {
         ui->label_connect_gps->setText("GPS : ON");
+        writeLog("GPS ON");
     } else {
         ui->label_connect_gps->setText("GPS : OFF");
+        writeLog("GPS OFF");
     }
 }
 
 void MainWindow::onMagStatusChanged(bool connected) {
     if (connected) {
-        ui->label_connect_mpu->setText("MAG : ON");
+        ui->label_connect_mpu->setText("MPU : ON");
+        writeLog("MPU ON");
     } else {
-        ui->label_connect_mpu->setText("MAG : OFF");
+        ui->label_connect_mpu->setText("MPU : OFF");
+        writeLog("MPU OFF");
     }
 }
 void MainWindow::showAzimuth(int Azimuth) {
@@ -86,4 +96,31 @@ void MainWindow::showGpsdata(double latitude, double longitude) {
     if(latitude)ui->label_lon->setText(QString::number(longitude));
     else ui->label_lon->setText("Not Found");
 
+}
+
+void MainWindow::writeLog(const QString& message)
+{
+    // 1. ·Î±× µð·ºÅä¸® »ý¼º (¾øÀ¸¸é)
+    QString logDirPath = "/home/ssafy/log";
+    QDir dir(logDirPath);
+    if (!dir.exists())
+        dir.mkpath(".");
+
+    // 2. ³¯Â¥ ±â¹Ý ÆÄÀÏ ÀÌ¸§
+    QString dateStr = QDate::currentDate().toString("yyyyMMdd");
+    QString filePath = QString("%1/system_log_%2.txt").arg(logDirPath, dateStr);
+
+    // 3. Å¸ÀÓ½ºÅÆÇÁ Æ÷ÇÔ ·Î±× ¸Þ½ÃÁö
+    QString timeStr = QTime::currentTime().toString("hh:mm:ss");
+    QString logLine = QString("[%1] %2").arg(timeStr, message);
+    // ÆÄÀÏ¿¡ ·Î±× ¾²±â
+    QFile file(filePath);
+    if (file.open(QIODevice::Append | QIODevice::Text)) {
+        QTextStream out(&file);
+        out << logLine << "\n";
+        file.close();
+    }
+
+    // UI¿¡ ·Î±× Ç¥½Ã (ÀÚµ¿ ½ºÅ©·Ñ Æ÷ÇÔ)
+    ui->log_viewer->appendPlainText(logLine);  // QTextEditÀÌ¸é append(), QPlainTextEditÀÌ¸é appendPlainText()
 }

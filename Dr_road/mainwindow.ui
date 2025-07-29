@@ -252,7 +252,7 @@
          <attribute name="title">
           <string>Tab 2</string>
          </attribute>
-         <widget class="QPlainTextEdit" name="plainTextEdit">
+         <widget class="QPlainTextEdit" name="log_viewer">
           <property name="geometry">
            <rect>
             <x>30</x>

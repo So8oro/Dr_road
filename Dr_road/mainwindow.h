@@ -29,6 +29,7 @@ private slots:
     void onGpsStatusChanged(bool connect);
     void showAzimuth(int filtered_heading);
     void showGpsdata(double latitude, double longitude);
+    void writeLog(const QString& message);
 
 private:
     Ui::MainWindow *ui;

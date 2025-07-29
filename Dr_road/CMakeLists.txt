@@ -16,6 +16,7 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets SerialPort)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets SerialPort)
 find_package(OpenCV REQUIRED)
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
+find_package(CURL REQUIRED)
 
 include_directories(${Python3_INCLUDE_DIRS})
 link_directories(${Python3_LIBRARY_DIRS}) # º¸Åë ÇÊ¿ä ¾øÀ½
@@ -40,6 +41,9 @@ set(PROJECT_SOURCES
     i2c_helper.h
     python_wrapper.h
     detect.py
+    api_client.cpp
+    api_client.h
+    json.hpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -64,6 +68,7 @@ target_link_libraries(Dr_road PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::SerialPort
     ${OpenCV_LIBS}
+    ${CURL_LIBRARY}
     ${Python3_LIBRARIES}
 )
 
