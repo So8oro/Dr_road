@@ -38,11 +38,12 @@ public class S3Service {
                         .bucket(bucketName)
                         .key(key)
                         .contentType(file.getContentType())
+                        .contentDisposition("inline")
                         .build(),
                 software.amazon.awssdk.core.sync.RequestBody.fromInputStream(file.getInputStream(), file.getSize())
         );
 
-        return "https://" + bucketName + ".s3." + s3Client.serviceClientConfiguration().region().id() + ".amazonaws.com/carline" + key;
+        return "https://" + bucketName + ".s3." + s3Client.serviceClientConfiguration().region().id() + ".amazonaws.com/" + key;
     }
 
     // 이미지 업로드 + DB 저장(트랜잭션)
