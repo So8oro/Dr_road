@@ -19,6 +19,7 @@ public class CoordUtils {
      * @return double[]{목표 위도, 목표 경도}
      */
     public static double[] calcTargetLatLon(int azimuth, double longitude, double latitude, int x, int y) {
+        azimuth %= 360;
         // 1) 초점거리 계산
         double focal = (IMAGE_X / 2.0) / Math.tan(FOV_H / 2.0);
 
