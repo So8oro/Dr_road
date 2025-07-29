@@ -4,5 +4,4 @@ public enum AddressUnitEnum {
     PROVINCE,
     CITY,
     DISTRICT
-
 }
