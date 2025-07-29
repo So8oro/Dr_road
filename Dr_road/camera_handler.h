@@ -19,7 +19,7 @@ public:
 
 signals:
     void frameReady(QImage);
-    void defectDetected(QImage);  // Å½ÁöµÈ ÀÌ¹ÌÁö¸¦ UI·Î Àü´Þ
+    void defectDetected(QImage, QString);  // Å½ÁöµÈ ÀÌ¹ÌÁö¸¦ UI·Î Àü´Þ
 
 private:
     cv::VideoCapture cap;

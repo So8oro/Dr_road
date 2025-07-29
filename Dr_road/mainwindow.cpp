@@ -54,9 +54,10 @@ void MainWindow::onFrameReady(const QImage &img) {
     ui->label_camera->setPixmap(QPixmap::fromImage(img));
 }
 
-void MainWindow::onDefectDetected(const QImage &img) {
+void MainWindow::onDefectDetected(const QImage &img, const QString& imagePath) {
     ui->label_defect->setPixmap(QPixmap::fromImage(img));
     writeLog("Defect detected");
+    sendApiRequest(cur_lat, cur_lon, cur_azi, boxes, 1, imagePath.toStdString());
 }
 
 void MainWindow::updateDateTime() {
@@ -85,16 +86,23 @@ void MainWindow::onMagStatusChanged(bool connected) {
     }
 }
 void MainWindow::showAzimuth(int Azimuth) {
-    if(Azimuth) ui->label_azi->setText(QString::number(Azimuth));
-    else ui->label_azi->setText("Not Found");
+
+    if (Azimuth >= 0 && Azimuth <= 360)  // 0µµµµ Æ÷ÇÔµÇµµ·Ï!
+    {
+        ui->label_azi->setText(QString::number(Azimuth));
+        cur_azi = Azimuth;
+    }
+    else
+        ui->label_azi->setText("Invalid");
 
 }
 void MainWindow::showGpsdata(double latitude, double longitude) {
-    if(latitude)ui->label_lat->setText(QString::number(latitude));
-    else ui->label_lat->setText("Not Found");
 
-    if(latitude)ui->label_lon->setText(QString::number(longitude));
-    else ui->label_lon->setText("Not Found");
+    cur_lat = latitude;
+    cur_lon = longitude;
+
+    ui->label_lat->setText(QString::number(latitude, 'f', 6));
+    ui->label_lon->setText(QString::number(longitude, 'f', 6));
 
 }
 

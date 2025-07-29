@@ -67,7 +67,7 @@ void CameraThread::run() {
                             qDebug() << "[DETECT] °áÇÔ ÀÌ¹ÌÁö ÀúÀåµÊ:" << savePath;
 
                             QImage defectImg(savePath);
-                            emit defectDetected(defectImg);
+                            emit defectDetected(defectImg, savePath);
                         }
                         Py_DECREF(pValue);
                     } else {

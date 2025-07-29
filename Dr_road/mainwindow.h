@@ -22,7 +22,7 @@ public:
 
 private slots:
     //void updateFrame();  // Ä«¸Þ¶ó ÇÁ·¹ÀÓ ¾÷µ¥ÀÌÆ®¿ë ½½·Ô
-    void onDefectDetected(const QImage &img);
+    void onDefectDetected(const QImage &img, const QString& imagePath);
     void onFrameReady(const QImage &img);
     void updateDateTime();
     void onMagStatusChanged(bool connect);
@@ -34,6 +34,10 @@ private slots:
 private:
     Ui::MainWindow *ui;
     QTimer *timer;
+
+    double cur_lat;
+    double cur_lon;
+    int cur_azi;
 };
 
 #endif // MAINWINDOW_H
