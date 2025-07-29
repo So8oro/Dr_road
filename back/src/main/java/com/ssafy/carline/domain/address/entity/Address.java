@@ -1,29 +1,30 @@
 package com.ssafy.carline.domain.address.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Table(name = "address")
 @Getter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class Address {
     @Id
-    private long id;
+    private Long addressId;
 
+    @Column(name = "full_address", nullable = false)
     private String fullAddress;
 
     @Enumerated(EnumType.STRING)
-    private Units unitLevel;
+    @Column(name = "unit_level", nullable = false)
+    private AddressUnitEnum unitLevel;
 
+    @Column(name = "unit_name", nullable = false)
     private String unitName;
 
-    public enum Units { PROVINCE, CITY, DISTRICT }
 }
