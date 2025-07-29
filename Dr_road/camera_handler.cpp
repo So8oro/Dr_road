@@ -29,7 +29,17 @@ void CameraThread::run() {
 
 
     while (true) {
+
+
+
         cv::Mat frame = getCameraFrame();
+
+        static bool printedResolution = false;
+            if (!printedResolution && !frame.empty()) {
+                qDebug() << "[INFO] Camera resolution:"
+                         << frame.cols << "x" << frame.rows;
+                printedResolution = true;
+            }
         emit frameReady(convertToQImage(frame));
 
         if (timer.elapsed() > 1000) {

@@ -25,7 +25,9 @@ MainWindow::MainWindow(QWidget *parent)
     connect(cameraThread, &CameraThread::frameReady, this, &MainWindow::onFrameReady);
     connect(cameraThread, &CameraThread::defectDetected, this, &MainWindow::onDefectDetected);
     connect(gpsHandler, &GpsThread::gpsConnect, this, &MainWindow::onGpsStatusChanged);
+    connect(gpsHandler, &GpsThread::gpsUpdated, this, &MainWindow::showGpsdata);
     connect(magHandler, &MagThread::magConnect, this, &MainWindow::onMagStatusChanged);
+    connect(magHandler, &MagThread::sendAzimuth, this, &MainWindow::showAzimuth);
 
     cameraThread->start();
     gpsHandler->start();       // ? ÀÌ ÁÙÀ» Ãß°¡ÇÏ¼¼¿ä (run() ½ÇÇà)
@@ -71,4 +73,17 @@ void MainWindow::onMagStatusChanged(bool connected) {
     } else {
         ui->label_connect_mpu->setText("MAG : OFF");
     }
+}
+void MainWindow::showAzimuth(int Azimuth) {
+    if(Azimuth) ui->label_azi->setText(QString::number(Azimuth));
+    else ui->label_azi->setText("Not Found");
+
+}
+void MainWindow::showGpsdata(double latitude, double longitude) {
+    if(latitude)ui->label_lat->setText(QString::number(latitude));
+    else ui->label_lat->setText("Not Found");
+
+    if(latitude)ui->label_lon->setText(QString::number(longitude));
+    else ui->label_lon->setText("Not Found");
+
 }

@@ -1,6 +1,11 @@
 // mag_module.h
-#pragma once
+#ifndef MAG_MODULE_H
+#define MAG_MODULE_H
+
 #include <stdint.h>
 
-bool mag_init();  // ÃÊ±âÈ­
-bool mag_read(int16_t &mx, int16_t &my, int16_t &mz); // µ¥ÀÌÅÍ ÀÐ±â
+bool mag_init();
+bool mag_read(int16_t &mx, int16_t &my, int16_t &mz);
+bool accel_read(int16_t &ax, int16_t &ay, int16_t &az);  // Ãß°¡
+
+#endif

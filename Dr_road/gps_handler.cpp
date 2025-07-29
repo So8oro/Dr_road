@@ -1,6 +1,7 @@
 #include "gps_handler.h"
 #include "com.h"
 #include "gps.h"  // ±âÁ¸ C Çì´õ ±×´ë·Î »ç¿ë
+#include <QDebug>
 
 bool GpsThread::initGps(){
     int fd = open_port("/dev/ttyACM0");
@@ -32,14 +33,15 @@ void GpsThread::run()
         {
             read_GPS_Data(buffer);
             parse_GpsDATA();
-
             if (Save_Data.ParseData_Flag == 1 && Save_Data.Usefull_Flag == 1)
             {
-                emit gpsUpdated(
-                    QString::fromLatin1(Save_Data.UTCTime),
-                    QString::fromLatin1(Save_Data.Slatitude),
-                    QString::fromLatin1(Save_Data.Slongitude)
-                );
+
+                QString str_lat = QString::fromLatin1(Save_Data.Slatitude);
+                QString str_lon = QString::fromLatin1(Save_Data.Slongitude);
+                gps_data.latitude = str_lat.toDouble();
+                gps_data.longitude = str_lon.toDouble();
+                emit gpsUpdated(gps_data.latitude,gps_data.longitude);
+
                 Save_Data.ParseData_Flag = 0;
                 Save_Data.Usefull_Flag = 0;
             }

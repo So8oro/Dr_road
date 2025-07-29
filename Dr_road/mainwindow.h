@@ -27,6 +27,8 @@ private slots:
     void updateDateTime();
     void onMagStatusChanged(bool connect);
     void onGpsStatusChanged(bool connect);
+    void showAzimuth(int filtered_heading);
+    void showGpsdata(double latitude, double longitude);
 
 private:
     Ui::MainWindow *ui;

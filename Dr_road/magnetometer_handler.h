@@ -10,6 +10,6 @@ public:
     bool initMag();
 
 signals:
-    void newMagData(int mx, int my, int mz);
+    void sendAzimuth(int filtered_heading);
     void magConnect(bool connected);
 };

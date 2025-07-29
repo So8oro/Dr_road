@@ -53,14 +53,14 @@
             <item>
              <widget class="QLabel" name="label_date">
               <property name="text">
-               <string>TextLabel</string>
+               <string>date</string>
               </property>
              </widget>
             </item>
             <item>
              <widget class="QLabel" name="label_time">
               <property name="text">
-               <string>TextLabel</string>
+               <string>clock</string>
               </property>
              </widget>
             </item>
@@ -85,7 +85,7 @@
                  <string notr="true">background-color: rgb(255, 255, 255);</string>
                 </property>
                 <property name="text">
-                 <string>streaming</string>
+                 <string> camera streaming</string>
                 </property>
                 <property name="scaledContents">
                  <bool>true</bool>
@@ -109,7 +109,7 @@
                   <item>
                    <widget class="QLabel" name="label_lat">
                     <property name="text">
-                     <string>val</string>
+                     <string>Not found</string>
                     </property>
                    </widget>
                   </item>
@@ -142,7 +142,7 @@
                      </sizepolicy>
                     </property>
                     <property name="text">
-                     <string>val</string>
+                     <string>Not found</string>
                     </property>
                     <property name="scaledContents">
                      <bool>true</bool>
@@ -178,7 +178,7 @@
                      </sizepolicy>
                     </property>
                     <property name="text">
-                     <string>val</string>
+                     <string>Not found</string>
                     </property>
                     <property name="scaledContents">
                      <bool>true</bool>
@@ -199,7 +199,7 @@
                    <enum>QFrame::Box</enum>
                   </property>
                   <property name="text">
-                   <string>TextLabel</string>
+                   <string>defected road img</string>
                   </property>
                   <property name="scaledContents">
                    <bool>true</bool>
@@ -231,14 +231,14 @@
               <item>
                <widget class="QLabel" name="label_connect_gps">
                 <property name="text">
-                 <string>TextLabel</string>
+                 <string>gps</string>
                 </property>
                </widget>
               </item>
               <item>
                <widget class="QLabel" name="label_connect_mpu">
                 <property name="text">
-                 <string>TextLabel</string>
+                 <string>mpu</string>
                 </property>
                </widget>
               </item>

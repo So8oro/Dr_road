@@ -5,8 +5,13 @@
 
 #define MPU9250_ADDR 0x68
 #define AK8963_ADDR  0x0C
+
+// MPU9250 Registers
 #define PWR_MGMT_1   0x6B
 #define INT_PIN_CFG  0x37
+#define ACCEL_XOUT_H 0x3B
+
+// Magnetometer Registers
 #define AK8963_CNTL1 0x0A
 #define AK8963_HXL   0x03
 
@@ -28,5 +33,14 @@ bool mag_read(int16_t &mx, int16_t &my, int16_t &mz) {
     mx = (int16_t)((buf[1] << 8) | buf[0]);
     my = (int16_t)((buf[3] << 8) | buf[2]);
     mz = (int16_t)((buf[5] << 8) | buf[4]);
+    return true;
+}
+
+bool accel_read(int16_t &ax, int16_t &ay, int16_t &az) {
+    uint8_t buf[6];
+    if (!i2c_read_bytes(MPU9250_ADDR, ACCEL_XOUT_H, buf, 6)) return false;
+    ax = (int16_t)((buf[0] << 8) | buf[1]);
+    ay = (int16_t)((buf[2] << 8) | buf[3]);
+    az = (int16_t)((buf[4] << 8) | buf[5]);
     return true;
 }
