@@ -9,8 +9,8 @@
 
 
 void CameraThread::run() {
-    QString tempPath = "/home/ssafy/image/temp/frame.jpg";
-    QString saveDir = "/home/ssafy/image/detected";
+    QString tempPath = "/home/ssafy/result/image/temp/frame.jpg";
+    QString saveDir = "/home/ssafy/result/image/detected";
 
     QDir dir(saveDir);
     if (!dir.exists()) dir.mkpath(".");
@@ -98,4 +98,10 @@ cv::Mat CameraThread::getCameraFrame() {
 
 QImage CameraThread::convertToQImage(const cv::Mat& mat) {
     return QImage(mat.data, mat.cols, mat.rows, mat.step, QImage::Format_RGB888).rgbSwapped();
+}
+
+CameraThread::CameraThread(QObject *parent)
+    : QThread(parent)  // ? ºÎ¸ð Àü´Þ
+{
+    // ÇÊ¿äÇÏ¸é ÃÊ±âÈ­ ÄÚµå ÀÛ¼º
 }

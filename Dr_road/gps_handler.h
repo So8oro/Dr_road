@@ -14,8 +14,10 @@ struct{
 class GpsThread : public QThread
 {
     Q_OBJECT
+
 public:
     void run() override;
+    explicit GpsThread(QObject *parent = nullptr);
     bool initGps();  // ÃÊ±â ¿¬°á È®ÀÎ ÇÔ¼ö
 
 signals:

@@ -2,6 +2,7 @@
 #include "mag_module.h"
 #include "i2c_helper.h"
 #include <cmath>
+#include <QDebug>
 
 // Ä®¸¸ ÇÊÅÍ º¯¼ö
 float kalmanAngle = 0.0f;
@@ -22,23 +23,32 @@ float applyKalmanFilter(float newAngle) {
 }
 
 bool MagThread::initMag() {
-    if (!i2c_init("/dev/i2c-1") || !mag_init()) {
+    qDebug() << "I2C init start(/dev/i2c-7)";
+
+    if (!i2c_init("/dev/i2c-7")) {
+        qDebug() << "i2c_init fail";
         emit magConnect(false);
         return false;
     }
+
+    if (!mag_init()) {
+        qDebug() << "mag_init fail";
+        emit magConnect(false);
+        return false;
+    }
+
     emit magConnect(true);
     return true;
 }
 
 void MagThread::run() {
-    if (!i2c_init("/dev/i2c-1") || !mag_init()) {
-        emit magConnect(false);
-        return;
-    }
 
-    emit magConnect(true);
+    if (!initMag()) {
+          return;
+      }
 
     while (true) {
+
         int16_t mx_raw, my_raw, mz_raw;
         int16_t ax_raw, ay_raw, az_raw;
 
@@ -50,7 +60,8 @@ void MagThread::run() {
             float mx = (float)mx_raw;
             float my = (float)my_raw;
             float mz = (float)mz_raw;
-
+            qDebug() << "Accel: ax =" << ax << ", ay =" << ay << ", az =" << az;
+            qDebug() << "Mag  : mx =" << mx << ", my =" << my << ", mz =" << mz;
             // Roll, Pitch °è»ê (rad)
             float roll  = atan2(ay, az);
             float pitch = atan2(-ax, sqrt(ay * ay + az * az));
@@ -78,4 +89,8 @@ void MagThread::run() {
     }
 
     i2c_close();
+}
+MagThread::MagThread(QObject *parent)
+    : QThread(parent)
+{
 }

@@ -13,13 +13,16 @@
 
 class CameraThread : public QThread {
     Q_OBJECT
+     \
 
 public:
     void run() override;
+    explicit CameraThread(QObject *parent = nullptr);
 
 signals:
     void frameReady(QImage);
     void defectDetected(QImage, QString);  // Å½ÁöµÈ ÀÌ¹ÌÁö¸¦ UI·Î Àü´Þ
+
 
 private:
     cv::VideoCapture cap;

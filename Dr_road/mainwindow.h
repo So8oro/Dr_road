@@ -8,6 +8,9 @@
 #include <opencv2/opencv.hpp>
 #include <QDate>
 #include <QTime>
+#include "magnetometer_handler.h"
+#include "gps_handler.h"
+#include "camera_handler.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -34,6 +37,10 @@ private slots:
 private:
     Ui::MainWindow *ui;
     QTimer *timer;
+
+    CameraThread *cameraThread;
+    GpsThread *gpsHandler;
+    MagThread *magHandler;
 
     double cur_lat;
     double cur_lon;

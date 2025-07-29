@@ -7,6 +7,8 @@ class MagThread : public QThread {
 
 public:
     void run() override;
+    explicit MagThread(QObject *parent = nullptr);  // ? Ãß°¡
+
     bool initMag();
 
 signals:

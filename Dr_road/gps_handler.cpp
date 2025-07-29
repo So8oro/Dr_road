@@ -50,3 +50,8 @@ void GpsThread::run()
         msleep(500); // 0.5ÃÊ ÁÖ±â
     }
 }
+
+GpsThread::GpsThread(QObject *parent)
+    : QThread(parent)
+{
+}

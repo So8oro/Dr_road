@@ -24,9 +24,14 @@ MainWindow::MainWindow(QWidget *parent)
     ui->label_camera->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     // Ä«¸Þ¶ó ½º·¹µå »ý¼º ¹× ¿¬°á
-    CameraThread *cameraThread = new CameraThread();
-    GpsThread *gpsHandler = new GpsThread();
-    MagThread *magHandler = new MagThread();
+//    CameraThread *cameraThread = new CameraThread();
+//    GpsThread *gpsHandler = new GpsThread();
+//    MagThread *magHandler = new MagThread();
+
+    cameraThread = new CameraThread(this);
+    gpsHandler = new GpsThread(this);
+    magHandler = new MagThread(this);
+
     connect(cameraThread, &CameraThread::frameReady, this, &MainWindow::onFrameReady);
     connect(cameraThread, &CameraThread::defectDetected, this, &MainWindow::onDefectDetected);
     connect(gpsHandler, &GpsThread::gpsConnect, this, &MainWindow::onGpsStatusChanged);
@@ -35,7 +40,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(magHandler, &MagThread::sendAzimuth, this, &MainWindow::showAzimuth);
 
     cameraThread->start();
-    gpsHandler->start();       // ? ÀÌ ÁÙÀ» Ãß°¡ÇÏ¼¼¿ä (run() ½ÇÇà)
+    //gpsHandler->start();       // ? ÀÌ ÁÙÀ» Ãß°¡ÇÏ¼¼¿ä (run() ½ÇÇà)
     magHandler->start();       // ? ÀÚ·Â°èµµ ÇÊ¿äÇÏ¸é ½ÃÀÛ
 
 
@@ -57,7 +62,7 @@ void MainWindow::onFrameReady(const QImage &img) {
 void MainWindow::onDefectDetected(const QImage &img, const QString& imagePath) {
     ui->label_defect->setPixmap(QPixmap::fromImage(img));
     writeLog("Defect detected");
-    sendApiRequest(cur_lat, cur_lon, cur_azi, boxes, 1, imagePath.toStdString());
+    //sendApiRequest(cur_lat, cur_lon, cur_azi, boxes, 1, imagePath.toStdString());
 }
 
 void MainWindow::updateDateTime() {
@@ -108,8 +113,8 @@ void MainWindow::showGpsdata(double latitude, double longitude) {
 
 void MainWindow::writeLog(const QString& message)
 {
-    // 1. ·Î±× µð·ºÅä¸® »ý¼º (¾øÀ¸¸é)
-    QString logDirPath = "/home/ssafy/log";
+    // 1. ·Î±× µð·ºÅä¸® »ý¼º (¾øÀ¸¸é)/home/ssafy/log
+    QString logDirPath = "/home/ssafy/result/log";
     QDir dir(logDirPath);
     if (!dir.exists())
         dir.mkpath(".");
