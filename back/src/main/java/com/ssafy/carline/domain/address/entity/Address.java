@@ -1,5 +1,6 @@
 package com.ssafy.carline.domain.address.entity;
 
+import com.ssafy.carline.global.constant.AddressUnitEnum;
 import jakarta.persistence.*;
 
 import lombok.AllArgsConstructor;
@@ -15,6 +16,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Address {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long addressId;
 
     @Column(name = "full_address", nullable = false)

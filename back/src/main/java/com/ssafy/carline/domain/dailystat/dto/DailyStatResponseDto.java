@@ -5,12 +5,14 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+
 @Getter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class DailyStatResponseDto {
-	private String date;
+	private LocalDate date;
 	private Integer newCount;
 	private Integer incompleteCount;
 }

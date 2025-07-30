@@ -27,7 +27,7 @@ public class AddressController {
     @Operation(summary = "주소 키워드 검색", description = "키워드를 포함하는 주소 데이터를 검색합니다.")
     @GetMapping
     public ApiResponse<List<AddressDocument>> search(@RequestParam String keyword) {
-        List<AddressDocument> results = addressElasticsearchService.findByKeyword(keyword);
-        return ApiResponse.success(HttpStatus.OK, "검색 성공", results);
+        return ApiResponse.success(HttpStatus.OK, "검색 성공",
+                addressElasticsearchService.findByKeyword(keyword));
     }
 }

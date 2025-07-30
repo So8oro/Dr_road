@@ -15,6 +15,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @Tag(name = "DailyStat", description = "일별 통계 API")
 @RestController
 @RequiredArgsConstructor
@@ -25,7 +27,7 @@ public class DailyStatController {
 
     @Operation(summary = "일별 통계 조회", description = "요청 파라미터로 일별 통계를 조회합니다.")
     @GetMapping
-    public ApiResponse<DailyStatResponseDto> get(@ModelAttribute DailyStatRequestDto dailyStatRequestDto) {
+    public ApiResponse<List<DailyStatResponseDto>> get(@ModelAttribute DailyStatRequestDto dailyStatRequestDto) {
         return ApiResponse.success(HttpStatus.OK, "일별 통계 요청 성공",
                 dailyStatService.getDailyStat(dailyStatRequestDto));
     }
