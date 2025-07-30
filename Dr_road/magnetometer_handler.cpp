@@ -10,17 +10,19 @@ float kalmanP = 1.0f;
 const float Q_angle = 0.01f;  // ÇÁ·Î¼¼½º ³ëÀÌÁî
 const float R_measure = 2.0f; // ÃøÁ¤ ³ëÀÌÁî
 
-float applyKalmanFilter(float newAngle) {
-    // ¿¹Ãø ´Ü°è
-    kalmanP += Q_angle;
+// ÁøºÏ ¡æ ÀÚºÏ º¯È¯À» À§ÇÑ ÀÚ±â ÆíÂ÷ (¼­¿ï ±âÁØ ¾à +7µµ)
+const float MAGNETIC_DECLINATION = 7.0f;
 
-    // ¾÷µ¥ÀÌÆ® ´Ü°è
+float applyKalmanFilter(float newAngle) {
+    kalmanP += Q_angle;
     float K = kalmanP / (kalmanP + R_measure);
     kalmanAngle += K * (newAngle - kalmanAngle);
     kalmanP *= (1 - K);
-
     return kalmanAngle;
 }
+
+MagThread::MagThread(QObject *parent)
+    : QThread(parent) {}
 
 bool MagThread::initMag() {
     qDebug() << "I2C init start(/dev/i2c-7)";
@@ -42,55 +44,56 @@ bool MagThread::initMag() {
 }
 
 void MagThread::run() {
-
     if (!initMag()) {
-          return;
-      }
+        return;
+    }
 
     while (true) {
-
         int16_t mx_raw, my_raw, mz_raw;
         int16_t ax_raw, ay_raw, az_raw;
-
+        int offset_x = -140;
+        int offset_y = 125;
         if (mag_read(mx_raw, my_raw, mz_raw) && accel_read(ax_raw, ay_raw, az_raw)) {
-            // ¼¾¼­°ªÀ» float·Î º¯È¯ (¹üÀ§¿¡ ¸Â°Ô ½ºÄÉÀÏ¸µ °¡´É)
+
             float ax = (float)ax_raw;
             float ay = (float)ay_raw;
             float az = (float)az_raw;
-            float mx = (float)mx_raw;
-            float my = (float)my_raw;
+            float mx = (float)mx_raw - offset_x;
+            float my = (float)my_raw - offset_y;
             float mz = (float)mz_raw;
-            qDebug() << "Accel: ax =" << ax << ", ay =" << ay << ", az =" << az;
-            qDebug() << "Mag  : mx =" << mx << ", my =" << my << ", mz =" << mz;
-            // Roll, Pitch °è»ê (rad)
+
+            //qDebug() << "Accel: ax =" << ax << ", ay =" << ay << ", az =" << az;
+            //qDebug() << "Mag  : mx =" << mx << ", my =" << my << ", mz =" << mz;
+
+            //qDebug() << QString::number(mx, 'f', 2).toFloat() <<","<< QString::number(my, 'f', 2).toFloat();
+
             float roll  = atan2(ay, az);
             float pitch = atan2(-ax, sqrt(ay * ay + az * az));
 
-            // Tilt º¸Á¤µÈ ÁöÀÚ±â°ª
             float mx_comp = mx * cos(pitch) + mz * sin(pitch);
             float my_comp = mx * sin(roll) * sin(pitch) + my * cos(roll) - mz * sin(roll) * cos(pitch);
 
-            // ¹æÀ§°¢ °è»ê (rad ¡æ deg)
-            float heading = atan2(-my_comp, mx_comp);
+            float heading = atan2(my_comp, mx_comp);
             float heading_deg = heading * 180.0f / M_PI;
-            if (heading_deg < 0) heading_deg += 360.0f;
 
-            // Ä®¸¸ ÇÊÅÍ Àû¿ë
-            float filtered_heading = applyKalmanFilter(heading_deg);
+            heading_deg = 360.0f - heading_deg;
+            if (heading_deg >= 360.0f) heading_deg -= 360.0f;
 
-            // µð¹ö±× ·Î±× (ÇÊ¿ä ½Ã)
-            // qDebug() << "Heading: " << heading_deg << "Filtered: " << filtered_heading;
+            // ÁøºÏ ¡æ ÀÚºÏ º¸Á¤
+            float magnetic_heading = heading_deg - MAGNETIC_DECLINATION;
+            if (magnetic_heading < 0) magnetic_heading += 360.0f;
+
+            float filtered_heading = applyKalmanFilter(magnetic_heading);
+
+            qDebug() << "Heading (True North): " << heading_deg;
+            qDebug() << "Heading (Magnetic North): " << magnetic_heading;
+            qDebug() << "Filtered Heading (Magnetic): " << filtered_heading;
 
             emit sendAzimuth((int)filtered_heading);
-            // ¿øÇÑ´Ù¸é heading_deg or filtered_headingµµ signal·Î º¸³¾ ¼ö ÀÖÀ½
         }
 
         msleep(100); // 10Hz
     }
 
     i2c_close();
-}
-MagThread::MagThread(QObject *parent)
-    : QThread(parent)
-{
 }

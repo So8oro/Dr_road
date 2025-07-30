@@ -79,7 +79,7 @@ set_target_properties(Dr_road PROPERTIES
     MACOSX_BUNDLE TRUE
     WIN32_EXECUTABLE TRUE
 )
-
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(Dr_road)
 endif()
