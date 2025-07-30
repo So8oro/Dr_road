@@ -1,4 +1,4 @@
-package com.ssafy.carline.domain.entity;
+package com.ssafy.carline.domain.embedded.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

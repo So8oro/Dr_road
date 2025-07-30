@@ -1,7 +1,7 @@
-package com.ssafy.carline.domain.controller;
+package com.ssafy.carline.domain.embedded.controller;
 
-import com.ssafy.carline.domain.dto.request.EmbedRequestDto;
-import com.ssafy.carline.domain.service.CarlineService;
+import com.ssafy.carline.domain.embedded.dto.request.EmbedRequestDto;
+import com.ssafy.carline.domain.embedded.service.CarlineService;
 import com.ssafy.carline.global.exception.CustomException;
 import com.ssafy.carline.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;

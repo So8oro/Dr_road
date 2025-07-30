@@ -1,4 +1,4 @@
-package com.ssafy.carline.domain.dto.request;
+package com.ssafy.carline.domain.embedded.dto.request;
 
 import java.util.List;
 
