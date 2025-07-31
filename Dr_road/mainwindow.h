@@ -42,9 +42,15 @@ private:
     GpsThread *gpsHandler;
     MagThread *magHandler;
 
+    bool isFullScreenMode = true;
+    void toggleFullscreen();
     double cur_lat;
     double cur_lon;
     int cur_azi;
+
+protected:
+    void keyPressEvent(QKeyEvent *event) override;
+
 };
 
 #endif // MAINWINDOW_H

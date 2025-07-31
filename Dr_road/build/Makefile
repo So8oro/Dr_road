@@ -166,6 +166,30 @@ Dr_road_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.s
 .PHONY : Dr_road_autogen/mocs_compilation.cpp.s
 
+api_client.o: api_client.cpp.o
+.PHONY : api_client.o
+
+# target to build an object file
+api_client.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/api_client.cpp.o
+.PHONY : api_client.cpp.o
+
+api_client.i: api_client.cpp.i
+.PHONY : api_client.i
+
+# target to preprocess a source file
+api_client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/api_client.cpp.i
+.PHONY : api_client.cpp.i
+
+api_client.s: api_client.cpp.s
+.PHONY : api_client.s
+
+# target to generate assembly for a file
+api_client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/api_client.cpp.s
+.PHONY : api_client.cpp.s
+
 camera_handler.o: camera_handler.cpp.o
 .PHONY : camera_handler.o
 
@@ -213,6 +237,54 @@ gps_handler.s: gps_handler.cpp.s
 gps_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/gps_handler.cpp.s
 .PHONY : gps_handler.cpp.s
+
+i2c_helper.o: i2c_helper.cpp.o
+.PHONY : i2c_helper.o
+
+# target to build an object file
+i2c_helper.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/i2c_helper.cpp.o
+.PHONY : i2c_helper.cpp.o
+
+i2c_helper.i: i2c_helper.cpp.i
+.PHONY : i2c_helper.i
+
+# target to preprocess a source file
+i2c_helper.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/i2c_helper.cpp.i
+.PHONY : i2c_helper.cpp.i
+
+i2c_helper.s: i2c_helper.cpp.s
+.PHONY : i2c_helper.s
+
+# target to generate assembly for a file
+i2c_helper.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/i2c_helper.cpp.s
+.PHONY : i2c_helper.cpp.s
+
+mag_module.o: mag_module.cpp.o
+.PHONY : mag_module.o
+
+# target to build an object file
+mag_module.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/mag_module.cpp.o
+.PHONY : mag_module.cpp.o
+
+mag_module.i: mag_module.cpp.i
+.PHONY : mag_module.i
+
+# target to preprocess a source file
+mag_module.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/mag_module.cpp.i
+.PHONY : mag_module.cpp.i
+
+mag_module.s: mag_module.cpp.s
+.PHONY : mag_module.s
+
+# target to generate assembly for a file
+mag_module.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/mag_module.cpp.s
+.PHONY : mag_module.cpp.s
 
 magnetometer_handler.o: magnetometer_handler.cpp.o
 .PHONY : magnetometer_handler.o
@@ -299,12 +371,21 @@ help:
 	@echo "... Dr_road_autogen/mocs_compilation.o"
 	@echo "... Dr_road_autogen/mocs_compilation.i"
 	@echo "... Dr_road_autogen/mocs_compilation.s"
+	@echo "... api_client.o"
+	@echo "... api_client.i"
+	@echo "... api_client.s"
 	@echo "... camera_handler.o"
 	@echo "... camera_handler.i"
 	@echo "... camera_handler.s"
 	@echo "... gps_handler.o"
 	@echo "... gps_handler.i"
 	@echo "... gps_handler.s"
+	@echo "... i2c_helper.o"
+	@echo "... i2c_helper.i"
+	@echo "... i2c_helper.s"
+	@echo "... mag_module.o"
+	@echo "... mag_module.i"
+	@echo "... mag_module.s"
 	@echo "... magnetometer_handler.o"
 	@echo "... magnetometer_handler.i"
 	@echo "... magnetometer_handler.s"

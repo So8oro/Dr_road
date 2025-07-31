@@ -8,11 +8,13 @@
 #include "camera_handler.h"
 #include "gps_handler.h"
 #include "magnetometer_handler.h"
+#include <QKeyEvent>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
+
     ui->setupUi(this);
 
     // Ä«¸Þ¶ó QLabel ¼³Á¤ (½Ç½Ã°£ ÇÁ·¹ÀÓ)
@@ -136,4 +138,21 @@ void MainWindow::writeLog(const QString& message)
 
     // UI¿¡ ·Î±× Ç¥½Ã (ÀÚµ¿ ½ºÅ©·Ñ Æ÷ÇÔ)
     ui->log_viewer->appendPlainText(logLine);  // QTextEditÀÌ¸é append(), QPlainTextEditÀÌ¸é appendPlainText()
+}
+void MainWindow::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_F11) {
+        toggleFullscreen();
+    }
+}
+
+void MainWindow::toggleFullscreen()
+{
+    if (isFullScreenMode) {
+        showNormal(); // Ã¢ ¸ðµå·Î ÀüÈ¯
+        isFullScreenMode = false;
+    } else {
+        showFullScreen(); // ÀüÃ¼È­¸é ¸ðµå
+        isFullScreenMode = true;
+    }
 }

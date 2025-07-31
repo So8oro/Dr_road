@@ -127,7 +127,24 @@
 		"/usr/lib/aarch64-linux-gnu/cmake/Qt5Widgets/Qt5WidgetsMacros.cmake",
 		"/usr/share/cmake-3.22/Modules/CMakeParseArguments.cmake",
 		"/usr/lib/aarch64-linux-gnu/cmake/Qt5SerialPort/Qt5SerialPortConfigVersion.cmake",
-		"/usr/lib/aarch64-linux-gnu/cmake/Qt5SerialPort/Qt5SerialPortConfig.cmake"
+		"/usr/lib/aarch64-linux-gnu/cmake/Qt5SerialPort/Qt5SerialPortConfig.cmake",
+		"/usr/lib/cmake/opencv4/OpenCVConfig-version.cmake",
+		"/usr/lib/cmake/opencv4/OpenCVConfig.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake",
+		"/usr/lib/cmake/opencv4/OpenCVModules.cmake",
+		"/usr/lib/cmake/opencv4/OpenCVModules-release.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPython3.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPython/Support.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake-3.22/Modules/FindCURL.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPkgConfig.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake-3.22/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake-3.22/Modules/SelectLibraryConfigurations.cmake"
 	],
 	"CMAKE_SOURCE_DIR" : "/home/ssafy/1340574/S13P11A104/Dr_road",
 	"DEP_FILE" : "",
@@ -135,15 +152,51 @@
 	"HEADERS" : 
 	[
 		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/api_client.h",
+			"MU",
+			"EWIEGA46WW/moc_api_client.cpp",
+			null
+		],
+		[
 			"/home/ssafy/1340574/S13P11A104/Dr_road/camera_handler.h",
 			"MU",
 			"EWIEGA46WW/moc_camera_handler.cpp",
 			null
 		],
 		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/com.h",
+			"MU",
+			"EWIEGA46WW/moc_com.cpp",
+			null
+		],
+		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/gps.h",
+			"MU",
+			"EWIEGA46WW/moc_gps.cpp",
+			null
+		],
+		[
 			"/home/ssafy/1340574/S13P11A104/Dr_road/gps_handler.h",
 			"MU",
 			"EWIEGA46WW/moc_gps_handler.cpp",
+			null
+		],
+		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/i2c_helper.h",
+			"MU",
+			"EWIEGA46WW/moc_i2c_helper.cpp",
+			null
+		],
+		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/json.hpp",
+			"MU",
+			"EWIEGA46WW/moc_json.cpp",
+			null
+		],
+		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/mag_module.h",
+			"MU",
+			"EWIEGA46WW/moc_mag_module.cpp",
 			null
 		],
 		[
@@ -156,6 +209,12 @@
 			"/home/ssafy/1340574/S13P11A104/Dr_road/mainwindow.h",
 			"MU",
 			"EWIEGA46WW/moc_mainwindow.cpp",
+			null
+		],
+		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/python_wrapper.h",
+			"MU",
+			"EWIEGA46WW/moc_python_wrapper.cpp",
 			null
 		]
 	],
@@ -181,12 +240,14 @@
 	[
 		"/home/ssafy/1340574/S13P11A104/Dr_road/build",
 		"/home/ssafy/1340574/S13P11A104/Dr_road",
+		"/usr/include/python3.10",
 		"/usr/include/aarch64-linux-gnu/qt5",
 		"/usr/include/aarch64-linux-gnu/qt5/QtWidgets",
 		"/usr/include/aarch64-linux-gnu/qt5/QtGui",
 		"/usr/include/aarch64-linux-gnu/qt5/QtCore",
 		"/usr/lib/aarch64-linux-gnu/qt5/mkspecs/linux-g++",
 		"/usr/include/aarch64-linux-gnu/qt5/QtSerialPort",
+		"/usr/include/opencv4",
 		"/usr/include/c++/11",
 		"/usr/include/aarch64-linux-gnu/c++/11",
 		"/usr/include/c++/11/backward",
@@ -219,12 +280,15 @@
 	"SETTINGS_FILE" : "/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles/Dr_road_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
+		[ "/home/ssafy/1340574/S13P11A104/Dr_road/api_client.cpp", "MU", null ],
 		[
 			"/home/ssafy/1340574/S13P11A104/Dr_road/camera_handler.cpp",
 			"MU",
 			null
 		],
 		[ "/home/ssafy/1340574/S13P11A104/Dr_road/gps_handler.cpp", "MU", null ],
+		[ "/home/ssafy/1340574/S13P11A104/Dr_road/i2c_helper.cpp", "MU", null ],
+		[ "/home/ssafy/1340574/S13P11A104/Dr_road/mag_module.cpp", "MU", null ],
 		[
 			"/home/ssafy/1340574/S13P11A104/Dr_road/magnetometer_handler.cpp",
 			"MU",

@@ -153,6 +153,48 @@ CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ssafy/1340574/S13P11A104/Dr_road/magnetometer_handler.cpp -o CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.s
 
+CMakeFiles/Dr_road.dir/mag_module.cpp.o: CMakeFiles/Dr_road.dir/flags.make
+CMakeFiles/Dr_road.dir/mag_module.cpp.o: ../mag_module.cpp
+CMakeFiles/Dr_road.dir/mag_module.cpp.o: CMakeFiles/Dr_road.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/Dr_road.dir/mag_module.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Dr_road.dir/mag_module.cpp.o -MF CMakeFiles/Dr_road.dir/mag_module.cpp.o.d -o CMakeFiles/Dr_road.dir/mag_module.cpp.o -c /home/ssafy/1340574/S13P11A104/Dr_road/mag_module.cpp
+
+CMakeFiles/Dr_road.dir/mag_module.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/Dr_road.dir/mag_module.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ssafy/1340574/S13P11A104/Dr_road/mag_module.cpp > CMakeFiles/Dr_road.dir/mag_module.cpp.i
+
+CMakeFiles/Dr_road.dir/mag_module.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/Dr_road.dir/mag_module.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ssafy/1340574/S13P11A104/Dr_road/mag_module.cpp -o CMakeFiles/Dr_road.dir/mag_module.cpp.s
+
+CMakeFiles/Dr_road.dir/i2c_helper.cpp.o: CMakeFiles/Dr_road.dir/flags.make
+CMakeFiles/Dr_road.dir/i2c_helper.cpp.o: ../i2c_helper.cpp
+CMakeFiles/Dr_road.dir/i2c_helper.cpp.o: CMakeFiles/Dr_road.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/Dr_road.dir/i2c_helper.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Dr_road.dir/i2c_helper.cpp.o -MF CMakeFiles/Dr_road.dir/i2c_helper.cpp.o.d -o CMakeFiles/Dr_road.dir/i2c_helper.cpp.o -c /home/ssafy/1340574/S13P11A104/Dr_road/i2c_helper.cpp
+
+CMakeFiles/Dr_road.dir/i2c_helper.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/Dr_road.dir/i2c_helper.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ssafy/1340574/S13P11A104/Dr_road/i2c_helper.cpp > CMakeFiles/Dr_road.dir/i2c_helper.cpp.i
+
+CMakeFiles/Dr_road.dir/i2c_helper.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/Dr_road.dir/i2c_helper.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ssafy/1340574/S13P11A104/Dr_road/i2c_helper.cpp -o CMakeFiles/Dr_road.dir/i2c_helper.cpp.s
+
+CMakeFiles/Dr_road.dir/api_client.cpp.o: CMakeFiles/Dr_road.dir/flags.make
+CMakeFiles/Dr_road.dir/api_client.cpp.o: ../api_client.cpp
+CMakeFiles/Dr_road.dir/api_client.cpp.o: CMakeFiles/Dr_road.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/Dr_road.dir/api_client.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Dr_road.dir/api_client.cpp.o -MF CMakeFiles/Dr_road.dir/api_client.cpp.o.d -o CMakeFiles/Dr_road.dir/api_client.cpp.o -c /home/ssafy/1340574/S13P11A104/Dr_road/api_client.cpp
+
+CMakeFiles/Dr_road.dir/api_client.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/Dr_road.dir/api_client.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ssafy/1340574/S13P11A104/Dr_road/api_client.cpp > CMakeFiles/Dr_road.dir/api_client.cpp.i
+
+CMakeFiles/Dr_road.dir/api_client.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/Dr_road.dir/api_client.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ssafy/1340574/S13P11A104/Dr_road/api_client.cpp -o CMakeFiles/Dr_road.dir/api_client.cpp.s
+
 # Object files for target Dr_road
 Dr_road_OBJECTS = \
 "CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o" \
@@ -160,7 +202,10 @@ Dr_road_OBJECTS = \
 "CMakeFiles/Dr_road.dir/mainwindow.cpp.o" \
 "CMakeFiles/Dr_road.dir/gps_handler.cpp.o" \
 "CMakeFiles/Dr_road.dir/camera_handler.cpp.o" \
-"CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.o"
+"CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.o" \
+"CMakeFiles/Dr_road.dir/mag_module.cpp.o" \
+"CMakeFiles/Dr_road.dir/i2c_helper.cpp.o" \
+"CMakeFiles/Dr_road.dir/api_client.cpp.o"
 
 # External object files for target Dr_road
 Dr_road_EXTERNAL_OBJECTS =
@@ -171,13 +216,33 @@ Dr_road: CMakeFiles/Dr_road.dir/mainwindow.cpp.o
 Dr_road: CMakeFiles/Dr_road.dir/gps_handler.cpp.o
 Dr_road: CMakeFiles/Dr_road.dir/camera_handler.cpp.o
 Dr_road: CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.o
+Dr_road: CMakeFiles/Dr_road.dir/mag_module.cpp.o
+Dr_road: CMakeFiles/Dr_road.dir/i2c_helper.cpp.o
+Dr_road: CMakeFiles/Dr_road.dir/api_client.cpp.o
 Dr_road: CMakeFiles/Dr_road.dir/build.make
 Dr_road: /usr/lib/aarch64-linux-gnu/libQt5Widgets.so.5.15.3
 Dr_road: /usr/lib/aarch64-linux-gnu/libQt5SerialPort.so.5.15.3
+Dr_road: /usr/lib/libopencv_gapi.so.4.8.0
+Dr_road: /usr/lib/libopencv_highgui.so.4.8.0
+Dr_road: /usr/lib/libopencv_ml.so.4.8.0
+Dr_road: /usr/lib/libopencv_objdetect.so.4.8.0
+Dr_road: /usr/lib/libopencv_photo.so.4.8.0
+Dr_road: /usr/lib/libopencv_stitching.so.4.8.0
+Dr_road: /usr/lib/libopencv_video.so.4.8.0
+Dr_road: /usr/lib/libopencv_videoio.so.4.8.0
+Dr_road: /usr/lib/aarch64-linux-gnu/libcurl.so
+Dr_road: /usr/lib/aarch64-linux-gnu/libpython3.10.so
 Dr_road: /usr/lib/aarch64-linux-gnu/libQt5Gui.so.5.15.3
 Dr_road: /usr/lib/aarch64-linux-gnu/libQt5Core.so.5.15.3
+Dr_road: /usr/lib/libopencv_imgcodecs.so.4.8.0
+Dr_road: /usr/lib/libopencv_dnn.so.4.8.0
+Dr_road: /usr/lib/libopencv_calib3d.so.4.8.0
+Dr_road: /usr/lib/libopencv_features2d.so.4.8.0
+Dr_road: /usr/lib/libopencv_flann.so.4.8.0
+Dr_road: /usr/lib/libopencv_imgproc.so.4.8.0
+Dr_road: /usr/lib/libopencv_core.so.4.8.0
 Dr_road: CMakeFiles/Dr_road.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable Dr_road"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable Dr_road"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/Dr_road.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
