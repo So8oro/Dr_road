@@ -4,6 +4,7 @@
 #include <cmath>
 #include <QDebug>
 
+
 // Ä®¸¸ ÇÊÅÍ º¯¼ö
 float kalmanAngle = 0.0f;
 float kalmanP = 1.0f;
@@ -43,6 +44,16 @@ bool MagThread::initMag() {
     return true;
 }
 
+//const float soft_iron_matrix[2][2] = {
+//    {-0.001153f, -0.000758f},
+//    { 0.000854f, -0.001298f}
+//};
+const float soft_iron_matrix[2][2] = {
+    {0.00120f, 0.00010f},  // xÃà ½ºÄÉÀÏ Áõ°¡, cross-term °¨¼Ò
+    {-0.00005f, 0.00125f}  // yÃà ½ºÄÉÀÏ Áõ°¡
+};
+
+
 void MagThread::run() {
     if (!initMag()) {
         return;
@@ -51,9 +62,18 @@ void MagThread::run() {
     while (true) {
         int16_t mx_raw, my_raw, mz_raw;
         int16_t ax_raw, ay_raw, az_raw;
-        int offset_x = -140;
-        int offset_y = 125;
+
+
+
         if (mag_read(mx_raw, my_raw, mz_raw) && accel_read(ax_raw, ay_raw, az_raw)) {
+
+            if (mx_raw > max_mx) max_mx = mx_raw;
+            if (mx_raw < min_mx) min_mx = mx_raw;
+            if (my_raw > max_my) max_my = my_raw;
+            if (my_raw < min_my) min_my = my_raw;
+
+            int offset_x = (max_mx + min_mx) / 2;
+            int offset_y = (max_my + min_my) / 2;
 
             float ax = (float)ax_raw;
             float ay = (float)ay_raw;
@@ -67,19 +87,22 @@ void MagThread::run() {
 
             //qDebug() << QString::number(mx, 'f', 2).toFloat() <<","<< QString::number(my, 'f', 2).toFloat();
 
+            float mx_soft = soft_iron_matrix[0][0] * mx + soft_iron_matrix[0][1] * my;
+            float my_soft = soft_iron_matrix[1][0] * mx + soft_iron_matrix[1][1] * my;
+
             float roll  = atan2(ay, az);
             float pitch = atan2(-ax, sqrt(ay * ay + az * az));
 
-            float mx_comp = mx * cos(pitch) + mz * sin(pitch);
-            float my_comp = mx * sin(roll) * sin(pitch) + my * cos(roll) - mz * sin(roll) * cos(pitch);
+            float mx_comp = mx_soft * cos(pitch) + mz * sin(pitch);
+            float my_comp = mx_soft * sin(roll) * sin(pitch) + my_soft * cos(roll) - mz * sin(roll) * cos(pitch);
 
-            float heading = atan2(my_comp, mx_comp);
+            float heading = atan2(my_soft, mx_soft);
             float heading_deg = heading * 180.0f / M_PI;
 
             heading_deg = 360.0f - heading_deg;
             if (heading_deg >= 360.0f) heading_deg -= 360.0f;
 
-            // ÁøºÏ ¡æ ÀÚºÏ º¸Á¤
+            // A©ª¨¬I ¢®©¡ AU¨¬I ¨¬¢¬A¢´
             float magnetic_heading = heading_deg - MAGNETIC_DECLINATION;
             if (magnetic_heading < 0) magnetic_heading += 360.0f;
 
@@ -89,7 +112,8 @@ void MagThread::run() {
             qDebug() << "Heading (Magnetic North): " << magnetic_heading;
             qDebug() << "Filtered Heading (Magnetic): " << filtered_heading;
 
-            emit sendAzimuth((int)filtered_heading);
+            emit sendAzimuth((int)heading_deg);
+
         }
 
         msleep(100); // 10Hz
