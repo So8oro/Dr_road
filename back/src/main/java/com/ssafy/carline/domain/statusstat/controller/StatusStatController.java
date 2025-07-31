@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @Tag(name = "StatusStat", description = "결함 통계 API")
 @RestController
 @RequiredArgsConstructor
@@ -24,7 +26,7 @@ public class StatusStatController {
 
     @Operation(summary = "결함 통계 조회", description = "검색 조건에 따른 결함 통계 데이터를 조회합니다.")
     @GetMapping
-    public ApiResponse<StatusStatResponseDto> getStatus(@RequestBody StatusStatRequestDto statusStatRequestDto) {
+    public ApiResponse<List<StatusStatResponseDto>> getStatus(@RequestBody StatusStatRequestDto statusStatRequestDto) {
         return ApiResponse.success(HttpStatus.OK, "결함 통계 요청 성공",
                 statusStatService.getStatusStat(statusStatRequestDto));
     }

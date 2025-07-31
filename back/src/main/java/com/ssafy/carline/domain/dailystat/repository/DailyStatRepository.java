@@ -11,21 +11,37 @@ import java.util.List;
 
 public interface DailyStatRepository extends JpaRepository<Carline, Long> {
     @Query(value = """
-    SELECT 
-        DATE(c.found_at) AS date,
-        COUNT(*) AS newCount,
-        SUM(CASE WHEN c.is_repaired = false THEN 1 ELSE 0 END) AS incompleteCount
-    FROM carline c
-    WHERE (
-        (:locType = 'province' AND c.province = :location) OR
-        (:locType = 'city' AND c.city = :location) OR
-        (:locType = 'district' AND c.district = :location)
+    WITH RECURSIVE date_range AS (
+        SELECT :startDate AS date
+        UNION ALL
+        SELECT DATE_ADD(date, INTERVAL 1 DAY)
+        FROM date_range
+        WHERE date < :endDate
     )
-    AND DATE(c.found_at) BETWEEN :startDate AND :endDate
-    GROUP BY DATE(c.found_at)
-    ORDER BY DATE(c.found_at)
+    SELECT 
+        d.date AS date,
+        (
+            SELECT COUNT(*) FROM carline c1
+            WHERE DATE(c1.found_at) = d.date
+              AND (
+                  (:locType = 'province' AND c1.province = :location) OR
+                  (:locType = 'city' AND c1.city = :location) OR
+                  (:locType = 'district' AND c1.district = :location)
+              )
+        ) AS newCount,
+        (
+            SELECT COUNT(*) FROM carline c2
+            WHERE DATE(c2.repaired_at) = d.date
+              AND (
+                  (:locType = 'province' AND c2.province = :location) OR
+                  (:locType = 'city' AND c2.city = :location) OR
+                  (:locType = 'district' AND c2.district = :location)
+              )
+        ) AS completeCount
+    FROM date_range d
+    ORDER BY d.date
     """, nativeQuery = true)
-    List<DailyStatResponseDto> findStatByLocationAndDateRange(
+    List<DailyStatResponseDto> findStat(
             @Param("locType") String locType,
             @Param("location") String location,
             @Param("startDate") LocalDate startDate,

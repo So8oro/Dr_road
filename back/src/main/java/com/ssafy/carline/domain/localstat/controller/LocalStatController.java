@@ -1,5 +1,11 @@
 package com.ssafy.carline.domain.localstat.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.ssafy.carline.domain.localstat.dto.LocalStatRequestDto;
 import com.ssafy.carline.domain.localstat.dto.LocalStatResponseDto;
 import com.ssafy.carline.domain.localstat.service.LocalStatService;
@@ -8,8 +14,8 @@ import com.ssafy.carline.global.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+
+
 
 @Tag(name = "LocalStat", description = "지역 당일 통계 API")
 @RestController

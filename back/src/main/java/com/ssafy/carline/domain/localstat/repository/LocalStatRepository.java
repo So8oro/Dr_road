@@ -1,10 +1,17 @@
 package com.ssafy.carline.domain.localstat.repository;
 
 import com.ssafy.carline.domain.entity.Carline;
+import com.ssafy.carline.domain.localstat.dto.LocalStatResponseDto;
 import org.springframework.data.jpa.repository.JpaRepository;
-
-import java.util.List;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface LocalStatRepository extends JpaRepository<Carline, Long> {
-    List<Carline> findBy();
+    @Query(value = """
+    
+    """, nativeQuery = true)
+    LocalStatResponseDto findStat(
+            @Param("locType") String locType,
+            @Param("location") String location
+    );
 }

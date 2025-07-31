@@ -15,7 +15,7 @@ public class DailyStatService {
 	private final DailyStatRepository dailyStatRepository;
 
 	public List<DailyStatResponseDto> getDailyStat(DailyStatRequestDto dailyStatRequestDto) {
-		return dailyStatRepository.findStatByLocationAndDateRange(
+		return dailyStatRepository.findStat(
 				dailyStatRequestDto.getLocType(),
 				dailyStatRequestDto.getLocation(),
 				dailyStatRequestDto.getStartDate(),
