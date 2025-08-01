@@ -17,7 +17,6 @@ public class PeriodStatService {
         return periodStatRepository.findStat(
                 periodStatRequestDto.getLocType(),
                 periodStatRequestDto.getLocation(),
-                periodStatRequestDto.getStatus(),
                 periodStatRequestDto.getStartDate(),
                 periodStatRequestDto.getEndDate()
         );

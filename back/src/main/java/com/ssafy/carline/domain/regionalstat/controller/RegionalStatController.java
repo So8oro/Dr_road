@@ -15,6 +15,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @Tag(name = "RegionalStat", description = "지역 통계 API")
 @RestController
 @RequiredArgsConstructor
@@ -25,7 +27,7 @@ public class RegionalStatController {
 
     @Operation(summary = "지역별 통계 조회", description = "검색 조건에 따른 지역별 통계 데이터를 조회합니다.")
     @GetMapping
-    public ApiResponse<RegionalStatResponseDto> getStatus(@ModelAttribute RegionalStatRequestDto regionalStatRequestDto) {
+    public ApiResponse<List<RegionalStatResponseDto>> getStatus(@ModelAttribute RegionalStatRequestDto regionalStatRequestDto) {
         return ApiResponse.success(HttpStatus.OK, "지역별 통계 요청 성공",
                 regionalStatService.getRegionalStat(regionalStatRequestDto));
     }

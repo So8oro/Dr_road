@@ -11,7 +11,6 @@ import java.time.LocalDate;
 public class PeriodStatRequestDto {
     private String locType;
     private String location;
-    private String status;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate startDate;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
