@@ -11,18 +11,18 @@ import { routes as autoRoutes } from 'vue-router/auto-routes'
 const manualRoutes = [
   {
     path: '/',
-    name: 'Sample',
-    component: () => import('@/pages/SampleView.vue'),
-  },
-  {
-    path: '/dashboard',
-    name: 'Dashboard',
+    name: 'DashBoard',
     component: () => import('@/pages/DashboardView.vue'),
   },
   {
     path: '/map',
     name: 'Map',
     component: () => import('@/pages/MapView.vue'),
+  },
+  {
+    path: '/sample',
+    name: 'Sample',
+    component: () => import('@/pages/SampleView.vue'),
   }
 ]
 const router = createRouter({
