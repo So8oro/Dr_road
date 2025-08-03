@@ -1,6 +1,6 @@
 package com.ssafy.carline.domain.regionalstat.repository;
 
-import com.ssafy.carline.domain.entity.Carline;
+import com.ssafy.carline.domain.embedded.entity.Carline;
 import com.ssafy.carline.domain.regionalstat.dto.RegionalStat;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
