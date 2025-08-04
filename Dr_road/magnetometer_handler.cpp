@@ -129,9 +129,9 @@ void MagThread::run() {
 
             float filtered_heading = applyKalmanFilter(magnetic_heading);
 
-            qDebug() << "[DEBUG] heading_deg:" << heading_deg;
-            qDebug() << "[DEBUG] filtered_heading:" << filtered_heading;
-            emit sendAzimuth((int)heading_deg);
+            //qDebug() << "[DEBUG] heading_deg:" << heading_deg;
+            //qDebug() << "[DEBUG] filtered_heading:" << filtered_heading;
+            emit sendAzimuth((int)filtered_heading);
 
         }
 

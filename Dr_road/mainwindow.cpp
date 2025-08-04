@@ -38,8 +38,8 @@ MainWindow::MainWindow(QWidget *parent)
     connect(magHandler, &MagThread::sendAzimuth, this, &MainWindow::showAzimuth);
 
 
-    //cameraThread->start();
-    //gpsHandler->start();
+    cameraThread->start();
+    gpsHandler->start();
     magHandler->start();
 
 

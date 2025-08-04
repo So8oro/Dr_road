@@ -19,6 +19,12 @@ void CameraThread::run() {
             qDebug() << "[ERROR] Ä«¸Þ¶ó ¿­±â ½ÇÆÐ";
             return;
         }
+    cap.set(cv::CAP_PROP_FRAME_WIDTH, 1280);
+    cap.set(cv::CAP_PROP_FRAME_HEIGHT, 1024);
+
+    double actualWidth  = cap.get(cv::CAP_PROP_FRAME_WIDTH);
+    double actualHeight = cap.get(cv::CAP_PROP_FRAME_HEIGHT);
+    qDebug() << "[INFO]" << actualWidth << "x" << actualHeight;
     QElapsedTimer timer;
     timer.start();
 

@@ -5,7 +5,7 @@
 #include <vector>
 #include <curl/curl.h> // cURL 관련 타입들을 위해 필요
 
-// Box 구조체 정의
+// Box 구조체 정의 (api_client.cpp에서 JSON 파싱 시 내부적으로 사용됨)
 struct Box {
 	std::string category;
 	double dmgPerc;
@@ -21,14 +21,13 @@ int DebugCallback(CURL *handle, curl_infotype type, char *data, size_t size, voi
  * @brief API 요청을 multipart/form-data 형식으로 전송하는 함수
  * @param latitude 위도
  * @param longitude 경도
- * @param azimuth 방위각 (double 타입으로 변경)
- * @param boxes Box 객체 배열의 시작 포인터
- * @param boxNum boxes 배열에 포함된 Box 객체의 개수
+ * @param azimuth 방위각
+ * @param boxJsonPath box 정보가 담긴 JSON 파일의 경로 (예: "C:/path/to/boxes.json")
  * @param imagePath 전송할 이미지 파일의 절대 경로 (예: "C:/Users/SSAFY/Desktop/image.jpg")
  * @return API 요청 성공 시 0, 실패 시 1
  */
-int sendApiRequest(double latitude, double longitude, int azimuth, // azimuth 타입을 double로 변경
-				   Box* boxes, int boxNum,
+int sendApiRequest(double latitude, double longitude, double azimuth,
+				   const std::string& boxJsonPath, // Box JSON 파일 경로 추가
 				   const std::string& imagePath);
 
 #endif // API_CLIENT_H
