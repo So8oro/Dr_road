@@ -23,7 +23,7 @@ int read_Buffer(int Sfd, char *Sread_buffer);
 /****************************************/
 /************öè?ÍúÏ¢ùÞ?****************/
 /****************************************/
-int open_port(char *dev)
+int open_port(const char *dev)
 {
   int fd;
 

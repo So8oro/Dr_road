@@ -9,6 +9,9 @@
 #include "gps_handler.h"
 #include "magnetometer_handler.h"
 #include <QKeyEvent>
+#include <QDialog>
+#include <calendar.h>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -17,18 +20,11 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->setupUi(this);
 
-    // Ä«¸Þ¶ó QLabel ¼³Á¤ (½Ç½Ã°£ ÇÁ·¹ÀÓ)
     ui->label_camera->setScaledContents(true);
     ui->label_camera->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
-    // °áÇÔ ÀÌ¹ÌÁö QLabel ¼³Á¤
     ui->label_defect->setScaledContents(true);
-    ui->label_camera->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-
-    // Ä«¸Þ¶ó ½º·¹µå »ý¼º ¹× ¿¬°á
-//    CameraThread *cameraThread = new CameraThread();
-//    GpsThread *gpsHandler = new GpsThread();
-//    MagThread *magHandler = new MagThread();
+    ui->label_defect->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
     cameraThread = new CameraThread(this);
     gpsHandler = new GpsThread(this);
@@ -41,16 +37,16 @@ MainWindow::MainWindow(QWidget *parent)
     connect(magHandler, &MagThread::magConnect, this, &MainWindow::onMagStatusChanged);
     connect(magHandler, &MagThread::sendAzimuth, this, &MainWindow::showAzimuth);
 
-    cameraThread->start();
-    //gpsHandler->start();       // ? ÀÌ ÁÙÀ» Ãß°¡ÇÏ¼¼¿ä (run() ½ÇÇà)
-    magHandler->start();       // ? ÀÚ·Â°èµµ ÇÊ¿äÇÏ¸é ½ÃÀÛ
+
+    //cameraThread->start();
+    //gpsHandler->start();
+    magHandler->start();
 
 
-    // ½Ã°£ Ç¥½Ã Å¸ÀÌ¸Ó
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
-    timer->start(1000);  // 1ÃÊ¸¶´Ù °»½Å
-    updateDateTime();     // ÃÊ±â Ç¥½Ã
+    timer->start(1000);
+    updateDateTime();
 }
 
 MainWindow::~MainWindow() {
@@ -93,15 +89,18 @@ void MainWindow::onMagStatusChanged(bool connected) {
     }
 }
 void MainWindow::showAzimuth(int Azimuth) {
+    if (!ui || !ui->label_azi) {
+        qDebug() << "[ERROR] label_azi is null!";
+        return;
+    }
 
-    if (Azimuth >= 0 && Azimuth <= 360)  // 0µµµµ Æ÷ÇÔµÇµµ·Ï!
-    {
+    if (Azimuth >= 0 && Azimuth <= 360) {
         ui->label_azi->setText(QString::number(Azimuth));
         cur_azi = Azimuth;
     }
-    else
+    else {
         ui->label_azi->setText("Invalid");
-
+    }
 }
 void MainWindow::showGpsdata(double latitude, double longitude) {
 
@@ -122,10 +121,9 @@ void MainWindow::writeLog(const QString& message)
         dir.mkpath(".");
 
     // 2. ³¯Â¥ ±â¹Ý ÆÄÀÏ ÀÌ¸§
-    QString dateStr = QDate::currentDate().toString("yyyyMMdd");
-    QString filePath = QString("%1/system_log_%2.txt").arg(logDirPath, dateStr);
+    QString todayStr = QDate::currentDate().toString("yyyyMMdd");
+    QString filePath = QString("%1/system_log_%2.txt").arg(logDirPath, todayStr);
 
-    // 3. Å¸ÀÓ½ºÅÆÇÁ Æ÷ÇÔ ·Î±× ¸Þ½ÃÁö
     QString timeStr = QTime::currentTime().toString("hh:mm:ss");
     QString logLine = QString("[%1] %2").arg(timeStr, message);
     // ÆÄÀÏ¿¡ ·Î±× ¾²±â
@@ -135,9 +133,10 @@ void MainWindow::writeLog(const QString& message)
         out << logLine << "\n";
         file.close();
     }
-
-    // UI¿¡ ·Î±× Ç¥½Ã (ÀÚµ¿ ½ºÅ©·Ñ Æ÷ÇÔ)
-    ui->log_viewer->appendPlainText(logLine);  // QTextEditÀÌ¸é append(), QPlainTextEditÀÌ¸é appendPlainText()
+    if (todayStr == currentLogFileDate) {
+            logLines << logLine;
+            ui->log_viewer->appendPlainText(logLine);
+        }
 }
 void MainWindow::keyPressEvent(QKeyEvent *event)
 {
@@ -155,4 +154,88 @@ void MainWindow::toggleFullscreen()
         showFullScreen(); // ÀüÃ¼È­¸é ¸ðµå
         isFullScreenMode = true;
     }
+}
+
+void MainWindow::on_open_btn_clicked() {
+    qDebug() << "on_open_btn_clicked called!";
+    CalendarDialog dialog(this);
+    if (dialog.exec() == QDialog::Accepted) {
+        QDate selected = dialog.selectedDate();
+        QString dateStr = selected.toString("yyyyMMdd");
+        QString fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(dateStr);
+
+        loadLogFile(fileName);  // ·Î±× ÆÄÀÏ ÀÐ±â
+
+        // ? ÇöÀç UI »óÅÂ¿¡¼­ ÇÊÅÍ¸µ ¹Ù·Î Àû¿ë
+        QString s1 = ui->search1->text();
+        QString s2 = ui->search2->text();
+        QString f1 = ui->filter1->text();
+        QString f2 = ui->filter2->text();
+        bool isAnd = ui->and_radio->isChecked();
+
+        set_filter_search(s1, s2, f1, f2, isAnd);
+    }
+}
+
+
+void MainWindow::loadLogFile(const QString &filePath) {
+    QFile file(filePath);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QMessageBox::warning(this, "ÆÄÀÏ ¿­±â ¿À·ù", filePath + " ÆÄÀÏÀ» ¿­ ¼ö ¾ø½À´Ï´Ù.");
+        return;
+    }
+
+    QTextStream in(&file);
+    logLines.clear();
+    while (!in.atEnd()) {
+        logLines << in.readLine();
+    }
+    //ui->log_viewer->setPlainText(logLines.join("\n"));
+    file.close();
+
+    // ?? ÆÄÀÏ¸í¿¡¼­ ³¯Â¥ Á¤º¸ ÃßÃâ ÈÄ currentLogFileDate ¾÷µ¥ÀÌÆ®
+    QFileInfo info(filePath);
+    QString baseName = info.baseName();  // ¿¹: "system_log_20250803"
+    QString datePart = baseName.right(8); // ¸¶Áö¸· 8ÀÚ¸® "20250803"
+    currentLogFileDate = datePart;
+}
+
+void MainWindow::set_filter_search(const QString& search1,
+                                   const QString& search2,
+                                   const QString& filter1,
+                                   const QString& filter2,
+                                   bool isAndSearch) {
+    QStringList filtered;
+
+    bool hasSearch = !search1.trimmed().isEmpty() || !search2.trimmed().isEmpty();
+    bool hasFilter = !filter1.trimmed().isEmpty() || !filter2.trimmed().isEmpty();
+
+    // ?? ¾Æ¹« °Ë»ö¾îµµ ¾ø´Â °æ¿ì: ÀüÃ¼ ·Î±× Ãâ·Â
+    if (!hasSearch && !hasFilter) {
+        ui->log_viewer->setPlainText(logLines.join("\n"));
+        return;
+    }
+
+    for (const QString& line : logLines) {
+        // ?? ÇÊÅÍ Å°¿öµå Á¶°Ç
+        if (!filter1.trimmed().isEmpty() && line.contains(filter1, Qt::CaseInsensitive))
+            continue;
+        if (!filter2.trimmed().isEmpty() && line.contains(filter2, Qt::CaseInsensitive))
+            continue;
+
+        // ?? °Ë»ö Å°¿öµå Á¶°Ç
+        bool match = true;
+        if (hasSearch) {
+            bool contains1 = !search1.trimmed().isEmpty() && line.contains(search1, Qt::CaseInsensitive);
+            bool contains2 = !search2.trimmed().isEmpty() && line.contains(search2, Qt::CaseInsensitive);
+            match = isAndSearch ? (contains1 && contains2)
+                                : (contains1 || contains2);
+        }
+
+        if (match) {
+            filtered << line;
+        }
+    }
+
+    ui->log_viewer->setPlainText(filtered.join("\n"));
 }

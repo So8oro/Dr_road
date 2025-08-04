@@ -6,6 +6,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o.d"
   "CMakeFiles/Dr_road.dir/api_client.cpp.o"
   "CMakeFiles/Dr_road.dir/api_client.cpp.o.d"
+  "CMakeFiles/Dr_road.dir/calendar.cpp.o"
+  "CMakeFiles/Dr_road.dir/calendar.cpp.o.d"
   "CMakeFiles/Dr_road.dir/camera_handler.cpp.o"
   "CMakeFiles/Dr_road.dir/camera_handler.cpp.o.d"
   "CMakeFiles/Dr_road.dir/gps_handler.cpp.o"

@@ -19,6 +19,7 @@ void GpsThread::run()
 
     int fd = open_port("/dev/ttyACM0");
        if (set_com_config(fd, 115200, 8, 'N', 1) < 0) {
+           qDebug()<<"gps init failed";
            emit gpsConnect(false);
            return;
        }
@@ -27,6 +28,7 @@ void GpsThread::run()
     char buffer[BUFFER_SIZE];
     while (true)
     {
+
         memset(buffer, 0, BUFFER_SIZE);
         int size = read_Buffer(fd, buffer);
         if (size > 0)
@@ -38,6 +40,7 @@ void GpsThread::run()
 
                 QString str_lat = QString::fromLatin1(Save_Data.Slatitude);
                 QString str_lon = QString::fromLatin1(Save_Data.Slongitude);
+                qDebug()<<"lat : "<<str_lat <<", lon :"<< str_lon;
                 gps_data.latitude = str_lat.toDouble();
                 gps_data.longitude = str_lon.toDouble();
                 emit gpsUpdated(gps_data.latitude,gps_data.longitude);

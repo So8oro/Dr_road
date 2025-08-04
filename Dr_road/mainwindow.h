@@ -33,6 +33,15 @@ private slots:
     void showAzimuth(int filtered_heading);
     void showGpsdata(double latitude, double longitude);
     void writeLog(const QString& message);
+    void on_open_btn_clicked();
+    void loadLogFile(const QString &filePath);
+    void set_filter_search(const QString& search1,
+                           const QString& search2,
+                           const QString& filter1,
+                           const QString& filter2,
+                           bool isAndSearch
+                           );
+
 
 private:
     Ui::MainWindow *ui;
@@ -47,6 +56,14 @@ private:
     double cur_lat;
     double cur_lon;
     int cur_azi;
+    QStringList logLines;
+    QString currentLogFileDate;
+    QString f2;
+    QString f1;
+    QString s1;
+    QString s2;
+    bool isAnd;
+
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;

@@ -190,6 +190,30 @@ api_client.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/api_client.cpp.s
 .PHONY : api_client.cpp.s
 
+calendar.o: calendar.cpp.o
+.PHONY : calendar.o
+
+# target to build an object file
+calendar.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/calendar.cpp.o
+.PHONY : calendar.cpp.o
+
+calendar.i: calendar.cpp.i
+.PHONY : calendar.i
+
+# target to preprocess a source file
+calendar.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/calendar.cpp.i
+.PHONY : calendar.cpp.i
+
+calendar.s: calendar.cpp.s
+.PHONY : calendar.s
+
+# target to generate assembly for a file
+calendar.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/calendar.cpp.s
+.PHONY : calendar.cpp.s
+
 camera_handler.o: camera_handler.cpp.o
 .PHONY : camera_handler.o
 
@@ -374,6 +398,9 @@ help:
 	@echo "... api_client.o"
 	@echo "... api_client.i"
 	@echo "... api_client.s"
+	@echo "... calendar.o"
+	@echo "... calendar.i"
+	@echo "... calendar.s"
 	@echo "... camera_handler.o"
 	@echo "... camera_handler.i"
 	@echo "... camera_handler.s"

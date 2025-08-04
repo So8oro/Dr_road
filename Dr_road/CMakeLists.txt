@@ -27,6 +27,7 @@ set(PROJECT_SOURCES
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    dialog.ui
     gps_handler.cpp
     gps_handler.h
     camera_handler.cpp
@@ -44,6 +45,8 @@ set(PROJECT_SOURCES
     api_client.cpp
     api_client.h
     json.hpp
+    calendar.cpp
+    calendar.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)

@@ -514,6 +514,9 @@ CMakeFiles/Dr_road.dir/mainwindow.cpp.o: \
  /usr/include/aarch64-linux-gnu/qt5/QtGui/qglyphrun.h \
  /usr/include/aarch64-linux-gnu/qt5/QtGui/qrawfont.h \
  /usr/include/aarch64-linux-gnu/qt5/QtGui/qfontdatabase.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QPushButton \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QStatusBar \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qstatusbar.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QTabWidget \
@@ -522,4 +525,6 @@ CMakeFiles/Dr_road.dir/mainwindow.cpp.o: \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QWidget \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qwidget.h \
  /usr/include/aarch64-linux-gnu/qt5/QtGui/QKeyEvent \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qevent.h
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qevent.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QDialog \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qdialog.h
