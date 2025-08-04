@@ -6,7 +6,6 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -22,17 +21,22 @@ public class Carline {
     @Column(name = "carline_id")
     private Long carlineId;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "line_image_id", nullable = false)
+    private LineImage lineImage;
+
     @Column(name = "section_id", nullable = false)
     private Long sectionId;
 
-    @Column(nullable = false)
-    private String category;
+//    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private CategoryType category;
 
     @Column(nullable = false)
-    private Double x;
+    private Double latitude;
 
     @Column(nullable = false)
-    private Double y;
+    private Double longitude;
 
     @Column(name = "dmg_perc", nullable = false)
     private Double dmgPerc;
@@ -62,4 +66,21 @@ public class Carline {
 
     @Column(nullable = false)
     private String district;
+
+    public static Carline of(LineImage lineImage, Long sectionId, String category, Double latitude, Double longitude, Double dmgPerc, String province, String city, String district) {
+        return Carline.builder()
+                .lineImage(lineImage)
+                .sectionId(sectionId)
+                .category(CategoryType.TRAFFIC_LANE)
+                .latitude(latitude)
+                .longitude(longitude)
+                .dmgPerc(dmgPerc)
+                .province(province)
+                .city(city)
+                .district(district)
+                .isDeleted(false)
+                .isRepaired(false)
+                .repairedAt(LocalDateTime.now())
+                .build();
+    }
 }
