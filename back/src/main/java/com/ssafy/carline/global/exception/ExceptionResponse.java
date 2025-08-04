@@ -2,6 +2,7 @@ package com.ssafy.carline.global.exception;
 
 import lombok.*;
 
+@Getter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
