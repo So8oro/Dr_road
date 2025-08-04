@@ -13,8 +13,8 @@ public class LocalStatService {
     private final LocalStatRepository localStatRepository;
     public LocalStatResponseDto getLocalStat(LocalStatRequestDto localStatRequestDto) {
         return localStatRepository.findStat(
-            localStatRequestDto.getLocType(),
-            localStatRequestDto.getLocation()
+            localStatRequestDto.locType(),
+            localStatRequestDto.location()
         );
     }
 }

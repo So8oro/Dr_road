@@ -1,6 +1,7 @@
 package com.ssafy.carline.domain.localstat.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,8 +28,9 @@ public class LocalStatController {
 
     @Operation(summary = "지역 당일 통계 조회", description = "검색 조건에 따른 지역의 당일 통계 정보를 반환합니다.")
     @GetMapping
-    public ApiResponse<LocalStatResponseDto> get(@ModelAttribute LocalStatRequestDto localStatRequestDto) {
-        return ApiResponse.success(HttpStatus.OK, "지역 당일 통계 요청 성공",
-                localStatService.getLocalStat(localStatRequestDto));
+    public ResponseEntity<ApiResponse<LocalStatResponseDto>> get(@ModelAttribute LocalStatRequestDto localStatRequestDto) {
+        return ResponseEntity.status(HttpStatus.OK).
+                body(ApiResponse.success(HttpStatus.OK, "지역 당일 통계 요청 성공",
+                localStatService.getLocalStat(localStatRequestDto)));
     }
 }

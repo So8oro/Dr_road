@@ -19,11 +19,11 @@ public class RegionalStatService {
 
 	public List<RegionalStatResponseDto> getRegionalStat(RegionalStatRequestDto regionalStatRequestDto) {
 		return regionalStatRepository.findStat(
-				regionalStatRequestDto.getLocType(),
-				regionalStatRequestDto.getLocation(),
-				regionalStatRequestDto.getStatus(),
-				regionalStatRequestDto.getStartDate(),
-				regionalStatRequestDto.getEndDate()
+				regionalStatRequestDto.locType(),
+				regionalStatRequestDto.location(),
+				regionalStatRequestDto.status(),
+				regionalStatRequestDto.startDate(),
+				regionalStatRequestDto.endDate()
 				).stream()
 				.collect(Collectors.groupingBy(RegionalStat::getLocation))
 				.entrySet().stream()

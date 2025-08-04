@@ -1,6 +1,7 @@
 package com.ssafy.carline.domain.regionalstat.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,9 +28,10 @@ public class RegionalStatController {
 
     @Operation(summary = "지역별 통계 조회", description = "검색 조건에 따른 지역별 통계 데이터를 조회합니다.")
     @GetMapping
-    public ApiResponse<List<RegionalStatResponseDto>> getStatus(@ModelAttribute RegionalStatRequestDto regionalStatRequestDto) {
-        return ApiResponse.success(HttpStatus.OK, "지역별 통계 요청 성공",
-                regionalStatService.getRegionalStat(regionalStatRequestDto));
+    public ResponseEntity<ApiResponse<List<RegionalStatResponseDto>>> getStatus(@ModelAttribute RegionalStatRequestDto regionalStatRequestDto) {
+        return ResponseEntity.status(HttpStatus.OK).
+                body(ApiResponse.success(HttpStatus.OK, "지역별 통계 요청 성공",
+                regionalStatService.getRegionalStat(regionalStatRequestDto)));
     }
 }
 

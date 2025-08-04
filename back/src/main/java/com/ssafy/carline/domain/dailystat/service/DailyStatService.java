@@ -16,10 +16,10 @@ public class DailyStatService {
 
 	public List<DailyStatResponseDto> getDailyStat(DailyStatRequestDto dailyStatRequestDto) {
 		return dailyStatRepository.findStat(
-				dailyStatRequestDto.getLocType(),
-				dailyStatRequestDto.getLocation(),
-				dailyStatRequestDto.getStartDate(),
-				dailyStatRequestDto.getEndDate()
+				dailyStatRequestDto.locType(),
+				dailyStatRequestDto.location(),
+				dailyStatRequestDto.startDate(),
+				dailyStatRequestDto.endDate()
 		);
 	}
 

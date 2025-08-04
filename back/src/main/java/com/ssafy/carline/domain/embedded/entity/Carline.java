@@ -26,6 +26,9 @@ public class Carline {
     private Long sectionId;
 
     @Column(nullable = false)
+    private String category;
+
+    @Column(nullable = false)
     private Double x;
 
     @Column(nullable = false)

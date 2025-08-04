@@ -15,10 +15,10 @@ public class PeriodStatService {
     private final PeriodStatRepository periodStatRepository;
     public List<PeriodStatResponseDto> getPeriodStat(PeriodStatRequestDto periodStatRequestDto) {
         return periodStatRepository.findStat(
-                periodStatRequestDto.getLocType(),
-                periodStatRequestDto.getLocation(),
-                periodStatRequestDto.getStartDate(),
-                periodStatRequestDto.getEndDate()
+                periodStatRequestDto.locType(),
+                periodStatRequestDto.location(),
+                periodStatRequestDto.startDate(),
+                periodStatRequestDto.endDate()
         );
     }
 }

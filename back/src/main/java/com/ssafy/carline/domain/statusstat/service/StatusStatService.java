@@ -17,11 +17,11 @@ public class StatusStatService {
 
 	public List<StatusStatResponseDto> getStatusStat(StatusStatRequestDto statusStatRequestDto) {
 		return statusStatRepository.findStat(
-				statusStatRequestDto.getLocType(),
-				statusStatRequestDto.getLocation(),
-				statusStatRequestDto.getStatus(),
-				statusStatRequestDto.getStartDate(),
-				statusStatRequestDto.getEndDate()
+				statusStatRequestDto.locType(),
+				statusStatRequestDto.location(),
+				statusStatRequestDto.status(),
+				statusStatRequestDto.startDate(),
+				statusStatRequestDto.endDate()
 		);
 	}
 }
