@@ -1,12 +1,7 @@
 <template>
-  <v-app id="sidebar">
-    <side-bar />
-    <v-main>
-      <router-view />
-    </v-main>
-  </v-app>
+  <router-view />
 </template>
 
 <script setup>
-  //
+// App.vue is now minimal - layouts handle the UI structure
 </script>
