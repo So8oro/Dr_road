@@ -1,8 +1,8 @@
 <template>
   <v-app id="sidebar">
-    <side-bar/>
+    <side-bar />
     <v-main>
-      <router-view/>
+      <router-view />
     </v-main>
   </v-app>
 </template>

@@ -4,9 +4,8 @@
  * Automatic routes for `./src/pages/*.vue`
  */
 
-// Composables
-import { createRouter, createWebHistory } from 'vue-router/auto'
 import { setupLayouts } from 'virtual:generated-layouts'
+import { createRouter, createWebHistory } from 'vue-router/auto'
 import { routes as autoRoutes } from 'vue-router/auto-routes'
 const manualRoutes = [
   {
@@ -23,11 +22,11 @@ const manualRoutes = [
     path: '/sample',
     name: 'Sample',
     component: () => import('@/pages/SampleView.vue'),
-  }
+  },
 ]
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: setupLayouts([... autoRoutes, ...manualRoutes]),
+  routes: setupLayouts([...autoRoutes, ...manualRoutes]),
 })
 
 // Workaround for https://github.com/vitejs/vite/issues/11804
