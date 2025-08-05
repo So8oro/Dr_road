@@ -1,5 +1,6 @@
 file(REMOVE_RECURSE
   "CMakeFiles/Dr_road_autogen"
+  "Dr_road_autogen/include/ui_dialog.h"
   "Dr_road_autogen/include/ui_mainwindow.h"
   "Dr_road_autogen/mocs_compilation.cpp"
 )

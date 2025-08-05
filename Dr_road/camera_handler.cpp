@@ -19,8 +19,8 @@ void CameraThread::run() {
             qDebug() << "[ERROR] Ä«¸Þ¶ó ¿­±â ½ÇÆÐ";
             return;
         }
-    cap.set(cv::CAP_PROP_FRAME_WIDTH, 1280);
-    cap.set(cv::CAP_PROP_FRAME_HEIGHT, 1024);
+    cap.set(cv::CAP_PROP_FRAME_WIDTH, 720);
+    cap.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
 
     double actualWidth  = cap.get(cv::CAP_PROP_FRAME_WIDTH);
     double actualHeight = cap.get(cv::CAP_PROP_FRAME_HEIGHT);
@@ -48,7 +48,7 @@ void CameraThread::run() {
             }
         emit frameReady(convertToQImage(frame));
 
-        if (timer.elapsed() > 1000) {
+        if (timer.elapsed() > 2000) {
             timer.restart();
             cv::imwrite(tempPath.toStdString(), frame);
 

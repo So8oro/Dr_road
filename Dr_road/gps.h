@@ -33,7 +33,7 @@ void read_GPS_Data(char *Gps_Buffer)
 {
   char* GPS_DATAHead;
   char* GPS_DATATail;
-  if ((GPS_DATAHead = strstr(Gps_Buffer, "$GPRMC,")) != NULL || (GPS_DATAHead =strstr(Gps_Buffer, "$GNRMC")) != NULL ){
+  if ((GPS_DATAHead = strstr(Gps_Buffer, "$GPRMC,")) != NULL || (GPS_DATAHead =strstr(Gps_Buffer, "$GPGSV")) != NULL ){
     if (((GPS_DATATail = strstr(GPS_DATAHead, "\n")) != NULL) && (GPS_DATATail >GPS_DATAHead)){
       memset(Save_Data.GPS_DATA, 0, strlen(Save_Data.GPS_DATA));
       memcpy(Save_Data.GPS_DATA, GPS_DATAHead, GPS_DATATail - GPS_DATAHead);
@@ -49,7 +49,7 @@ void parse_GpsDATA()
   if (Save_Data.GetData_Flag){
     Save_Data.GetData_Flag = 0;
 
-    //printf("%s\n",Save_Data.GPS_DATA);
+    printf("%s\n",Save_Data.GPS_DATA);
 
     for (int i = 0 ; i <= 6 ; i++){
       if (i == 0){

@@ -1,7 +1,7 @@
 CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/mocs_compilation.cpp \
  /usr/include/stdc-predef.h \
- /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/moc_camera_handler.cpp \
+ /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/moc_calendar.cpp \
  /usr/include/c++/11/memory /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/aarch64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/aarch64-linux-gnu/c++/11/bits/os_defines.h \
@@ -114,12 +114,11 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /usr/include/c++/11/bits/atomic_base.h \
  /usr/include/c++/11/bits/atomic_lockfree_defines.h \
  /usr/include/c++/11/backward/auto_ptr.h \
- /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../camera_handler.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/QThread \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qthread.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qobject.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qobjectdefs.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qnamespace.h \
+ /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../calendar.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QDialog \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qdialog.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qtguiglobal.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qglobal.h \
  /usr/include/c++/11/cstddef /usr/include/assert.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qconfig.h \
@@ -154,7 +153,14 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qglobalstatic.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qnumeric.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qversiontagging.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qtgui-config.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qwidget.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qwindowdefs.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qobjectdefs.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qnamespace.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qobject.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qstring.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qchar.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qbytearray.h \
@@ -232,6 +238,51 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /usr/include/c++/11/chrono /usr/include/c++/11/ratio \
  /usr/include/c++/11/limits /usr/include/c++/11/ctime \
  /usr/include/c++/11/bits/parse_numbers.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qmargins.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qpaintdevice.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qrect.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qsize.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qpoint.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qpalette.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qcolor.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qrgb.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qrgba64.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qbrush.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qmatrix.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qpolygon.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qregion.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qdatastream.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qiodevice.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qline.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qtransform.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qimage.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qpixelformat.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qpixmap.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qsharedpointer.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qshareddata.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qhash.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qfont.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qfontmetrics.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qfontinfo.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qcursor.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qkeysequence.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QCalendarWidget \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qcalendarwidget.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qdatetime.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QDialogButtonBox \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qlayout.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
+ /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/moc_camera_handler.cpp \
+ /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../camera_handler.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/QThread \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qthread.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qdeadlinetimer.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qelapsedtimer.h \
  /usr/include/c++/11/future /usr/include/c++/11/mutex \
@@ -242,31 +293,10 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /usr/include/c++/11/bits/std_thread.h \
  /usr/include/aarch64-linux-gnu/qt5/QtGui/QImage \
  /usr/include/aarch64-linux-gnu/qt5/QtGui/qimage.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qtguiglobal.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qtgui-config.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qcolor.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qrgb.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qrgba64.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qpaintdevice.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qwindowdefs.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qrect.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qmargins.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qsize.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qpoint.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qpixelformat.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qtransform.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qmatrix.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qpolygon.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qregion.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qdatastream.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qiodevice.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qline.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/QElapsedTimer \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qelapsedtimer.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/QDateTime \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qdatetime.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qshareddata.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qhash.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/QDir \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qdir.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qfileinfo.h \
@@ -280,8 +310,6 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qvariant.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qset.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qsharedpointer.h \
- /usr/include/aarch64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
  /usr/include/opencv4/opencv2/opencv.hpp \
  /usr/include/opencv4/opencv2/opencv_modules.hpp \
  /usr/include/opencv4/opencv2/core.hpp \
@@ -445,19 +473,6 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../mainwindow.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QMainWindow \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
- /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
- /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
- /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qwidget.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qpalette.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qbrush.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qimage.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qpixmap.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qfont.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qfontmetrics.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qfontinfo.h \
- /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qcursor.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qkeysequence.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
  /usr/include/aarch64-linux-gnu/qt5/QtGui/qicon.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/QTimer \

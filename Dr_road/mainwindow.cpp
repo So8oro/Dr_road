@@ -12,6 +12,8 @@
 #include <QDialog>
 #include <calendar.h>
 #include <QMessageBox>
+#include "api_client.h"
+#include "json.hpp"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -58,9 +60,13 @@ void MainWindow::onFrameReady(const QImage &img) {
 }
 
 void MainWindow::onDefectDetected(const QImage &img, const QString& imagePath) {
+    const QString jsonPath = "/home/ssafy/result/json/boxes.json";
     ui->label_defect->setPixmap(QPixmap::fromImage(img));
     writeLog("Defect detected");
-    //sendApiRequest(cur_lat, cur_lon, cur_azi, boxes, 1, imagePath.toStdString());
+
+    sendApiRequest(cur_lat, cur_lon, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
+
+    //sendApiRequest(37.4512191, 127.240545, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
 }
 
 void MainWindow::updateDateTime() {

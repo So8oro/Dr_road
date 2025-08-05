@@ -25,7 +25,7 @@ int DebugCallback(CURL *handle, curl_infotype type, char *data, size_t size, voi
 }
 
 // sendApiRequest 함수 구현
-int sendApiRequest(double latitude, double longitude, double azimuth,
+int sendApiRequest(double latitude, double longitude, int azimuth,
                    const std::string& boxJsonPath, // Box JSON 파일 경로
                    const std::string& imagePath) {
 

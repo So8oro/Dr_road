@@ -12,7 +12,7 @@ const float Q_angle = 0.01f;  // CA¡¤I¨ù¨ù¨ö¨¬ ©øeAIAi
 const float R_measure = 2.0f; // A©ªA¢´ ©øeAIAi
 
 // A©ª¨¬I ¢®©¡ AU¨¬I ¨¬?E?A¡í A¡×CN AU¡¾a ¨¡iA¡À (¨ù¡©¢¯i ¡¾aA¨ª ¨úa +7¥ì¥ì)
-const float MAGNETIC_DECLINATION = 7.0f;
+const float MAGNETIC_DECLINATION = 8.0f;
 
 float applyKalmanFilter(float newAngle) {
     kalmanP += Q_angle;
@@ -131,7 +131,7 @@ void MagThread::run() {
 
             //qDebug() << "[DEBUG] heading_deg:" << heading_deg;
             //qDebug() << "[DEBUG] filtered_heading:" << filtered_heading;
-            emit sendAzimuth((int)filtered_heading);
+            emit sendAzimuth((int)magnetic_heading);
 
         }
 

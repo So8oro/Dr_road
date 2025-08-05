@@ -26,7 +26,7 @@ int DebugCallback(CURL *handle, curl_infotype type, char *data, size_t size, voi
  * @param imagePath 전송할 이미지 파일의 절대 경로 (예: "C:/Users/SSAFY/Desktop/image.jpg")
  * @return API 요청 성공 시 0, 실패 시 1
  */
-int sendApiRequest(double latitude, double longitude, double azimuth,
+int sendApiRequest(double latitude, double longitude, int azimuth,
 				   const std::string& boxJsonPath, // Box JSON 파일 경로 추가
 				   const std::string& imagePath);
 
