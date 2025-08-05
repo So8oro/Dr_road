@@ -1,0 +1,24 @@
+package com.ssafy.carline.service;
+
+import com.ssafy.carline.dto.request.PeriodStatRequestDto;
+import com.ssafy.carline.dto.response.PeriodStatResponseDto;
+import com.ssafy.carline.repository.PeriodStatRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class PeriodStatService {
+
+    private final PeriodStatRepository periodStatRepository;
+    public List<PeriodStatResponseDto> getPeriodStat(PeriodStatRequestDto periodStatRequestDto) {
+        return periodStatRepository.findStat(
+                periodStatRequestDto.locType(),
+                periodStatRequestDto.location(),
+                periodStatRequestDto.startDate(),
+                periodStatRequestDto.endDate()
+        );
+    }
+}
