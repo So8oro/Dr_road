@@ -1,7 +1,5 @@
 FROM openjdk:21-jdk
 
-ENV TZ=Asia/Seoul
-
 WORKDIR /app
 
 ARG JAR_FILE=build/libs/*.jar
