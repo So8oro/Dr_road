@@ -32,8 +32,8 @@ public interface PeriodStatRepository extends JpaRepository<Carline, Long> {
         ) AS completeCount,
         (
             SELECT COUNT(*) FROM carline c2
-            WHERE c2.is_repaired = false
-              AND DATE(c2.found_at) <= d.date
+            WHERE DATE(c2.found_at) <= d.date
+              AND (DATE(c2.repaired_at) < :startDate OR DATE(c2.repaired_at) > d.date)
               AND (
                   (:locType = 'province' AND c2.province = :location) OR
                   (:locType = 'city' AND c2.city = :location) OR

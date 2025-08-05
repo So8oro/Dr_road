@@ -16,11 +16,18 @@ public interface StatusStatRepository extends JpaRepository<Carline, Long> {
         ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER(), 1) AS portion
     FROM carline c
     WHERE 
-        (:locType = 'province' AND c.province = :location) OR
-        (:locType = 'city' AND c.city = :location) OR
-        (:locType = 'district' AND c.district = :location)
-        AND c.status = :status
-        AND c.found_at BETWEEN :startDate AND :endDate
+        (
+            (:locType = 'province' AND c.province = :location) OR
+            (:locType = 'city' AND c.city = :location) OR
+            (:locType = 'district' AND c.district = :location)
+        )
+        AND (
+            (:status = 'new' AND DATE(c.found_at) BETWEEN :startDate AND :endDate)
+            OR
+            (:status = 'complete' AND c.is_repaired = true AND DATE(c.repaired_at) BETWEEN :startDate AND :endDate)
+            OR
+            (:status = 'incomplete' AND DATE(c.found_at) <= :endDate AND DATE(c.repaired_at) NOT BETWEEN :startDate AND :endDate)
+        )
     GROUP BY c.category
     """, nativeQuery = true)
     List<StatusStatResponseDto> findStat(

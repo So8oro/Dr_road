@@ -18,6 +18,16 @@ public class RegionalStatService {
 	private final RegionalStatRepository regionalStatRepository;
 
 	public List<RegionalStatResponseDto> getRegionalStat(RegionalStatRequestDto regionalStatRequestDto) {
+		List<RegionalStatDto> result = regionalStatRepository.findStat(
+				regionalStatRequestDto.locType(),
+				regionalStatRequestDto.location(),
+				regionalStatRequestDto.status(),
+				regionalStatRequestDto.startDate(),
+				regionalStatRequestDto.endDate()
+		);
+		for (RegionalStatDto dto : result) {
+			System.out.println(dto.getLocation() + " / " + dto.getCategory() + " / " + dto.getCount());
+		}
 		return regionalStatRepository.findStat(
 				regionalStatRequestDto.locType(),
 				regionalStatRequestDto.location(),
