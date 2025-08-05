@@ -4,6 +4,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.elasticsearch.repository.config.EnableElasticsearchRepositories;
 
 @Configuration
-@EnableElasticsearchRepositories(basePackages = "com.ssafy.carline.domain.address.repository")
+@EnableElasticsearchRepositories(basePackages = "com.ssafy.carline.repository")
 public class ElasticConfig {
 }

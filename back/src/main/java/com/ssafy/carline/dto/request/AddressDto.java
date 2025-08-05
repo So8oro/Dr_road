@@ -1,4 +1,4 @@
-package com.ssafy.carline.domain.embedded.dto.request;
+package com.ssafy.carline.dto.request;
 
 public record AddressDto(
         String province,

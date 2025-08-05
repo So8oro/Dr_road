@@ -1,7 +1,7 @@
 package com.ssafy.carline.repository;
 
 import com.ssafy.carline.entity.Carline;
-import com.ssafy.carline.dto.StatusStatResponseDto;
+import com.ssafy.carline.dto.response.StatusStatResponseDto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

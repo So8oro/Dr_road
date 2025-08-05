@@ -1,4 +1,4 @@
-package com.ssafy.carline.dto;
+package com.ssafy.carline.dto.request;
 
 public record LocalStatRequestDto (
     String locType,

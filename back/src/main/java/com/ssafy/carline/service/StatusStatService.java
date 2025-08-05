@@ -1,8 +1,8 @@
 package com.ssafy.carline.service;
 
 import com.ssafy.carline.repository.StatusStatRepository;
-import com.ssafy.carline.dto.StatusStatRequestDto;
-import com.ssafy.carline.dto.StatusStatResponseDto;
+import com.ssafy.carline.dto.request.StatusStatRequestDto;
+import com.ssafy.carline.dto.response.StatusStatResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
-package com.ssafy.carline.dto;
+package com.ssafy.carline.dto.response;
 
-public interface RegionalStat {
+public interface RegionalStatDto {
     String getLocation();
     String getCategory();
     Integer getCount();

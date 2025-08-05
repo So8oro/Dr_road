@@ -1,7 +1,7 @@
 package com.ssafy.carline.repository;
 
 import com.ssafy.carline.entity.Carline;
-import com.ssafy.carline.dto.RegionalStat;
+import com.ssafy.carline.dto.response.RegionalStatDto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -33,7 +33,7 @@ public interface RegionalStatRepository extends JpaRepository<Carline, Long> {
             )
         GROUP BY location, c.category
         """, nativeQuery = true)
-    List<RegionalStat> findStat(
+    List<RegionalStatDto> findStat(
             @Param("status") String status,
             @Param("locType") String locType,
             @Param("location") String location,

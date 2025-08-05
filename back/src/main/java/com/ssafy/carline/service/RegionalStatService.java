@@ -1,9 +1,9 @@
 package com.ssafy.carline.service;
 
-import com.ssafy.carline.dto.CategoryDto;
-import com.ssafy.carline.dto.RegionalStat;
-import com.ssafy.carline.dto.RegionalStatRequestDto;
-import com.ssafy.carline.dto.RegionalStatResponseDto;
+import com.ssafy.carline.dto.request.CategoryDto;
+import com.ssafy.carline.dto.response.RegionalStatDto;
+import com.ssafy.carline.dto.request.RegionalStatRequestDto;
+import com.ssafy.carline.dto.response.RegionalStatResponseDto;
 import com.ssafy.carline.repository.RegionalStatRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,7 +25,7 @@ public class RegionalStatService {
 				regionalStatRequestDto.startDate(),
 				regionalStatRequestDto.endDate()
 				).stream()
-				.collect(Collectors.groupingBy(RegionalStat::getLocation))
+				.collect(Collectors.groupingBy(RegionalStatDto::getLocation))
 				.entrySet().stream()
 				.map(entry -> new RegionalStatResponseDto(
 						entry.getKey(),

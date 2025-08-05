@@ -1,9 +1,9 @@
-package com.ssafy.carline.domain.embedded.service;
+package com.ssafy.carline.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ssafy.carline.domain.embedded.dto.request.AddressDto;
+import com.ssafy.carline.dto.request.AddressDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

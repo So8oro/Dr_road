@@ -1,4 +1,6 @@
-package com.ssafy.carline.dto;
+package com.ssafy.carline.dto.response;
+
+import com.ssafy.carline.dto.request.CategoryDto;
 
 import java.util.List;
 

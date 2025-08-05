@@ -1,11 +1,11 @@
-package com.ssafy.carline.domain.embedded.service;
+package com.ssafy.carline.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ssafy.carline.domain.embedded.dto.request.CarlineSaveDto;
-import com.ssafy.carline.domain.embedded.entity.Carline;
-import com.ssafy.carline.domain.embedded.entity.LineImage;
-import com.ssafy.carline.domain.embedded.repository.CarlineRepository;
-import com.ssafy.carline.domain.embedded.repository.LineImageRepository;
+import com.ssafy.carline.dto.request.CarlineSaveDto;
+import com.ssafy.carline.entity.Carline;
+import com.ssafy.carline.entity.LineImage;
+import com.ssafy.carline.repository.CarlineRepository;
+import com.ssafy.carline.repository.LineImageRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;

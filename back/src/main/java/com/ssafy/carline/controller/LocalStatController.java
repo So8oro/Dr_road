@@ -2,13 +2,10 @@ package com.ssafy.carline.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import com.ssafy.carline.dto.LocalStatRequestDto;
-import com.ssafy.carline.dto.LocalStatResponseDto;
+import com.ssafy.carline.dto.request.LocalStatRequestDto;
+import com.ssafy.carline.dto.response.LocalStatResponseDto;
 import com.ssafy.carline.service.LocalStatService;
 import com.ssafy.carline.global.common.ApiResponse;
 
@@ -27,8 +24,8 @@ public class LocalStatController {
     private final LocalStatService localStatService;
 
     @Operation(summary = "지역 당일 통계 조회", description = "검색 조건에 따른 지역의 당일 통계 정보를 반환합니다.")
-    @GetMapping
-    public ResponseEntity<ApiResponse<LocalStatResponseDto>> get(@ModelAttribute LocalStatRequestDto localStatRequestDto) {
+    @PostMapping
+    public ResponseEntity<ApiResponse<LocalStatResponseDto>> get(@RequestBody LocalStatRequestDto localStatRequestDto) {
         return ResponseEntity.status(HttpStatus.OK).
                 body(ApiResponse.success(HttpStatus.OK, "지역 당일 통계 요청 성공",
                 localStatService.getLocalStat(localStatRequestDto)));

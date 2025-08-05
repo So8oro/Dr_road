@@ -1,10 +1,11 @@
-package com.ssafy.carline.dto;
+package com.ssafy.carline.dto.request;
+
 
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
-public record StatusStatRequestDto (
+public record RegionalStatRequestDto (
     String locType,
     String location,
     String status,
@@ -14,3 +15,4 @@ public record StatusStatRequestDto (
     LocalDate endDate
 ) {
 }
+

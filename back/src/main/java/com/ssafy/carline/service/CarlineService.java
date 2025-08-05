@@ -1,12 +1,12 @@
-package com.ssafy.carline.domain.embedded.service;
+package com.ssafy.carline.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ssafy.carline.domain.embedded.dto.request.AddressDto;
-import com.ssafy.carline.domain.embedded.dto.request.BoxDto;
-import com.ssafy.carline.domain.embedded.dto.request.CarlineSaveDto;
-import com.ssafy.carline.domain.embedded.dto.request.EmbedRequestDto;
-import com.ssafy.carline.domain.embedded.entity.LineImage;
-import com.ssafy.carline.domain.embedded.repository.LineImageRepository;
+import com.ssafy.carline.dto.request.AddressDto;
+import com.ssafy.carline.dto.request.BoxDto;
+import com.ssafy.carline.dto.request.CarlineSaveDto;
+import com.ssafy.carline.dto.request.EmbedRequestDto;
+import com.ssafy.carline.entity.LineImage;
+import com.ssafy.carline.repository.LineImageRepository;
 import com.ssafy.carline.global.util.CoordUtils;
 import com.ssafy.carline.global.util.SectorUtils;
 import lombok.RequiredArgsConstructor;

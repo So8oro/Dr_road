@@ -2,13 +2,10 @@ package com.ssafy.carline.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import com.ssafy.carline.dto.RegionalStatRequestDto;
-import com.ssafy.carline.dto.RegionalStatResponseDto;
+import com.ssafy.carline.dto.request.RegionalStatRequestDto;
+import com.ssafy.carline.dto.response.RegionalStatResponseDto;
 import com.ssafy.carline.service.RegionalStatService;
 import com.ssafy.carline.global.common.ApiResponse;
 
@@ -27,8 +24,8 @@ public class RegionalStatController {
     private final RegionalStatService regionalStatService;
 
     @Operation(summary = "지역별 통계 조회", description = "검색 조건에 따른 지역별 통계 데이터를 조회합니다.")
-    @GetMapping
-    public ResponseEntity<ApiResponse<List<RegionalStatResponseDto>>> getStatus(@ModelAttribute RegionalStatRequestDto regionalStatRequestDto) {
+    @PostMapping
+    public ResponseEntity<ApiResponse<List<RegionalStatResponseDto>>> getStatus(@RequestBody RegionalStatRequestDto regionalStatRequestDto) {
         return ResponseEntity.status(HttpStatus.OK).
                 body(ApiResponse.success(HttpStatus.OK, "지역별 통계 요청 성공",
                 regionalStatService.getRegionalStat(regionalStatRequestDto)));

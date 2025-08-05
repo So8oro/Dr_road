@@ -2,13 +2,10 @@ package com.ssafy.carline.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import com.ssafy.carline.dto.PeriodStatRequestDto;
-import com.ssafy.carline.dto.PeriodStatResponseDto;
+import com.ssafy.carline.dto.request.PeriodStatRequestDto;
+import com.ssafy.carline.dto.response.PeriodStatResponseDto;
 import com.ssafy.carline.service.PeriodStatService;
 import com.ssafy.carline.global.common.ApiResponse;
 
@@ -28,8 +25,8 @@ public class PeriodStatController {
     private final PeriodStatService periodStatService;
 
     @Operation(summary = "기간 누적 통계 조회", description = "검색 조건에 따른 기간 누적 통계 정보를 반환합니다.")
-    @GetMapping
-    public ResponseEntity<ApiResponse<List<PeriodStatResponseDto>>> get(@ModelAttribute PeriodStatRequestDto periodStatRequestDto) {
+    @PostMapping
+    public ResponseEntity<ApiResponse<List<PeriodStatResponseDto>>> get(@RequestBody PeriodStatRequestDto periodStatRequestDto) {
         return ResponseEntity.status(HttpStatus.OK).
                 body(ApiResponse.success(HttpStatus.OK, "기간 누적 통계 요청 성공",
                 periodStatService.getPeriodStat(periodStatRequestDto)));

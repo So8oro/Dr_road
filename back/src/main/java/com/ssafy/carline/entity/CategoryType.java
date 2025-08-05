@@ -1,4 +1,4 @@
-package com.ssafy.carline.domain.embedded.entity;
+package com.ssafy.carline.entity;
 
 public enum CategoryType {
 

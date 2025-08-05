@@ -1,6 +1,6 @@
 package com.ssafy.carline.repository;
 
-import com.ssafy.carline.dto.DailyStatResponseDto;
+import com.ssafy.carline.dto.response.DailyStatResponseDto;
 import com.ssafy.carline.entity.Carline;
 
 import org.springframework.data.jpa.repository.JpaRepository;

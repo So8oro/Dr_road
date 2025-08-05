@@ -1,4 +1,4 @@
-package com.ssafy.carline.domain.embedded.service;
+package com.ssafy.carline.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

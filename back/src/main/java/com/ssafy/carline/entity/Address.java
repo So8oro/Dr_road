@@ -1,6 +1,5 @@
 package com.ssafy.carline.entity;
 
-import com.ssafy.carline.global.constant.AddressUnitEnum;
 import jakarta.persistence.*;
 
 import lombok.AllArgsConstructor;
@@ -24,7 +23,7 @@ public class Address {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "unit_level", nullable = false)
-    private AddressUnitEnum unitLevel;
+    private AddressUnit unitLevel;
 
     @Column(name = "unit_name", nullable = false)
     private String unitName;

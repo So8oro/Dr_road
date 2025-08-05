@@ -1,4 +1,4 @@
-package com.ssafy.carline.dto;
+package com.ssafy.carline.dto.request;
 
 import org.springframework.format.annotation.DateTimeFormat;
 

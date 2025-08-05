@@ -1,7 +1,7 @@
 package com.ssafy.carline.service;
 
-import com.ssafy.carline.dto.DailyStatRequestDto;
-import com.ssafy.carline.dto.DailyStatResponseDto;
+import com.ssafy.carline.dto.request.DailyStatRequestDto;
+import com.ssafy.carline.dto.response.DailyStatResponseDto;
 import com.ssafy.carline.repository.DailyStatRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
