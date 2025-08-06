@@ -1,0 +1,29 @@
+package com.ssafy.carline.dataLookup.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "address")
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
+public class Address {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long addressId;
+
+    @Column(name = "full_address", nullable = false)
+    private String fullAddress;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "unit_level", nullable = false)
+    private AddressUnit unitLevel;
+
+    @Column(name = "unit_name", nullable = false)
+    private String unitName;
+
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "category": "traffic_lane",
+    "dmgPerc": 0.3,
+    "x": 200,
+    "y": 200
+  },
+  {
+    "category": "traffic_lane",
+    "dmgPerc": 0.5,
+    "x": 70,
+    "y": 105
+  }
+]
