@@ -23,7 +23,7 @@
  */
 
 import { defineStore } from 'pinia'
-import { mockApi } from '@/services/mockApi'
+import { apiService } from '@/services/apiService'
 
 export const useRegionsStore = defineStore('regions', () => {
   // ===== STATE =====
@@ -65,12 +65,16 @@ export const useRegionsStore = defineStore('regions', () => {
       loading.value = true
       error.value = null
 
-      const response = await mockApi.getRegions()
-      regions.value = response.data
+      const response = await apiService.getRegions()
 
-      return response.data
+      if (response.success) {
+        regions.value = response.data
+        return response.data
+      } else {
+        throw new Error(response.message || 'API 요청이 실패했습니다.')
+      }
     } catch (error_) {
-      error.value = error_.message
+      error.value = error_.message || '지역 목록을 불러오는 중 오류가 발생했습니다.'
       console.error('Failed to fetch regions:', error_)
       throw error_
     } finally {
@@ -85,8 +89,13 @@ export const useRegionsStore = defineStore('regions', () => {
    */
   const fetchRegionById = async (id) => {
     try {
-      const response = await mockApi.getRegionById(id)
-      return response.data
+      const response = await apiService.getRegionById(id)
+
+      if (response.success) {
+        return response.data
+      } else {
+        throw new Error(response.message || 'API 요청이 실패했습니다.')
+      }
     } catch (error_) {
       console.error('Failed to fetch region by ID:', error_)
       throw error_

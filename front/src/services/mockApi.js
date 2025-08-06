@@ -1,8 +1,13 @@
 /**
- * Mock API Service
+ * Mock API Service (DEPRECATED)
  *
- * Simulates backend API calls with realistic delays and error handling.
- * Structured for easy backend integration later.
+ * ⚠️ 이 파일은 더 이상 사용되지 않습니다.
+ * MSW (Mock Service Worker)로 전환되었습니다.
+ *
+ * 새로운 API 서비스: @/services/apiService.js
+ * MSW 핸들러: @/mocks/handlers.js
+ *
+ * @deprecated MSW로 대체됨. 삭제 예정.
  */
 
 import { mockDashboardData, mockRegions } from '@/utils/mockData'

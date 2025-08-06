@@ -7,6 +7,9 @@
 -->
 <template>
   <div class="dashboard-view">
+    <!-- MSW Error Test Panel (개발용) -->
+    <ErrorTestPanel />
+
     <!-- Region Search Component -->
     <RegionSearch
       :error="error"
@@ -51,6 +54,7 @@
 
 <script setup>
   import { storeToRefs } from 'pinia'
+  import ErrorTestPanel from '@/components/common/ErrorTestPanel.vue'
   import DailyStatistics from '@/components/dashboard/DailyStatistics.vue'
   import RegionSearch from '@/components/forms/RegionSearch.vue'
   import { useDashboardStore } from '@/stores/dashboard'

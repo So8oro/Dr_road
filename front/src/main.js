@@ -13,11 +13,22 @@ import { registerPlugins } from '@/plugins'
 // Components
 import App from './App.vue'
 
+// MSW Mock Service Worker
+import { startMocking } from '@/mocks/browser'
+
 // Styles
 import 'unfonts.css'
 
-const app = createApp(App)
+// MSW 시작 및 앱 마운트
+const startApp = async () => {
+  // 개발 환경에서 MSW 시작
+  if (process.env.NODE_ENV === 'development') {
+    await startMocking()
+  }
 
-registerPlugins(app)
+  const app = createApp(App)
+  registerPlugins(app)
+  app.mount('#app')
+}
 
-app.mount('#app')
+startApp()
