@@ -6,6 +6,7 @@ import com.ssafy.carline.dataLookup.service.RegionalStatService;
 import com.ssafy.carline.global.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +27,7 @@ public class RegionalStatController {
 
     @Operation(summary = "지역별 통계 조회", description = "검색 조건에 따른 지역별 통계 데이터를 조회합니다.")
     @PostMapping
-    public ResponseEntity<ApiResponse<List<RegionalStatResponseDto>>> getStatus(@RequestBody RegionalStatRequestDto regionalStatRequestDto) {
+    public ResponseEntity<ApiResponse<List<RegionalStatResponseDto>>> getStatus(@Valid @RequestBody RegionalStatRequestDto regionalStatRequestDto) {
         return ResponseEntity.status(HttpStatus.OK).
                 body(ApiResponse.success(HttpStatus.OK, "지역별 통계 요청 성공",
                 regionalStatService.getRegionalStat(regionalStatRequestDto)));

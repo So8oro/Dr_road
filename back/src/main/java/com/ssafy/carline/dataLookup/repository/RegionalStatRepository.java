@@ -34,9 +34,9 @@ public interface RegionalStatRepository extends JpaRepository<Carline, Long> {
         GROUP BY location, c.category
         """, nativeQuery = true)
     List<RegionalStatDto> findStat(
-            @Param("status") String status,
             @Param("locType") String locType,
             @Param("location") String location,
+            @Param("status") String status,
             @Param("startDate") LocalDate startDate,
             @Param("endDate") LocalDate endDate
     );

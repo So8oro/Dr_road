@@ -5,14 +5,20 @@ import com.ssafy.carline.dataLookup.dto.request.RegionalStatRequestDto;
 import com.ssafy.carline.dataLookup.dto.response.RegionalStatDto;
 import com.ssafy.carline.dataLookup.dto.response.RegionalStatResponseDto;
 import com.ssafy.carline.dataLookup.repository.RegionalStatRepository;
+import com.ssafy.carline.global.exception.CustomException;
+import com.ssafy.carline.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-@RequiredArgsConstructor
+@Slf4j
 @Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class RegionalStatService {
 
 	private final RegionalStatRepository regionalStatRepository;
@@ -25,16 +31,16 @@ public class RegionalStatService {
 				regionalStatRequestDto.startDate(),
 				regionalStatRequestDto.endDate()
 		);
-		for (RegionalStatDto dto : result) {
-			System.out.println(dto.getLocation() + " / " + dto.getCategory() + " / " + dto.getCount());
+		if (result == null) {
+			log.warn("[RegionalStat] 조회 실패");
+			throw new CustomException(ErrorCode.NOT_FOUND_EXCEPTION,
+					"locType : " + regionalStatRequestDto.locType() +
+					"location : " + regionalStatRequestDto.location() +
+					"status : " + regionalStatRequestDto.status() +
+					"startDate : " + regionalStatRequestDto.startDate() +
+					"endDate : " + regionalStatRequestDto.endDate());
 		}
-		return regionalStatRepository.findStat(
-				regionalStatRequestDto.locType(),
-				regionalStatRequestDto.location(),
-				regionalStatRequestDto.status(),
-				regionalStatRequestDto.startDate(),
-				regionalStatRequestDto.endDate()
-				).stream()
+		return result.stream()
 				.collect(Collectors.groupingBy(RegionalStatDto::getLocation))
 				.entrySet().stream()
 				.map(entry -> new RegionalStatResponseDto(
