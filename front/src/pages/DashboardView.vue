@@ -15,17 +15,21 @@
       @region-change="handleRegionChange"
     />
 
-    <!-- Dashboard Content -->
+    <!-- Dashboard Content Sections -->
     <div v-if="hasData" class="dashboard-content">
-      <!-- Placeholder for future dashboard components -->
-      <v-card class="mb-6">
-        <v-card-title>Dashboard Content</v-card-title>
-        <v-card-text>
-          <p>Selected Region: {{ selectedRegion.name }}</p>
-          <p>Total Issues: {{ totalIssues }}</p>
-          <p>Current Status: {{ currentStatus.new }} new, {{ currentStatus.completed }} completed, {{ currentStatus.pending }} pending</p>
-        </v-card-text>
-      </v-card>
+      <!-- Daily Statistics Section -->
+      <DailyStatistics
+        :error="statisticsError"
+        :loading="statisticsLoading"
+        :region="selectedRegion"
+        :statistics="currentStatus"
+      />
+
+      <!-- Future Dashboard Sections -->
+      <!-- TODO: Add more dashboard components here -->
+      <!-- - Charts Component -->
+      <!-- - Analytics Component -->
+      <!-- - Reports Component -->
     </div>
 
     <!-- No Data State -->
@@ -47,43 +51,39 @@
 
 <script setup>
   import { storeToRefs } from 'pinia'
+  import DailyStatistics from '@/components/dashboard/DailyStatistics.vue'
   import RegionSearch from '@/components/forms/RegionSearch.vue'
   import { useDashboardStore } from '@/stores/dashboard'
+  import { useStatisticsStore } from '@/stores/statistics'
 
   // Store integration
   const dashboardStore = useDashboardStore()
+  const statisticsStore = useStatisticsStore()
 
-  // Destructure reactive state using storeToRefs
+  // Destructure reactive state from dashboard store
   const {
     selectedRegion,
-    currentStatus,
     loading,
     error,
     hasData,
-    totalIssues,
   } = storeToRefs(dashboardStore)
 
-  // Destructure actions
-  const { updateRegion, fetchDashboardData } = dashboardStore
+  // Destructure reactive state from statistics store
+  const {
+    currentStatus,
+    loading: statisticsLoading,
+    error: statisticsError,
+  } = storeToRefs(statisticsStore)
 
-  /**
-   * Handle region change from RegionSearch component
-   * @param {Object} region - Selected region
-   */
-  const handleRegionChange = async region => {
-    try {
-      await updateRegion(region)
-    } catch (error_) {
-      console.error('Failed to update region:', error_)
-    }
-  }
+  // Destructure actions
+  const { handleRegionChange, initializeDashboard } = dashboardStore
 
   // Load initial data on component mount
   onMounted(async () => {
     try {
-      await fetchDashboardData()
+      await initializeDashboard()
     } catch (error_) {
-      console.error('Failed to load dashboard data:', error_)
+      console.error('Failed to initialize dashboard:', error_)
     }
   })
 </script>

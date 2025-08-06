@@ -1,106 +1,78 @@
 /**
  * Dashboard Store
  *
- * Manages dashboard data, filters, and user interactions.
- * Handles region selection, data fetching, and state management.
+ * Orchestrates dashboard layout and coordinates between different stores.
+ * Manages overall dashboard state, data loading coordination, and UI state.
  *
  * State:
- * - selectedRegion: Current selected region
- * - currentDate: Selected date for data
- * - loading: Boolean indicating loading state
- * - error: String containing error message
+ * - currentDate: Selected date for dashboard data
+ * - loading: Global loading state for dashboard
+ * - error: Global error state for dashboard
+ * - refreshing: Whether dashboard is refreshing data
  *
  * Actions:
- * - fetchDashboardData(): Load dashboard data
- * - updateRegion(region): Change selected region
- * - updateDate(date): Change selected date
+ * - initializeDashboard(): Initialize dashboard with default data
+ * - refreshDashboard(regionId): Refresh all dashboard data
+ * - updateDateFilter(date): Update date filter and refresh data
+ * - handleRegionChange(region): Handle region change across all stores
  *
  * Usage:
  * const dashboardStore = useDashboardStore()
- * await dashboardStore.fetchDashboardData()
+ * await dashboardStore.initializeDashboard()
  */
 
 import { defineStore } from 'pinia'
-import { mockApi } from '@/services/mockApi'
+import { useRegionsStore } from './regions'
+import { useStatisticsStore } from './statistics'
 
 export const useDashboardStore = defineStore('dashboard', () => {
   // ===== STATE =====
-  const selectedRegion = ref({
-    id: 1,
-    name: '서울시 강남구',
-    description: '서울특별시 강남구',
-    code: '11680',
-  })
-
   const currentDate = ref(new Date())
   const loading = ref(false)
   const error = ref(null)
-
-  // Dashboard data
-  const currentStatus = ref({
-    new: 0,
-    completed: 0,
-    pending: 0,
-  })
-
-  const cumulativeStats = ref([])
-  const dailyStats = ref([])
-  const defectTypeStats = ref([])
-  const regionStats = ref([])
+  const refreshing = ref(false)
 
   // ===== COMPUTED =====
   const hasData = computed(() => {
-    return currentStatus.value.new > 0
-      || currentStatus.value.completed > 0
-      || currentStatus.value.pending > 0
+    const statisticsStore = useStatisticsStore()
+    return statisticsStore.hasData
+  })
+
+  const selectedRegion = computed(() => {
+    const regionsStore = useRegionsStore()
+    return regionsStore.selectedRegion
   })
 
   const totalIssues = computed(() => {
-    return currentStatus.value.new
-      + currentStatus.value.completed
-      + currentStatus.value.pending
+    const statisticsStore = useStatisticsStore()
+    return statisticsStore.totalIssues
   })
 
   // ===== ACTIONS =====
   /**
-   * Fetch all dashboard data for current region
-   * @param {number} regionId - Optional region ID override
-   * @returns {Promise<Object>} Dashboard data
+   * Initialize dashboard with default data
+   * @returns {Promise<void>}
    */
-  const fetchDashboardData = async (regionId = null) => {
+  const initializeDashboard = async () => {
     try {
       loading.value = true
       error.value = null
 
-      const region = regionId || selectedRegion.value.id
+      const regionsStore = useRegionsStore()
+      const statisticsStore = useStatisticsStore()
 
-      // Fetch all dashboard data in parallel
-      const [statusData, cumulativeData, dailyData, defectData, regionData]
-        = await Promise.all([
-          mockApi.getCurrentStatus(region),
-          mockApi.getCumulativeStats(region),
-          mockApi.getDailyStats(region),
-          mockApi.getDefectTypeStats(region),
-          mockApi.getRegionStats(region),
-        ])
-
-      // Update state
-      currentStatus.value = statusData.data
-      cumulativeStats.value = cumulativeData.data
-      dailyStats.value = dailyData.data
-      defectTypeStats.value = defectData.data
-      regionStats.value = regionData.data
-
-      return {
-        status: statusData.data,
-        cumulative: cumulativeData.data,
-        daily: dailyData.data,
-        defect: defectData.data,
-        region: regionData.data,
+      // Load regions if not already loaded
+      if (!regionsStore.hasRegions) {
+        await regionsStore.fetchRegions()
       }
+
+      // Load statistics for selected region
+      await statisticsStore.fetchAllStatistics(regionsStore.selectedRegion.id)
+
+      console.log('Dashboard initialized successfully')
     } catch (error_) {
       error.value = error_.message
-      console.error('Failed to fetch dashboard data:', error_)
+      console.error('Failed to initialize dashboard:', error_)
       throw error_
     } finally {
       loading.value = false
@@ -108,80 +80,99 @@ export const useDashboardStore = defineStore('dashboard', () => {
   }
 
   /**
-   * Update selected region and refresh data
-   * @param {Object} region - New region object
+   * Refresh all dashboard data
+   * @param {number} regionId - Optional region ID override
+   * @returns {Promise<void>}
    */
-  const updateRegion = async region => {
+  const refreshDashboard = async (regionId = null) => {
     try {
-      selectedRegion.value = region
+      refreshing.value = true
+      error.value = null
 
-      // Refresh data for new region
-      await fetchDashboardData(region.id)
+      const regionsStore = useRegionsStore()
+      const statisticsStore = useStatisticsStore()
 
-      console.log('Region updated:', region.name)
+      const targetRegionId = regionId || regionsStore.selectedRegion.id
+
+      // Refresh all statistics
+      await statisticsStore.fetchAllStatistics(targetRegionId)
+
+      console.log('Dashboard refreshed for region:', targetRegionId)
     } catch (error_) {
-      console.error('Failed to update region:', error_)
+      error.value = error_.message
+      console.error('Failed to refresh dashboard:', error_)
       throw error_
+    } finally {
+      refreshing.value = false
     }
   }
 
   /**
-   * Update selected date and refresh data
+   * Update date filter and refresh data
    * @param {Date} date - New date
+   * @returns {Promise<void>}
    */
-  const updateDate = async date => {
+  const updateDateFilter = async (date) => {
     try {
       currentDate.value = date
-
-      // Refresh data for new date
-      await fetchDashboardData()
+      await refreshDashboard()
+      console.log('Date filter updated:', date)
     } catch (error_) {
-      console.error('Failed to update date:', error_)
+      console.error('Failed to update date filter:', error_)
       throw error_
     }
   }
 
   /**
-   * Reset store state to initial values
+   * Handle region change across all stores
+   * @param {Object} region - New region object
+   * @returns {Promise<void>}
+   */
+  const handleRegionChange = async (region) => {
+    try {
+      const regionsStore = useRegionsStore()
+
+      // Update selected region
+      regionsStore.updateSelectedRegion(region)
+
+      // Refresh dashboard data for new region
+      await refreshDashboard(region.id)
+
+      console.log('Region changed to:', region.name)
+    } catch (error_) {
+      console.error('Failed to handle region change:', error_)
+      throw error_
+    }
+  }
+
+  /**
+   * Reset dashboard state
    */
   const reset = () => {
-    selectedRegion.value = {
-      id: 1,
-      name: '서울시 강남구',
-      description: '서울특별시 강남구',
-      code: '11680',
-    }
     currentDate.value = new Date()
     loading.value = false
     error.value = null
-    currentStatus.value = { new: 0, completed: 0, pending: 0 }
-    cumulativeStats.value = []
-    dailyStats.value = []
-    defectTypeStats.value = []
-    regionStats.value = []
+    refreshing.value = false
   }
 
   // ===== RETURN =====
   return {
     // State (readonly to prevent direct mutations)
-    selectedRegion: readonly(selectedRegion),
     currentDate: readonly(currentDate),
     loading: readonly(loading),
     error: readonly(error),
-    currentStatus: readonly(currentStatus),
-    cumulativeStats: readonly(cumulativeStats),
-    dailyStats: readonly(dailyStats),
-    defectTypeStats: readonly(defectTypeStats),
-    regionStats: readonly(regionStats),
+    refreshing: readonly(refreshing),
 
-    // Computed
+    // Computed (delegated to other stores)
     hasData,
+    selectedRegion,
     totalIssues,
 
     // Actions
-    fetchDashboardData,
-    updateRegion,
-    updateDate,
+    initializeDashboard,
+    refreshDashboard,
+    updateDateFilter,
+    handleRegionChange,
     reset,
   }
 })

@@ -89,7 +89,7 @@
 </template>
 
 <script setup>
-  import { mockApi } from '@/services/mockApi'
+  import { useRegionsStore } from '@/stores/regions'
 
   // Props with validation
   defineProps({
@@ -119,22 +119,16 @@
     },
   })
 
+  // Store integration
+  const regionsStore = useRegionsStore()
+
   // Reactive data
   const showRegionDialog = ref(false)
   const searchQuery = ref('')
-  const regions = ref([])
-  const regionsLoading = ref(false)
-  const regionsError = ref('')
 
   // Computed properties
   const filteredRegions = computed(() => {
-    if (!searchQuery.value) {
-      return regions.value
-    }
-    return regions.value.filter(region =>
-      region.name.toLowerCase().includes(searchQuery.value.toLowerCase())
-      || region.description.toLowerCase().includes(searchQuery.value.toLowerCase()),
-    )
+    return regionsStore.regionsByName(searchQuery.value)
   })
 
   // Methods
@@ -146,26 +140,8 @@
     searchQuery.value = ''
 
     // Load regions if not already loaded
-    if (regions.value.length === 0) {
-      await loadRegions()
-    }
-  }
-
-  /**
-   * Load regions from API
-   */
-  const loadRegions = async () => {
-    try {
-      regionsLoading.value = true
-      regionsError.value = ''
-
-      const response = await mockApi.getRegions()
-      regions.value = response.data
-    } catch (error) {
-      regionsError.value = error.message
-      console.error('Failed to load regions:', error)
-    } finally {
-      regionsLoading.value = false
+    if (!regionsStore.hasRegions) {
+      await regionsStore.fetchRegions()
     }
   }
 
@@ -182,7 +158,7 @@
    * Filter regions based on search query
    */
   const filterRegions = () => {
-  // Computed property handles filtering automatically
+    // Computed property handles filtering automatically
   }
 </script>
 

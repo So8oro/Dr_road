@@ -9,6 +9,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppFooter: typeof import('./src/components/AppFooter.vue')['default']
+    DailyStatistics: typeof import('./src/components/dashboard/DailyStatistics.vue')['default']
     HelloWorld: typeof import('./src/components/HelloWorld.vue')['default']
     RegionSearch: typeof import('./src/components/forms/RegionSearch.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
