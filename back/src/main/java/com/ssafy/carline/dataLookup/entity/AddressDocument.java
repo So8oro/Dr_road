@@ -8,7 +8,6 @@ import org.springframework.data.elasticsearch.annotations.FieldType;
 
 @EqualsAndHashCode(of = {"id"})
 @Getter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Document(indexName = "region-index")

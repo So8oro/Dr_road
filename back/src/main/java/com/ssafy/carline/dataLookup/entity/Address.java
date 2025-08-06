@@ -9,7 +9,6 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "address")
 @Getter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class Address {
