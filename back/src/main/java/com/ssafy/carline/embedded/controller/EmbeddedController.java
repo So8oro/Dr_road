@@ -4,6 +4,7 @@ import com.ssafy.carline.embedded.dto.request.EmbedRequestDto;
 import com.ssafy.carline.embedded.service.CarlineService;
 import com.ssafy.carline.global.exception.CustomException;
 import com.ssafy.carline.global.exception.ErrorCode;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
@@ -30,7 +31,7 @@ public class EmbeddedController {
 
     @PostMapping(consumes = MediaType.ALL_VALUE, path = "/api/carline")
     public void receiveCarline(@RequestPart(name = "img") MultipartFile img,
-                               @RequestPart(name = "request") EmbedRequestDto requestDto) throws IOException {
+                               @Valid @RequestPart(name = "request") EmbedRequestDto requestDto) throws IOException {
         log.info("carlineService called");
         carlineService.receiveCarline(img, requestDto);
     }

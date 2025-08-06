@@ -3,8 +3,8 @@ package com.ssafy.carline.global.util;
 public class CoordUtils {
     final static double CAMERA_ANGLE = Math.toRadians(45); // tilt
     final static double CAMERA_HEIGHT = 2.0; // meter
-    final static double IMAGE_X = 1280;
-    final static double IMAGE_Y = 720;
+    final static double IMAGE_X = 720;
+    final static double IMAGE_Y = 480;
     final static double FOV_H = Math.toRadians(90); // 수평 FOV
 
     /**
@@ -19,7 +19,9 @@ public class CoordUtils {
      * @return double[]{목표 위도, 목표 경도}
      */
     public static double[] calcTargetLatLon(int azimuth, double longitude, double latitude, int x, int y) {
-        azimuth %= 360;
+        // 방위각 검증
+        azimuth = azimuth % 360;
+
         // 1) 초점거리 계산
         double focal = (IMAGE_X / 2.0) / Math.tan(FOV_H / 2.0);
 

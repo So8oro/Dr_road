@@ -4,6 +4,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssafy.carline.embedded.dto.request.AddressDto;
+import com.ssafy.carline.global.exception.CustomException;
+import com.ssafy.carline.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,8 +21,9 @@ public class KakaoApi {
     private String KAKAO_API_KEY;
     private final ObjectMapper objectMapper;
 
-    public AddressDto getAddress(Double latitude, Double longitude) throws JsonProcessingException {
+    public AddressDto getAddress(Double latitude, Double longitude) {
         if (longitude == null || latitude == null) {
+            log.warn("[KakaoApi] 좌표값이 null입니다. latitude={}, longitude={}", latitude, longitude);
             throw new IllegalArgumentException("좌표값이 null입니다.");
         }
         WebClient webClient = WebClient.builder()
@@ -44,7 +47,7 @@ public class KakaoApi {
 
             if (documents.isEmpty() || documents.get(0) == null) {
                 log.warn("[KakaoApi] documents 응답이 비어있습니다. 위도: {}, 경도: {}", latitude, longitude);
-                return null;
+                throw new CustomException(ErrorCode.KAKAO_API_ERROR, "카카오 API 응답이 비어있음");
             }
 
             JsonNode firstDoc = documents.get(0);
@@ -53,11 +56,11 @@ public class KakaoApi {
             String city = firstDoc.path("region_2depth_name").asText();
             String district = firstDoc.path("region_3depth_name").asText();
 
-            log.info("카카오 API 호출 성공");
+            log.info("[KakaoApi] 카카오 API 호출 성공 (province: {}, city: {}, district: {})", province, city, district);
             return AddressDto.of(province, city, district);
         } catch (Exception e) {
-            log.error("[KakaoApi] 응답 파싱 중 예외 발생: {}", e.getMessage(), e);
-            throw new RuntimeException("카카오 주소 응답 파싱 실패", e);
+            log.error("[KakaoApi] 응답 파싱 실패: {}", e.getMessage(), e);
+            throw new CustomException(ErrorCode.KAKAO_API_ERROR, "카카오 주소 응답 파싱 실패: " + e.getMessage());
         }
     }
 
