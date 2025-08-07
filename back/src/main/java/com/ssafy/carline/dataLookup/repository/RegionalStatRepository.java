@@ -22,9 +22,11 @@ public interface RegionalStatRepository extends JpaRepository<Carline, Long> {
         FROM carline c
         WHERE 
             (
-                (:status = 'complete' AND c.is_repaired = true AND DATE(c.repaired_at) BETWEEN :startDate AND :endDate)
-                OR (:status = 'new' AND DATE(c.found_at) BETWEEN :startDate AND :endDate)
-                OR (:status = 'incomplete' AND DATE(c.found_at) <= :endDate AND DATE(c.repaired_at) NOT BETWEEN :startDate AND :endDate)
+                (:status = 'complete' AND c.is_repaired = true
+                AND c.repaired_at >= :startDate AND c.repaired_at < DATE_ADD(:endDate, INTERVAL 1 DAY))
+                OR (:status = 'incomplete' AND c.found_at < DATE_ADD(:endDate, INTERVAL 1 DAY)
+                AND (c.is_repaired = false OR c.repaired_at >= DATE_ADD(:endDate, INTERVAL 1 DAY)))
+                OR (:status = 'new' AND c.found_at >= :startDate AND c.found_at < DATE_ADD(:endDate, INTERVAL 1 DAY))
             )
             AND (
                 (:locType = 'province' AND c.province = :location)

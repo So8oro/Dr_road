@@ -23,7 +23,7 @@ public interface PeriodStatRepository extends JpaRepository<Carline, Long> {
         (
             SELECT COUNT(*) FROM carline c1
             WHERE c1.is_repaired = true
-              AND DATE(c1.repaired_at) <= d.date
+              AND c1.repaired_at < DATE_ADD(d.date, INTERVAL 1 DAY)
               AND (
                   (:locType = 'province' AND c1.province = :location) OR
                   (:locType = 'city' AND c1.city = :location) OR
@@ -32,8 +32,8 @@ public interface PeriodStatRepository extends JpaRepository<Carline, Long> {
         ) AS completeCount,
         (
             SELECT COUNT(*) FROM carline c2
-            WHERE DATE(c2.found_at) <= d.date
-              AND (DATE(c2.repaired_at) < :startDate OR DATE(c2.repaired_at) > d.date)
+            WHERE c2.found_at < DATE_ADD(d.date, INTERVAL 1 DAY)
+              AND (c2.is_repaired = false OR c2.repaired_at >= DATE_ADD(d.date, INTERVAL 1 DAY))
               AND (
                   (:locType = 'province' AND c2.province = :location) OR
                   (:locType = 'city' AND c2.city = :location) OR

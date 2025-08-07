@@ -14,6 +14,19 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 @EntityListeners(AuditingEntityListener.class)
+@Table(name = "carline", indexes = {
+        @Index(name = "idx_found_at", columnList = "foundAt"),
+        @Index(name = "idx_repaired_at", columnList = "repairedAt"),
+        @Index(name = "idx_category", columnList = "category"),
+
+        @Index(name = "idx_province_found_category", columnList = "province, foundAt, category"),
+        @Index(name = "idx_city_found_category", columnList = "city, foundAt, category"),
+        @Index(name = "idx_district_found_category", columnList = "district, foundAt, category"),
+
+        @Index(name = "idx_province_repaired_category", columnList = "province, isRepaired, repairedAt, category"),
+        @Index(name = "idx_city_repaired_category", columnList = "city, isRepaired, repairedAt, category"),
+        @Index(name = "idx_district_repaired_category", columnList = "district, isRepaired, repairedAt, category")
+})
 public class Carline {
 
     @Id
@@ -28,7 +41,7 @@ public class Carline {
     @Column(name = "section_id", nullable = false)
     private Long sectionId;
 
-//    @Column(nullable = false)
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private CategoryType category;
 
