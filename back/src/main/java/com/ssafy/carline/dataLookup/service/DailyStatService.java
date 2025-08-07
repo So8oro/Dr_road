@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-@Slf4j
+@Slf4j(topic = "DailyStatService")
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)

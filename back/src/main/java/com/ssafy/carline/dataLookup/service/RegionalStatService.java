@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Slf4j
+@Slf4j(topic = "RegionalStatService")
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
