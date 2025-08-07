@@ -323,6 +323,16 @@ public:
 
         log_viewer = new QPlainTextEdit(widget);
         log_viewer->setObjectName(QString::fromUtf8("log_viewer"));
+        log_viewer->setFont(font2);
+        log_viewer->setStyleSheet(QString::fromUtf8("QScrollBar:vertical {\n"
+"    width: 30px;\n"
+"    background: #f0f0f0;\n"
+"    margin: 0px;\n"
+"}"));
+        log_viewer->setFrameShape(QFrame::StyledPanel);
+        log_viewer->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+        log_viewer->setSizeAdjustPolicy(QAbstractScrollArea::AdjustToContentsOnFirstShow);
+        log_viewer->setCenterOnScroll(false);
 
         verticalLayout_6->addWidget(log_viewer);
 
@@ -356,6 +366,7 @@ public:
         and_radio->setObjectName(QString::fromUtf8("and_radio"));
         sizePolicy1.setHeightForWidth(and_radio->sizePolicy().hasHeightForWidth());
         and_radio->setSizePolicy(sizePolicy1);
+        and_radio->setChecked(true);
 
         box_label->addWidget(and_radio);
 
@@ -451,7 +462,6 @@ public:
         horizontalLayout_4->addLayout(RIGHT);
 
         horizontalLayout_4->setStretch(0, 7);
-        horizontalLayout_4->setStretch(1, 3);
 
         gridLayout_4->addWidget(widget, 0, 0, 1, 1);
 
@@ -473,7 +483,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        tabWidget->setCurrentIndex(0);
+        tabWidget->setCurrentIndex(1);
 
 
         QMetaObject::connectSlotsByName(MainWindow);
