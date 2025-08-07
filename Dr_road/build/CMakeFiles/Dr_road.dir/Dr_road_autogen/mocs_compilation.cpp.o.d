@@ -273,6 +273,10 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qdatetime.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QDialogButtonBox \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QPushButton \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qicon.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qlayout.h \
@@ -474,7 +478,6 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QMainWindow \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
- /usr/include/aarch64-linux-gnu/qt5/QtGui/qicon.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/QTimer \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qtimer.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qbasictimer.h \

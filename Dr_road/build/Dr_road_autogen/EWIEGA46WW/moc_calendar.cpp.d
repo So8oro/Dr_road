@@ -131,6 +131,7 @@
   /usr/include/aarch64-linux-gnu/qt5/QtGui/qfont.h \
   /usr/include/aarch64-linux-gnu/qt5/QtGui/qfontinfo.h \
   /usr/include/aarch64-linux-gnu/qt5/QtGui/qfontmetrics.h \
+  /usr/include/aarch64-linux-gnu/qt5/QtGui/qicon.h \
   /usr/include/aarch64-linux-gnu/qt5/QtGui/qimage.h \
   /usr/include/aarch64-linux-gnu/qt5/QtGui/qkeysequence.h \
   /usr/include/aarch64-linux-gnu/qt5/QtGui/qmatrix.h \
@@ -149,7 +150,9 @@
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QCalendarWidget \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QDialog \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QDialogButtonBox \
+  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QPushButton \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
+  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qcalendarwidget.h \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qdialog.h \
@@ -157,6 +160,7 @@
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qlayout.h \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
+  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
   /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \

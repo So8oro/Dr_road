@@ -44,6 +44,10 @@ MainWindow::MainWindow(QWidget *parent)
     gpsHandler->start();
     magHandler->start();
 
+    QString todayStr = QDate::currentDate().toString("yyyyMMdd");
+    fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(todayStr);
+    loadLogFile(fileName);
+    ui->tabWidget->setCurrentIndex(0);
 
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
@@ -75,6 +79,7 @@ void MainWindow::updateDateTime() {
     ui->label_date->setText(today.toString("yyyy-MM-dd"));
     ui->label_time->setText(now.toString("hh:mm:ss"));
 }
+
 void MainWindow::onGpsStatusChanged(bool connected) {
     if (connected) {
         ui->label_connect_gps->setText("GPS : ON");
@@ -165,6 +170,8 @@ void MainWindow::toggleFullscreen()
 void MainWindow::on_open_btn_clicked() {
     qDebug() << "on_open_btn_clicked called!";
     CalendarDialog dialog(this);
+    dialog.resize(1280, 720); 
+
     if (dialog.exec() == QDialog::Accepted) {
         QDate selected = dialog.selectedDate();
         QString dateStr = selected.toString("yyyyMMdd");
@@ -173,7 +180,6 @@ void MainWindow::on_open_btn_clicked() {
         loadLogFile(fileName);  // ·Î±× ÆÄÀÏ ÀÐ±â
     }
 }
-
 
 void MainWindow::loadLogFile(const QString &filePath) {
     QFile file(filePath);
@@ -196,6 +202,7 @@ void MainWindow::loadLogFile(const QString &filePath) {
     QString datePart = baseName.right(8); // ¸¶Áö¸· 8ÀÚ¸® "20250803"
     currentLogFileDate = datePart;
 }
+
 void MainWindow::on_search_filter_btn_clicked() {
     loadLogFile(fileName);  // ·Î±× ÆÄÀÏ ÀÐ±â
 

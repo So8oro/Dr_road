@@ -275,9 +275,26 @@ CMakeFiles/Dr_road.dir/calendar.cpp.o: \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qdatetime.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QDialogButtonBox \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QPushButton \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qicon.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qlayout.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
  /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
- /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qgridlayout.h
+ /usr/include/aarch64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/QFile \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qfile.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qfiledevice.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/QDir \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qdir.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qfileinfo.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qfile.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/QTextCharFormat \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qtextformat.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qvariant.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtCore/qmap.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qpen.h \
+ /usr/include/aarch64-linux-gnu/qt5/QtGui/qtextoption.h
