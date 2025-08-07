@@ -9,8 +9,8 @@ import org.springframework.data.repository.query.Param;
 public interface LocalStatRepository extends JpaRepository<Carline, Long> {
     @Query(value = """
     SELECT
-        SUM(CASE WHEN DATE(found_at) = CURDATE() THEN 1 ELSE 0 END) AS newCount,
-        SUM(CASE WHEN DATE(repaired_at) = CURDATE() THEN 1 ELSE 0 END) AS completeCount,
+        SUM(CASE WHEN DATE(found_at) >= CURDATE() THEN 1 ELSE 0 END) AS newCount,
+        SUM(CASE WHEN DATE(repaired_at) >= CURDATE() THEN 1 ELSE 0 END) AS completeCount,
         SUM(CASE WHEN is_repaired = false THEN 1 ELSE 0 END) AS incompleteCount
     FROM carline
     WHERE
