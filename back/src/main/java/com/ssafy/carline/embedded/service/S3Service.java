@@ -24,9 +24,9 @@ public class S3Service {
 
     // S3에 이미지 업로드
     public String uploadImage(MultipartFile file) throws IOException {
-        if (file == null || file.isEmpty()) {
-            throw new CustomException(ErrorCode.NOT_FOUND_EXCEPTION, "이미지가 첨부되지 않았습니다.");
-        }
+//        if (file == null || file.isEmpty()) {
+//            throw new CustomException(ErrorCode.NOT_FOUND_EXCEPTION, "이미지가 첨부되지 않았습니다.");
+//        }
         String originalFilename = file.getOriginalFilename();
         String extension = originalFilename.substring(originalFilename.lastIndexOf('.'));
         String key = "carline/" + UUID.randomUUID() + extension;
