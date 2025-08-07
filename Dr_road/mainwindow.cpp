@@ -168,18 +168,9 @@ void MainWindow::on_open_btn_clicked() {
     if (dialog.exec() == QDialog::Accepted) {
         QDate selected = dialog.selectedDate();
         QString dateStr = selected.toString("yyyyMMdd");
-        QString fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(dateStr);
+        fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(dateStr);
 
         loadLogFile(fileName);  // ·Î±× ÆÄÀÏ ÀÐ±â
-
-        // ? ÇöÀç UI »óÅÂ¿¡¼­ ÇÊÅÍ¸µ ¹Ù·Î Àû¿ë
-        QString s1 = ui->search1->text();
-        QString s2 = ui->search2->text();
-        QString f1 = ui->filter1->text();
-        QString f2 = ui->filter2->text();
-        bool isAnd = ui->and_radio->isChecked();
-
-        set_filter_search(s1, s2, f1, f2, isAnd);
     }
 }
 
@@ -196,7 +187,7 @@ void MainWindow::loadLogFile(const QString &filePath) {
     while (!in.atEnd()) {
         logLines << in.readLine();
     }
-    //ui->log_viewer->setPlainText(logLines.join("\n"));
+    ui->log_viewer->setPlainText(logLines.join("\n"));
     file.close();
 
     // ?? ÆÄÀÏ¸í¿¡¼­ ³¯Â¥ Á¤º¸ ÃßÃâ ÈÄ currentLogFileDate ¾÷µ¥ÀÌÆ®
@@ -204,6 +195,18 @@ void MainWindow::loadLogFile(const QString &filePath) {
     QString baseName = info.baseName();  // ¿¹: "system_log_20250803"
     QString datePart = baseName.right(8); // ¸¶Áö¸· 8ÀÚ¸® "20250803"
     currentLogFileDate = datePart;
+}
+void MainWindow::on_search_filter_btn_clicked() {
+    loadLogFile(fileName);  // ·Î±× ÆÄÀÏ ÀÐ±â
+
+    // ? ÇöÀç UI »óÅÂ¿¡¼­ ÇÊÅÍ¸µ ¹Ù·Î Àû¿ë
+    QString s1 = ui->search1->text();
+    QString s2 = ui->search2->text();
+    QString f1 = ui->filter1->text();
+    QString f2 = ui->filter2->text();
+    bool isAnd = ui->and_radio->isChecked();
+
+    set_filter_search(s1, s2, f1, f2, isAnd);
 }
 
 void MainWindow::set_filter_search(const QString& search1,
@@ -232,12 +235,12 @@ void MainWindow::set_filter_search(const QString& search1,
         // ?? °Ë»ö Å°¿öµå Á¶°Ç
         bool match = true;
         if (hasSearch) {
-            bool contains1 = !search1.trimmed().isEmpty() && line.contains(search1, Qt::CaseInsensitive);
-            bool contains2 = !search2.trimmed().isEmpty() && line.contains(search2, Qt::CaseInsensitive);
+            bool contains1 = search1.trimmed().isEmpty() ? true : line.contains(search1, Qt::CaseInsensitive);
+            bool contains2 = search2.trimmed().isEmpty() ? true : line.contains(search2, Qt::CaseInsensitive);
+
             match = isAndSearch ? (contains1 && contains2)
                                 : (contains1 || contains2);
         }
-
         if (match) {
             filtered << line;
         }

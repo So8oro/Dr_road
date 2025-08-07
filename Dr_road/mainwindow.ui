@@ -34,7 +34,7 @@
          <enum>QTabWidget::Rounded</enum>
         </property>
         <property name="currentIndex">
-         <number>0</number>
+         <number>1</number>
         </property>
         <widget class="QWidget" name="tab">
          <property name="sizePolicy">
@@ -340,7 +340,7 @@
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
-            <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="7,3">
+            <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="7,0">
              <property name="topMargin">
               <number>9</number>
              </property>
@@ -363,7 +363,32 @@
                   </layout>
                  </item>
                  <item>
-                  <widget class="QPlainTextEdit" name="log_viewer"/>
+                  <widget class="QPlainTextEdit" name="log_viewer">
+                   <property name="font">
+                    <font>
+                     <pointsize>22</pointsize>
+                    </font>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QScrollBar:vertical {
+    width: 30px;
+    background: #f0f0f0;
+    margin: 0px;
+}</string>
+                   </property>
+                   <property name="frameShape">
+                    <enum>QFrame::StyledPanel</enum>
+                   </property>
+                   <property name="verticalScrollBarPolicy">
+                    <enum>Qt::ScrollBarAlwaysOn</enum>
+                   </property>
+                   <property name="sizeAdjustPolicy">
+                    <enum>QAbstractScrollArea::AdjustToContentsOnFirstShow</enum>
+                   </property>
+                   <property name="centerOnScroll">
+                    <bool>false</bool>
+                   </property>
+                  </widget>
                  </item>
                 </layout>
                </item>
@@ -406,6 +431,9 @@
                        </property>
                        <property name="text">
                         <string>AND</string>
+                       </property>
+                       <property name="checked">
+                        <bool>true</bool>
                        </property>
                       </widget>
                      </item>

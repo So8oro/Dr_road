@@ -34,6 +34,7 @@ private slots:
     void showGpsdata(double latitude, double longitude);
     void writeLog(const QString& message);
     void on_open_btn_clicked();
+    void on_search_filter_btn_clicked();
     void loadLogFile(const QString &filePath);
     void set_filter_search(const QString& search1,
                            const QString& search2,
@@ -63,6 +64,7 @@ private:
     QString s1;
     QString s2;
     bool isAnd;
+    QString fileName;
 
 
 protected:
