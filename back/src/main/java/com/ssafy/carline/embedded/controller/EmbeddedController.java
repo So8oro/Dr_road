@@ -35,9 +35,9 @@ public class EmbeddedController {
 
     @Operation(summary = "훼손 감지 API", description = "Jetson nano에서 훼손 탐지시 호출되는 API입니다.")
     @PostMapping(consumes = MediaType.ALL_VALUE, path = "/api/carline")
-    public void receiveCarline(@RequestPart(name = "img") MultipartFile img,
+    public void receiveCarline(@RequestPart(name = "img", required = false) MultipartFile img,
                                @Valid @RequestPart(name = "request") EmbedRequestDto requestDto) throws IOException {
-        log.info("carlineService called");
+        log.info("carlineController called");
         carlineService.receiveCarline(img, requestDto);
     }
 
