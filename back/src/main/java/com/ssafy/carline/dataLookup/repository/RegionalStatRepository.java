@@ -12,11 +12,6 @@ import java.util.List;
 public interface RegionalStatRepository extends JpaRepository<Carline, Long> {
     @Query(value = """
         SELECT 
-            CASE 
-                WHEN :locType = 'province' THEN c.province
-                WHEN :locType = 'city' THEN c.city
-                WHEN :locType = 'district' THEN c.district
-            END AS location,
             c.category AS category,
             COUNT(*) AS count
         FROM carline c
@@ -33,7 +28,7 @@ public interface RegionalStatRepository extends JpaRepository<Carline, Long> {
                 OR (:locType = 'city' AND c.city = :location)
                 OR (:locType = 'district' AND c.district = :location)
             )
-        GROUP BY location, c.category
+        GROUP BY c.category
         """, nativeQuery = true)
     List<RegionalStatDto> findStat(
             @Param("locType") String locType,

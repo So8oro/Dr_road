@@ -1,6 +1,6 @@
 package com.ssafy.carline.dataLookup.repository;
 
-import com.ssafy.carline.dataLookup.dto.response.StatusStatResponseDto;
+import com.ssafy.carline.dataLookup.dto.response.StatusStatDto;
 import com.ssafy.carline.embedded.entity.Carline;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -32,7 +32,7 @@ public interface StatusStatRepository extends JpaRepository<Carline, Long> {
         )
     GROUP BY c.category
     """, nativeQuery = true)
-    List<StatusStatResponseDto> findStat(
+    List<StatusStatDto> findStat(
             @Param("locType") String locType,
             @Param("location") String location,
             @Param("status") String status,
