@@ -11,6 +11,7 @@ declare module 'vue' {
     DailyStatistics: typeof import('./src/components/dashboard/DailyStatistics.vue')['default']
     ErrorTestPanel: typeof import('./src/components/common/ErrorTestPanel.vue')['default']
     KakaoMap: typeof import('./src/components/map/KakaoMap.vue')['default']
+    PinDetailPanel: typeof import('./src/components/map/PinDetailPanel.vue')['default']
     RegionSearch: typeof import('./src/components/forms/RegionSearch.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

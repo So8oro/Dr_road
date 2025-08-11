@@ -45,27 +45,68 @@ export async function fetchDamagedLanes(centerLat, centerLng, radius) {
 
 /**
  * 응답을 지도 마커용 좌표 배열로 평탄화
- * @param {{data:Array<{sectionId:number,data:Array<{latitude:number,longitude:number}>}>}} apiResponse
- * @returns {Array<{lat:number,lng:number,sectionId:number}>}
+ * 백엔드 응답 예시 구조에 맞춰 `coordinate` 배열을 우선 사용합니다.
+ * @param {{data:Array<{sectionId:number,coordinate:Array<{carline_id:number,latitude:number,longitude:number}>}>}} apiResponse
+ * @returns {Array<{lat:number,lng:number,sectionId:number,carlineId:number|undefined}>}
  */
 export function normalizeMarkers(apiResponse) {
-  debugger
   if (!apiResponse?.data) return []
   const points = []
   for (const section of apiResponse.data) {
-    const { sectionId, coordinates } = section
-    if (Array.isArray(coordinates)) {
-      for (const p of coordinates) {
+    const { sectionId } = section
+    const items = section.coordinate || section.coordinates || section.data
+    if (Array.isArray(items)) {
+      for (const p of items) {
         if (
           typeof p?.latitude === 'number' &&
           typeof p?.longitude === 'number'
         ) {
-          points.push({ lat: p.latitude, lng: p.longitude, sectionId })
+          const carlineId = p.carline_id ?? p.carlineId ?? p.id
+          points.push({ lat: p.latitude, lng: p.longitude, sectionId, carlineId })
         }
       }
     }
   }
   return points
 }
+
+/**
+ * 핀 상세 조회 (carlineId 기반)
+ * @param {number|string} carlineId
+ */
+// export async function fetchPinDetail(carlineId) {
+//   const url = `${API_BASE_URL}/map/${carlineId}`
+//   const response = await fetch(url, { headers: { 'Content-Type': 'application/json' } })
+//   if (!response.ok) {
+//     const errorData = await response.json().catch(() => ({}))
+//     const error = new Error(errorData.message || `HTTP Error: ${response.status}`)
+//     error.status = response.status
+//     error.response = errorData
+//     throw error
+//   }
+//   return response.json()
+// }
+
+// src/services/mapService.js
+export async function fetchPinDetail(carlineId, opts = {}) {
+  const { signal } = opts
+  const url = `${API_BASE_URL}/map/${encodeURIComponent(carlineId)}`
+  const res = await fetch(url, { headers: { Accept: 'application/json' }, signal })
+  const body = await res.json().catch(() => null)
+
+  if (!res.ok || !body) {
+    const msg = body?.message || `HTTP ${res.status}`
+    const err = new Error(msg); err.status = res.status; throw err
+  }
+
+  const d = body.data ?? body
+  // ✅ 상세는 이 3가지만 정규화
+  return {
+    carlineId: d.carline_id,
+    sectionId: d.section_id,
+    imageUrl: d.image_url,
+  }
+}
+
 
 

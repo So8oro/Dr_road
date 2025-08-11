@@ -47,13 +47,14 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['map-ready', 'center-changed', 'radius-changed'])
+const emit = defineEmits(['map-ready', 'center-changed', 'radius-changed', 'marker-click', 'map-click'])
 
 const mapContainer = ref(null)
 let mapInstance = null
 let markerObjects = []
 const errorMessage = ref('')
 let radiusCircle = null
+let suppressNextMapClick = false
 
 function loadKakaoScript() {
   return new Promise((resolve, reject) => {
@@ -87,6 +88,11 @@ function createMap() {
     center: centerLatLng,
     level: props.level,
   })
+  window.kakao.maps.event.addListener(mapInstance, 'click', (mouseEvent) => {
+  if (suppressNextMapClick) return
+  const ll = mouseEvent.latLng
+  emit('map-click', { lat: ll.getLat(), lng: ll.getLng() })
+})
 
   window.kakao.maps.event.addListener(mapInstance, 'center_changed', () => {
     const center = mapInstance.getCenter()
@@ -113,9 +119,17 @@ function renderMarkers(markers) {
     const position = new window.kakao.maps.LatLng(point.lat, point.lng)
     const marker = new window.kakao.maps.Marker({ position })
     marker.setMap(mapInstance)
+    // 클릭 이벤트 → 부모로 point 정보 전달
+    window.kakao.maps.event.addListener(marker, 'click', () => {
+    suppressNextMapClick = true
+    emit('marker-click', point)
+    // 다음 틱에 해제 (중복 맵클릭 방지)
+    setTimeout(() => { suppressNextMapClick = false }, 0)
+    })
     markerObjects.push(marker)
   }
 }
+
 
 function toRadians(deg) {
   return (deg * Math.PI) / 180
@@ -138,8 +152,8 @@ function computeRadiusFromMap() {
   const center = mapInstance.getCenter()
   const bounds = mapInstance.getBounds()
   const ne = bounds.getNorthEast()
-  // 중심에서 화면 오른쪽 끝까지의 수평 거리 ≈ 반경
-  const meters = haversineMeters(center.getLat(), center.getLng(), ne.getLat(), ne.getLng())
+ // 중심에서 화면 **오른쪽 경계(동쪽)**까지의 **수평 거리** ≈ 반경
+  const meters = haversineMeters(center.getLat(), center.getLng(), center.getLat(), ne.getLng())
   return Math.max(1, Math.round(meters))
 }
 
