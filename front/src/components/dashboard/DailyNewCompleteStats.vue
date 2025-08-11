@@ -1,0 +1,378 @@
+<!--
+  Component: DailyNewCompleteStats
+  Description: 일별 신규/완료 통계 컴포넌트
+  Features:
+    - Pinia Store를 통한 상태 관리
+    - FilterControls 재활용
+    - Chart.js 라인 차트 (일별 통계)
+    - 신규/완료 데이터 시각화
+-->
+
+<template>
+  <div class="daily-new-complete-stats">
+    <!-- Loading State -->
+    <div v-if="store.loading">
+      <h3>일별 신규/완료 통계</h3>
+      <p>데이터를 불러오는 중...</p>
+    </div>
+
+    <!-- Error State -->
+    <div v-else-if="store.error">
+      <h3>일별 신규/완료 통계</h3>
+      <p>오류: {{ store.error }}</p>
+    </div>
+
+    <!-- Main Content -->
+    <div v-else>
+      <h3>일별 신규/완료 통계</h3>
+
+      <!-- Filter Controls -->
+      <FilterControls
+        ref="filterControlsRef"
+        v-model="store.filters"
+        :filters="filterConfig"
+        :loading="store.loading"
+        @filter-change="handleFilterChange"
+      />
+
+      <!-- Request Info -->
+      <div>
+        <h4>요청 정보:</h4>
+        <pre>{{ JSON.stringify(requestInfo, null, 2) }}</pre>
+      </div>
+
+      <!-- Response Data -->
+      <div>
+        <h4>응답 데이터:</h4>
+
+        <!-- Chart Visualization -->
+        <div style="margin-bottom: 20px;">
+          <div style="max-width: 800px; margin: 0 auto; min-height: 400px; position: relative;">
+            <!-- Loading State for Chart -->
+            <div v-if="store.loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
+              <div style="margin-bottom: 16px;">
+                <svg style="animation: spin 1s linear infinite; width: 40px; height: 40px;" viewBox="0 0 24 24">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    fill="none"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-dasharray="32"
+                    stroke-dashoffset="32"
+                    stroke-width="4"
+                  >
+                    <animate
+                      attributeName="stroke-dasharray"
+                      dur="2s"
+                      repeatCount="indefinite"
+                      values="0 32;16 16;0 32;0 32"
+                    />
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      dur="2s"
+                      repeatCount="indefinite"
+                      values="0;-16;-32;-32"
+                    />
+                  </circle>
+                </svg>
+              </div>
+              <p style="color: #666; margin: 0;">차트를 불러오는 중...</p>
+            </div>
+
+            <!-- Error State for Chart -->
+            <div v-else-if="store.error" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
+              <div style="margin-bottom: 16px; font-size: 48px;">📊</div>
+              <p style="margin: 0;">차트를 불러올 수 없습니다</p>
+              <p style="margin: 4px 0 0 0; font-size: 14px;">{{ store.error }}</p>
+            </div>
+
+            <!-- Chart Canvas -->
+            <canvas v-else-if="store.chartData.length > 0" ref="chartCanvas" />
+
+            <!-- No Data State -->
+            <div v-else style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
+              <div style="margin-bottom: 16px; font-size: 48px;">📈</div>
+              <p style="margin: 0;">표시할 데이터가 없습니다</p>
+            </div>
+          </div>
+        </div>
+
+        <pre>{{ JSON.stringify(store.chartData, null, 2) }}</pre>
+
+        <!-- 변경 사항 확인용 -->
+        <div v-if="store.chartData.length > 0" style="margin-top: 10px; padding: 10px; background: #202124; border-radius: 4px;">
+          <strong>🔍 데이터 변화 확인:</strong><br>
+          <span v-for="(item, index) in store.chartData" :key="index">
+            {{ item.date }}: 신규 {{ item.new }}, 완료 {{ item.complete }}
+            <br>
+          </span>
+        </div>
+      </div>
+
+      <!-- Filters State -->
+      <div>
+        <h4>현재 필터:</h4>
+        <pre>{{ JSON.stringify(store.filters, null, 2) }}</pre>
+      </div>
+
+      <!-- Region Info -->
+      <div>
+        <h4>선택된 지역:</h4>
+        <pre>{{ JSON.stringify(store.currentRegion, null, 2) }}</pre>
+      </div>
+
+      <!-- Date Range -->
+      <div>
+        <h4>계산된 날짜 범위:</h4>
+        <pre>{{ JSON.stringify(store.dateRange, null, 2) }}</pre>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+  import {
+    CategoryScale,
+    Chart,
+    Legend,
+    LinearScale,
+    LineController,
+    LineElement,
+    PointElement,
+    Tooltip,
+  } from 'chart.js'
+  import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+  import FilterControls from '@/components/common/FilterControls.vue'
+  import { useDailyStatsStore } from '@/stores/dailyStats'
+  import { generateOptionsByUnit, getDefaultValueByUnit } from '@/utils/dateFilterOptions'
+
+  // Chart.js 컴포넌트 등록
+  Chart.register(
+    CategoryScale,
+    LinearScale,
+    LineController,
+    LineElement,
+    PointElement,
+    Tooltip,
+    Legend,
+  )
+
+  // Store 사용
+  const store = useDailyStatsStore()
+
+  // 필터 컨트롤 참조
+  const filterControlsRef = ref(null)
+
+  // 차트 관련 참조
+  const chartCanvas = ref(null)
+  let chartInstance = null
+
+  // Filter configuration (API 명세에 맞게 unit, value만 사용)
+  const filterConfig = computed(() => [
+    {
+      key: 'unit',
+      label: '단위',
+      items: [
+        { label: '연간', value: 'yearly' },
+        { label: '월간', value: 'monthly' },
+        { label: '주간', value: 'weekly' },
+        { label: '일간', value: 'daily' },
+      ],
+      defaultValue: 'monthly',
+      prependIcon: 'mdi-calendar-range',
+      cols: 12,
+      sm: 6,
+      cascadeTarget: 'value', // unit 변경시 value 드롭다운 자동 펼침
+    },
+    {
+      key: 'value',
+      label: '세부 기간',
+      ref: 'valueSelect', // cascade를 위한 ref
+      items: () => generateOptionsByUnit(store.filters.unit),
+      defaultValue: getDefaultValueByUnit('monthly'),
+      prependIcon: 'mdi-calendar',
+      cols: 12,
+      sm: 6,
+      // 일간일 때는 날짜 선택기 표시
+      customComponent: store.filters.unit === 'daily' ? 'date-picker' : null,
+    },
+  ])
+
+  // 요청 정보 표시용
+  const requestInfo = computed(() => {
+    const { startDate, endDate } = store.dateRange
+    return {
+      endpoint: '/api/daily',
+      method: 'POST',
+      body: {
+        loc_type: 'city',
+        location: store.currentRegion?.name || '강남구',
+        start_date: startDate,
+        end_date: endDate,
+      },
+    }
+  })
+
+  // 통합된 차트 렌더링 함수 (생성/업데이트 통합)
+  const renderChart = () => {
+    // 항상 기존 차트 제거
+    if (chartInstance) {
+      chartInstance.destroy()
+      chartInstance = null
+    }
+
+    // 데이터나 캔버스가 없으면 종료
+    if (!chartCanvas.value || store.chartData.length === 0) {
+      return
+    }
+
+    // 처리된 차트 데이터 가져오기
+    const { labels, newData, completeData } = store.processedChartData
+
+    // 새 차트 생성
+    const ctx = chartCanvas.value.getContext('2d')
+
+    chartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: '신규',
+            data: newData,
+            borderColor: '#2196F3',
+            backgroundColor: 'rgba(33, 150, 243, 0.1)',
+            fill: false,
+            tension: 0.4,
+            pointBackgroundColor: '#2196F3',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+          },
+          {
+            label: '완료',
+            data: completeData,
+            borderColor: '#4CAF50',
+            backgroundColor: 'rgba(76, 175, 80, 0.1)',
+            fill: false,
+            tension: 0.4,
+            pointBackgroundColor: '#4CAF50',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              padding: 20,
+              usePointStyle: true,
+            },
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            callbacks: {
+              title (context) {
+                return `날짜: ${context[0].label}`
+              },
+              label (context) {
+                const label = context.dataset.label || ''
+                const value = context.parsed.y || 0
+                return `${label}: ${value}건`
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            display: true,
+            title: {
+              display: true,
+              text: '날짜',
+            },
+            grid: {
+              display: false,
+            },
+          },
+          y: {
+            display: true,
+            title: {
+              display: true,
+              text: '건수',
+            },
+            beginAtZero: true,
+            grid: {
+              color: 'rgba(0, 0, 0, 0.1)',
+            },
+          },
+        },
+        interaction: {
+          mode: 'nearest',
+          axis: 'x',
+          intersect: false,
+        },
+      },
+    })
+  }
+
+  // 필터 변경 핸들러 (cascade 기능 포함)
+  const handleFilterChange = async filterChangeEvent => {
+    const { key, value } = filterChangeEvent
+
+    // Store의 updateFilter 호출 (자동 API 요청 포함)
+    store.updateFilter(key, value)
+
+    // unit이 변경된 경우, value 드롭다운을 자동으로 펼침
+    if (key === 'unit') {
+      await nextTick() // DOM 업데이트 대기
+
+      // FilterControls의 openFilterDropdown 메서드 호출
+      const filterControls = filterControlsRef.value
+      if (filterControls && filterControls.openFilterDropdown) {
+        filterControls.openFilterDropdown('value')
+      }
+    }
+  }
+
+  // chartData 변경 감지하여 차트 렌더링
+  watch(() => store.chartData, () => {
+    nextTick(() => {
+      renderChart()
+    })
+  }, { deep: true })
+
+  // 컴포넌트 마운트 시 비동기 초기화
+  onMounted(async () => {
+    await store.initialize() // API 완료까지 대기
+    nextTick(() => {
+      renderChart() // 데이터 로딩 완료 후 차트 생성
+    })
+  })
+
+  // 컴포넌트 언마운트 시 차트 정리
+  onBeforeUnmount(() => {
+    if (chartInstance) {
+      chartInstance.destroy()
+    }
+  })
+</script>
+
+<style scoped>
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

@@ -37,6 +37,12 @@
         @status-change="handleDefectStatusChange"
       />
 
+      <!-- Period Statistics Section -->
+      <PeriodStatistics />
+
+      <!-- Daily New/Complete Statistics Section -->
+      <DailyNewCompleteStats />
+
       <!-- Future Dashboard Sections -->
       <!-- TODO: Add more dashboard components here -->
       <!-- - Analytics Component -->
@@ -61,10 +67,13 @@
 </template>
 
 <script setup>
+  import { onMounted } from 'vue'
   import { storeToRefs } from 'pinia'
   import ErrorTestPanel from '@/components/common/ErrorTestPanel.vue'
   import DailyStatistics from '@/components/dashboard/DailyStatistics.vue'
   import DefectTypeChart from '@/components/dashboard/DefectTypeChart.vue'
+  import PeriodStatistics from '@/components/dashboard/PeriodStatistics.vue'
+  import DailyNewCompleteStats from '@/components/dashboard/DailyNewCompleteStats.vue'
   import RegionSearch from '@/components/forms/RegionSearch.vue'
   import { useDashboardStore } from '@/stores/dashboard'
   import { useStatisticsStore } from '@/stores/statistics'

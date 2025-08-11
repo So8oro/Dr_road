@@ -42,6 +42,83 @@ const generateLocalStats = () => {
 }
 
 /**
+ * 일별 신규/완료 통계 데이터 생성 (API 명세 준수)
+ * @param {string} location - 지역명
+ * @param {string} startDate - 시작 날짜
+ * @param {string} endDate - 종료 날짜
+ * @returns {Array} API 명세에 맞는 일별 신규/완료 통계 데이터
+ */
+const generateDailyStats = (location, startDate, endDate) => {
+  console.log('🎭 일별 신규/완료 통계 Mock 데이터 생성:', { location, startDate, endDate })
+
+  const start = new Date(startDate)
+  const end = new Date(endDate)
+  const data = []
+
+  // 날짜별로 신규/완료 통계 생성
+  let currentDate = new Date(start)
+
+  while (currentDate <= end) {
+    // 일별 신규/완료 건수 (랜덤)
+    const dailyNew = Math.floor(Math.random() * 10) + 1 // 1-10
+    const dailyComplete = Math.floor(Math.random() * 8) + 1 // 1-8
+
+    data.push({
+      date: currentDate.toISOString().split('T')[0], // YYYY-MM-DD 형식
+      new: dailyNew,
+      complete: dailyComplete,
+    })
+
+    // 다음 날로 이동
+    currentDate.setDate(currentDate.getDate() + 1)
+  }
+
+  console.log('🎯 생성된 일별 신규/완료 통계 Mock 데이터:', data)
+  return data
+}
+
+/**
+ * 기간 누적 통계 데이터 생성 (API 명세 준수)
+ * @param {string} location - 지역명
+ * @param {string} startDate - 시작 날짜
+ * @param {string} endDate - 종료 날짜
+ * @returns {Array} API 명세에 맞는 기간 누적 통계 데이터
+ */
+const generatePeriodStats = (location, startDate, endDate) => {
+  console.log('🎭 기간 누적 통계 Mock 데이터 생성:', { location, startDate, endDate })
+
+  const start = new Date(startDate)
+  const end = new Date(endDate)
+  const data = []
+
+  // 날짜별로 누적 통계 생성
+  let currentDate = new Date(start)
+  let cumulativeComplete = 0
+  let cumulativeIncomplete = 0
+
+  while (currentDate <= end) {
+    // 일별 증가량 (랜덤)
+    const dailyCompleteIncrease = Math.floor(Math.random() * 3) + 1 // 1-3
+    const dailyIncompleteIncrease = Math.floor(Math.random() * 5) + 2 // 2-6
+
+    cumulativeComplete += dailyCompleteIncrease
+    cumulativeIncomplete += dailyIncompleteIncrease
+
+    data.push({
+      date: currentDate.toISOString().split('T')[0], // YYYY-MM-DD 형식
+      complete: cumulativeComplete,
+      incomplete: cumulativeIncomplete,
+    })
+
+    // 다음 날로 이동
+    currentDate.setDate(currentDate.getDate() + 1)
+  }
+
+  console.log('🎯 생성된 기간 누적 통계 Mock 데이터:', data)
+  return data
+}
+
+/**
  * 결함 유형별 통계 데이터 생성 (API 명세 준수)
  * @param {string} status - 상태 (new, complete, incomplete)
  * @param {string} location - 지역명
@@ -285,6 +362,226 @@ export const handlers = [
         success: true,
         code: 200,
         message: 'TODO',
+        data,
+      })
+    } catch {
+      return HttpResponse.json(
+        {
+          success: false,
+          code: 400,
+          message: '잘못된 요청 형식입니다.',
+          data: null,
+        },
+        { status: 400 },
+      )
+    }
+  }),
+
+  // 기간 누적 통계 API
+  http.post('/api/period/', async ({ request }) => {
+    await simulateDelay()
+
+    // 랜덤 에러 시뮬레이션
+    if (shouldSimulateError()) {
+      return HttpResponse.json(
+        {
+          success: false,
+          code: 500,
+          message: '서버 내부 오류가 발생했습니다.',
+          data: null,
+        },
+        { status: 500 },
+      )
+    }
+
+    try {
+      const body = await request.json()
+      const { loc_type, location, start_date, end_date } = body
+
+      // 요청 유효성 검증
+      if (!loc_type || !location || !start_date || !end_date) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '모든 필수 매개변수가 필요합니다.',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 지원하지 않는 지역 타입
+      const validLocTypes = ['province', 'city', 'district']
+      if (!validLocTypes.includes(loc_type)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: `지원하지 않는 지역 타입입니다. (지원: ${validLocTypes.join(', ')})`,
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 날짜 형식 검증
+      const dateRegex = /^\d{4}-\d{2}-\d{2}$/
+      if (!dateRegex.test(start_date) || !dateRegex.test(end_date)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '날짜 형식이 올바르지 않습니다. (YYYY-MM-DD)',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 날짜 순서 검증
+      if (new Date(start_date) > new Date(end_date)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '시작 날짜는 종료 날짜보다 이전이어야 합니다.',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 존재하지 않는 지역 시뮬레이션
+      if (location === '존재하지않는지역') {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 404,
+            message: '해당 지역을 찾을 수 없습니다.',
+            data: null,
+          },
+          { status: 404 },
+        )
+      }
+
+      // 정상 응답
+      const data = generatePeriodStats(location, start_date, end_date)
+
+      return HttpResponse.json({
+        success: true,
+        code: 200,
+        message: '기간 누적 통계를 성공적으로 조회했습니다.',
+        data,
+      })
+    } catch {
+      return HttpResponse.json(
+        {
+          success: false,
+          code: 400,
+          message: '잘못된 요청 형식입니다.',
+          data: null,
+        },
+        { status: 400 },
+      )
+    }
+  }),
+
+  // 일별 신규/완료 통계 API
+  http.post('/api/daily', async ({ request }) => {
+    await simulateDelay()
+
+    // 랜덤 에러 시뮬레이션
+    if (shouldSimulateError()) {
+      return HttpResponse.json(
+        {
+          success: false,
+          code: 500,
+          message: '서버 내부 오류가 발생했습니다.',
+          data: null,
+        },
+        { status: 500 },
+      )
+    }
+
+    try {
+      const body = await request.json()
+      const { loc_type, location, start_date, end_date } = body
+
+      // 요청 유효성 검증
+      if (!loc_type || !location || !start_date || !end_date) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '모든 필수 매개변수가 필요합니다.',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 지원하지 않는 지역 타입
+      const validLocTypes = ['province', 'city', 'district']
+      if (!validLocTypes.includes(loc_type)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: `지원하지 않는 지역 타입입니다. (지원: ${validLocTypes.join(', ')})`,
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 날짜 형식 검증
+      const dateRegex = /^\d{4}-\d{2}-\d{2}$/
+      if (!dateRegex.test(start_date) || !dateRegex.test(end_date)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '날짜 형식이 올바르지 않습니다. (YYYY-MM-DD)',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 날짜 순서 검증
+      if (new Date(start_date) > new Date(end_date)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '시작 날짜는 종료 날짜보다 이전이어야 합니다.',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 존재하지 않는 지역 시뮬레이션
+      if (location === '존재하지않는지역') {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 404,
+            message: '해당 지역을 찾을 수 없습니다.',
+            data: null,
+          },
+          { status: 404 },
+        )
+      }
+
+      // 정상 응답
+      const data = generateDailyStats(location, start_date, end_date)
+
+      return HttpResponse.json({
+        success: true,
+        code: 200,
+        message: '일별 신규/완료 통계를 성공적으로 조회했습니다.',
         data,
       })
     } catch {

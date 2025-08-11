@@ -112,6 +112,46 @@ export const apiService = {
   async getRegionById (id) {
     return apiRequest(`/regions/${id}`)
   },
+
+  /**
+   * 기간 누적 통계 조회
+   * @param {string} locType - 지역 타입 (province, city, district)
+   * @param {string} location - 지역명
+   * @param {string} startDate - 조회 시작일 (YYYY-MM-DD)
+   * @param {string} endDate - 조회 종료일 (YYYY-MM-DD)
+   * @returns {Promise<Object>} 기간 누적 통계 데이터
+   */
+  async getPeriodStatistics (locType, location, startDate, endDate) {
+    return apiRequest('/period/', {
+      method: 'POST',
+      body: JSON.stringify({
+        loc_type: locType,
+        location,
+        start_date: startDate,
+        end_date: endDate,
+      }),
+    })
+  },
+
+  /**
+   * 일별 신규/완료 통계 조회
+   * @param {string} locType - 지역 타입 (province, city, district)
+   * @param {string} location - 지역명
+   * @param {string} startDate - 조회 시작일 (YYYY-MM-DD)
+   * @param {string} endDate - 조회 종료일 (YYYY-MM-DD)
+   * @returns {Promise<Object>} 일별 신규/완료 통계 데이터
+   */
+  async getDailyStatistics (locType, location, startDate, endDate) {
+    return apiRequest('/daily', {
+      method: 'POST',
+      body: JSON.stringify({
+        loc_type: locType,
+        location,
+        start_date: startDate,
+        end_date: endDate,
+      }),
+    })
+  },
 }
 
 // 간단한 에러 테스트용 API 함수들
