@@ -209,6 +209,34 @@ CMakeFiles/Dr_road.dir/calendar.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/Dr_road.dir/calendar.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ssafy/1340574/S13P11A104/Dr_road/calendar.cpp -o CMakeFiles/Dr_road.dir/calendar.cpp.s
 
+CMakeFiles/Dr_road.dir/python_bridge.cpp.o: CMakeFiles/Dr_road.dir/flags.make
+CMakeFiles/Dr_road.dir/python_bridge.cpp.o: ../python_bridge.cpp
+CMakeFiles/Dr_road.dir/python_bridge.cpp.o: CMakeFiles/Dr_road.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/Dr_road.dir/python_bridge.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Dr_road.dir/python_bridge.cpp.o -MF CMakeFiles/Dr_road.dir/python_bridge.cpp.o.d -o CMakeFiles/Dr_road.dir/python_bridge.cpp.o -c /home/ssafy/1340574/S13P11A104/Dr_road/python_bridge.cpp
+
+CMakeFiles/Dr_road.dir/python_bridge.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/Dr_road.dir/python_bridge.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ssafy/1340574/S13P11A104/Dr_road/python_bridge.cpp > CMakeFiles/Dr_road.dir/python_bridge.cpp.i
+
+CMakeFiles/Dr_road.dir/python_bridge.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/Dr_road.dir/python_bridge.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ssafy/1340574/S13P11A104/Dr_road/python_bridge.cpp -o CMakeFiles/Dr_road.dir/python_bridge.cpp.s
+
+CMakeFiles/Dr_road.dir/py_evaluator.cpp.o: CMakeFiles/Dr_road.dir/flags.make
+CMakeFiles/Dr_road.dir/py_evaluator.cpp.o: ../py_evaluator.cpp
+CMakeFiles/Dr_road.dir/py_evaluator.cpp.o: CMakeFiles/Dr_road.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/Dr_road.dir/py_evaluator.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Dr_road.dir/py_evaluator.cpp.o -MF CMakeFiles/Dr_road.dir/py_evaluator.cpp.o.d -o CMakeFiles/Dr_road.dir/py_evaluator.cpp.o -c /home/ssafy/1340574/S13P11A104/Dr_road/py_evaluator.cpp
+
+CMakeFiles/Dr_road.dir/py_evaluator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/Dr_road.dir/py_evaluator.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ssafy/1340574/S13P11A104/Dr_road/py_evaluator.cpp > CMakeFiles/Dr_road.dir/py_evaluator.cpp.i
+
+CMakeFiles/Dr_road.dir/py_evaluator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/Dr_road.dir/py_evaluator.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ssafy/1340574/S13P11A104/Dr_road/py_evaluator.cpp -o CMakeFiles/Dr_road.dir/py_evaluator.cpp.s
+
 # Object files for target Dr_road
 Dr_road_OBJECTS = \
 "CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o" \
@@ -220,7 +248,9 @@ Dr_road_OBJECTS = \
 "CMakeFiles/Dr_road.dir/mag_module.cpp.o" \
 "CMakeFiles/Dr_road.dir/i2c_helper.cpp.o" \
 "CMakeFiles/Dr_road.dir/api_client.cpp.o" \
-"CMakeFiles/Dr_road.dir/calendar.cpp.o"
+"CMakeFiles/Dr_road.dir/calendar.cpp.o" \
+"CMakeFiles/Dr_road.dir/python_bridge.cpp.o" \
+"CMakeFiles/Dr_road.dir/py_evaluator.cpp.o"
 
 # External object files for target Dr_road
 Dr_road_EXTERNAL_OBJECTS =
@@ -235,6 +265,8 @@ Dr_road: CMakeFiles/Dr_road.dir/mag_module.cpp.o
 Dr_road: CMakeFiles/Dr_road.dir/i2c_helper.cpp.o
 Dr_road: CMakeFiles/Dr_road.dir/api_client.cpp.o
 Dr_road: CMakeFiles/Dr_road.dir/calendar.cpp.o
+Dr_road: CMakeFiles/Dr_road.dir/python_bridge.cpp.o
+Dr_road: CMakeFiles/Dr_road.dir/py_evaluator.cpp.o
 Dr_road: CMakeFiles/Dr_road.dir/build.make
 Dr_road: /usr/lib/aarch64-linux-gnu/libQt5Widgets.so.5.15.3
 Dr_road: /usr/lib/aarch64-linux-gnu/libQt5SerialPort.so.5.15.3
@@ -248,6 +280,8 @@ Dr_road: /usr/lib/libopencv_video.so.4.8.0
 Dr_road: /usr/lib/libopencv_videoio.so.4.8.0
 Dr_road: /usr/lib/aarch64-linux-gnu/libcurl.so
 Dr_road: /usr/lib/aarch64-linux-gnu/libpython3.10.so
+Dr_road: /usr/lib/aarch64-linux-gnu/libcurl.so
+Dr_road: /usr/lib/aarch64-linux-gnu/libpython3.10.so
 Dr_road: /usr/lib/aarch64-linux-gnu/libQt5Gui.so.5.15.3
 Dr_road: /usr/lib/aarch64-linux-gnu/libQt5Core.so.5.15.3
 Dr_road: /usr/lib/libopencv_imgcodecs.so.4.8.0
@@ -258,7 +292,7 @@ Dr_road: /usr/lib/libopencv_flann.so.4.8.0
 Dr_road: /usr/lib/libopencv_imgproc.so.4.8.0
 Dr_road: /usr/lib/libopencv_core.so.4.8.0
 Dr_road: CMakeFiles/Dr_road.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable Dr_road"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/ssafy/1340574/S13P11A104/Dr_road/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable Dr_road"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/Dr_road.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

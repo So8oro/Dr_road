@@ -1,99 +1,64 @@
-// camera_thread.cpp
-
-#define slots Q_SLOTS
-#include <Python.h>
-#undef slots
-
 #include "camera_handler.h"
-
-
+#include <QDir>
+#include <QDateTime>
+#include <QElapsedTimer>
+#include <QDebug>
+#include <opencv2/opencv.hpp>
 
 void CameraThread::run() {
-    QString tempPath = "/home/ssafy/result/image/temp/frame.jpg";
-    QString saveDir = "/home/ssafy/result/image/detected";
+    // ÀÔ·Â/Ãâ·Â Æú´õ´Â ¿ªÇÒ¸¸ ºÐ¸® (Ãß·ÐÀº MainWindow¿¡¼­ outputdir »ç¿ë)
+    const QString inputDir = "/home/ssafy/result/image/input";      // Ãß·Ð¿ë ÀÔ·Â Æú´õ
+    QDir().mkpath(inputDir);
 
-    QDir dir(saveDir);
-    if (!dir.exists()) dir.mkpath(".");
-
+    // µð½ºÇÃ·¹ÀÌ¿ë: UI¿¡¼­ ¹Ù·Î º¸¿©ÁÙ ÇÁ·¹ÀÓ
     if (!cap.open(0, cv::CAP_V4L2)) {
-            qDebug() << "[ERROR] Ä«¸Þ¶ó ¿­±â ½ÇÆÐ";
-            return;
-        }
+        qDebug() << "[ERROR] Ä«¸Þ¶ó ¿­±â ½ÇÆÐ";
+        return;
+    }
     cap.set(cv::CAP_PROP_FRAME_WIDTH, 720);
     cap.set(cv::CAP_PROP_FRAME_HEIGHT, 480);
 
-    double actualWidth  = cap.get(cv::CAP_PROP_FRAME_WIDTH);
-    double actualHeight = cap.get(cv::CAP_PROP_FRAME_HEIGHT);
-    qDebug() << "[INFO]" << actualWidth << "x" << actualHeight;
-    QElapsedTimer timer;
-    timer.start();
+    const double actualWidth  = cap.get(cv::CAP_PROP_FRAME_WIDTH);
+    const double actualHeight = cap.get(cv::CAP_PROP_FRAME_HEIGHT);
+    qDebug() << "[INFO] Camera:" << actualWidth << "x" << actualHeight;
 
-    Py_Initialize();
-
-    PyRun_SimpleString("import sys");
-    PyRun_SimpleString("sys.path.append('/home/ssafy/1340574/S13P11A104/Dr_road')");
-
+    QElapsedTimer saveThrottle;
+    saveThrottle.start();
 
     while (true) {
-
-
-
         cv::Mat frame = getCameraFrame();
+        if (frame.empty()) {
+            QThread::msleep(10);
+            continue;
+        }
 
+        // UI¿¡ ½Ç½Ã°£ Ç¥½Ã
         static bool printedResolution = false;
-            if (!printedResolution && !frame.empty()) {
-                qDebug() << "[INFO] Camera resolution:"
-                         << frame.cols << "x" << frame.rows;
-                printedResolution = true;
-            }
+        if (!printedResolution) {
+            qDebug() << "[INFO] First frame:" << frame.cols << "x" << frame.rows;
+            printedResolution = true;
+        }
         emit frameReady(convertToQImage(frame));
 
-        if (timer.elapsed() > 2000) {
-            timer.restart();
-            cv::imwrite(tempPath.toStdString(), frame);
+        // 2ÃÊ¸¶´Ù ÇÑ Àå¾¿ ÀÔ·Â Æú´õ¿¡ ÀúÀå (MainWindowÀÇ inferDir°¡ ÁÖ±âÀûÀ¸·Î Ã³¸®)
+        if (saveThrottle.elapsed() > 2000) {
+            saveThrottle.restart();
 
-            PyObject *pName = PyUnicode_FromString("detect");
-            PyObject *pModule = PyImport_Import(pName);
-            Py_DECREF(pName);
+            const QString ts = QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss_zzz");
+            const QString fname = QString("frame_%1.jpg").arg(ts);
+            const QString fpath = inputDir + "/" + fname;
 
-            if (pModule) {
-                PyObject *pFunc = PyObject_GetAttrString(pModule, "detect");
-
-                if (pFunc && PyCallable_Check(pFunc)) {
-                    PyObject *pArgs = PyTuple_Pack(1, PyUnicode_FromString(tempPath.toStdString().c_str()));
-                    PyObject *pValue = PyObject_CallObject(pFunc, pArgs);
-                    Py_DECREF(pArgs);
-
-                    if (pValue) {
-                        QString result = PyUnicode_AsUTF8(pValue);
-                        if (result.contains("defect")) {
-                            QString timestamp = QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss");
-                            QString savePath = saveDir + "/defect_" + timestamp + ".jpg";
-                            QFile::copy(tempPath, savePath);
-                            qDebug() << "[DETECT] °áÇÔ ÀÌ¹ÌÁö ÀúÀåµÊ:" << savePath;
-
-                            QImage defectImg(savePath);
-                            emit defectDetected(defectImg, savePath);
-                        }
-                        Py_DECREF(pValue);
-                    } else {
-                        PyErr_Print();
-                    }
-
-                    Py_XDECREF(pFunc);
-                } else {
-                    PyErr_Print();
-                }
-                Py_DECREF(pModule);
+            // JPEG·Î ÀúÀå(Ç°Áú ±âº»). ÇÊ¿äÇÏ¸é imwrite ÆÄ¶ó¹ÌÅÍ Á¶Á¤
+            if (!cv::imwrite(fpath.toStdString(), frame)) {
+                qDebug() << "[WARN] ÇÁ·¹ÀÓ ÀúÀå ½ÇÆÐ:" << fpath;
             } else {
-                PyErr_Print();
+                // ÇÊ¿äÇÏ¸é ÀúÀå ÀÌº¥Æ® ½ÅÈ£¸¦ ¸¸µé ¼öµµ ÀÖÀ½ (Áö±ÝÀº UI¿¡¼­ ¾È ¾¸)
+                // qDebug() << "[SAVE]" << fpath;
             }
         }
 
-        QThread::msleep(66);
+        QThread::msleep(16); // ~60 FPS Ä¸Ã³ ·çÇÁ
     }
-
-    Py_Finalize();
 }
 
 cv::Mat CameraThread::getCameraFrame() {
@@ -103,11 +68,12 @@ cv::Mat CameraThread::getCameraFrame() {
 }
 
 QImage CameraThread::convertToQImage(const cv::Mat& mat) {
+    // BGR 3Ã¤³Î °¡Á¤
     return QImage(mat.data, mat.cols, mat.rows, mat.step, QImage::Format_RGB888).rgbSwapped();
 }
 
 CameraThread::CameraThread(QObject *parent)
-    : QThread(parent)  // ? ºÎ¸ð Àü´Þ
+    : QThread(parent)
 {
-    // ÇÊ¿äÇÏ¸é ÃÊ±âÈ­ ÄÚµå ÀÛ¼º
+    // Ä«¸Þ¶ó ÃÊ±âÈ­´Â run()¿¡¼­ ¼öÇà
 }

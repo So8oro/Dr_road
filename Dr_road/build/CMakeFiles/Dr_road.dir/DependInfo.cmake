@@ -18,6 +18,8 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/ssafy/1340574/S13P11A104/Dr_road/magnetometer_handler.cpp" "CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.o.d"
   "/home/ssafy/1340574/S13P11A104/Dr_road/main.cpp" "CMakeFiles/Dr_road.dir/main.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/main.cpp.o.d"
   "/home/ssafy/1340574/S13P11A104/Dr_road/mainwindow.cpp" "CMakeFiles/Dr_road.dir/mainwindow.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/mainwindow.cpp.o.d"
+  "/home/ssafy/1340574/S13P11A104/Dr_road/py_evaluator.cpp" "CMakeFiles/Dr_road.dir/py_evaluator.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/py_evaluator.cpp.o.d"
+  "/home/ssafy/1340574/S13P11A104/Dr_road/python_bridge.cpp" "CMakeFiles/Dr_road.dir/python_bridge.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/python_bridge.cpp.o.d"
   )
 
 # Targets to which this target links.

@@ -7,9 +7,11 @@
 #include "ui_mainwindow.h"
 #include "camera_handler.h"
 #include "gps_handler.h"
+#include "py_evaluator.h"
 #include "magnetometer_handler.h"
 #include <QKeyEvent>
 #include <QDialog>
+#include <QDebug>
 #include <calendar.h>
 #include <QMessageBox>
 #include "api_client.h"
@@ -31,7 +33,11 @@ MainWindow::MainWindow(QWidget *parent)
     cameraThread = new CameraThread(this);
     gpsHandler = new GpsThread(this);
     magHandler = new MagThread(this);
-
+    evaluator_ = new PyEvaluator(
+            "/home/ssafy/1340574/S13P11A104/Dr_road/yolact",   // evaluator.py À§Ä¡
+            "/home/ssafy/1340574/S13P11A104/Dr_road/yolact/weights/yolact_mapillary_134_150000.pth",           // weight
+            0.60                                        // score ÀÓ°èÄ¡
+        );
     connect(cameraThread, &CameraThread::frameReady, this, &MainWindow::onFrameReady);
     connect(cameraThread, &CameraThread::defectDetected, this, &MainWindow::onDefectDetected);
     connect(gpsHandler, &GpsThread::gpsConnect, this, &MainWindow::onGpsStatusChanged);
@@ -43,6 +49,68 @@ MainWindow::MainWindow(QWidget *parent)
     cameraThread->start();
     gpsHandler->start();
     magHandler->start();
+
+    evalTimer_ = new QTimer(this);
+    connect(evalTimer_, &QTimer::timeout, this, [this] {
+        const QString inDir  = "/home/ssafy/result/image/input";
+        const QString outDir = "/home/ssafy/result/image/detected";
+
+        // Ãâ·Â µð·ºÅä¸® º¸Àå
+        QDir().mkpath(outDir);
+
+        QDir din(inDir);
+        QStringList files = din.entryList(QStringList() << "*.jpg" << "*.png" << "*.jpeg",
+                                          QDir::Files, QDir::Time); // ÃÖ½Å¼ø
+        if (files.isEmpty()) return;
+
+        // ÃÖ½Å 1Àå¸¸ Ã³¸®
+        const QString newest = din.absoluteFilePath(files.first());
+
+        QString savedPath;
+        QString err;
+        bool ok = evaluator_->inferOne(newest, outDir, &savedPath, &err);
+
+        // 1) Ãß·Ð ÀÚÃ¼ ½ÇÆÐ ½Ã ½ºÅµ
+        if (!ok) {
+            qDebug() << "[Eval] failed:" << err;
+            goto move_and_exit;
+        }
+
+        // 2) ¹Ì°ËÃâ ÄÉÀÌ½º: savedPath == "" ÀÌ¸é ¿ÏÀü ½ºÅµ (UI/·Î±×/·Îµå X)
+        if (savedPath.isEmpty()) {
+            qDebug() << "[Eval] no detection ¡æ skip any saving/loading";
+            goto move_and_exit;
+        }
+
+        // 3) ÆÄÀÏ Á¸Àç °ËÁõ
+        if (!QFileInfo::exists(savedPath)) {
+            qDebug() << "[Eval] saved image not found ¡æ skip:" << savedPath;
+            goto move_and_exit;
+        }
+
+        // 4) UI ¹Ý¿µ
+        {
+            QImage result(savedPath);
+            if (!result.isNull()) {
+                ui->label_defect->setPixmap(QPixmap::fromImage(result));
+                writeLog(QString("Defect inference saved: %1").arg(savedPath));
+                // ÇÊ¿ä ½Ã emit:
+                // emit defectDetected(result, savedPath);
+            } else {
+                qDebug() << "[Eval] saved image load failed:" << savedPath;
+            }
+        }
+
+    move_and_exit:
+        // ÀÔ·Â ÆÄÀÏ Á¤¸®(ÀçÃ³¸® ¹æÁö): processed/·Î ÀÌµ¿
+        QDir().mkpath(inDir + "/processed");
+        const QString moved = inDir + "/processed/" + QFileInfo(newest).fileName();
+        if (!QFile::rename(newest, moved)) {
+            // rename ½ÇÆÐÇÏ¸é »èÁ¦ µî ¼±ÅÃ
+            // QFile::remove(newest);
+        }
+    });
+    evalTimer_->start(2000);
 
     QString todayStr = QDate::currentDate().toString("yyyyMMdd");
     fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(todayStr);
@@ -59,6 +127,7 @@ MainWindow::~MainWindow() {
     delete ui;
 }
 
+
 void MainWindow::onFrameReady(const QImage &img) {
     ui->label_camera->setPixmap(QPixmap::fromImage(img));
 }
@@ -68,7 +137,7 @@ void MainWindow::onDefectDetected(const QImage &img, const QString& imagePath) {
     ui->label_defect->setPixmap(QPixmap::fromImage(img));
     writeLog("Defect detected");
 
-    sendApiRequest(cur_lat, cur_lon, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
+    //sendApiRequest(cur_lat, cur_lon, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
 
     //sendApiRequest(37.4512191, 127.240545, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
 }
@@ -170,7 +239,7 @@ void MainWindow::toggleFullscreen()
 void MainWindow::on_open_btn_clicked() {
     qDebug() << "on_open_btn_clicked called!";
     CalendarDialog dialog(this);
-    dialog.resize(1280, 720); 
+    dialog.resize(1280, 720);
 
     if (dialog.exec() == QDialog::Accepted) {
         QDate selected = dialog.selectedDate();

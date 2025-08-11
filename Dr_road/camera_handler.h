@@ -21,7 +21,7 @@ public:
 
 signals:
     void frameReady(QImage);
-    void defectDetected(QImage, QString);  // Å½ÁöµÈ ÀÌ¹ÌÁö¸¦ UI·Î Àü´Þ
+    void defectDetected(QImage, QString);  // A¨öAo¥ìE AI©öIAo¢¬| UI¡¤I Au¢¥¨­
 
 
 private:

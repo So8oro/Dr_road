@@ -22,6 +22,10 @@ file(REMOVE_RECURSE
   "CMakeFiles/Dr_road.dir/main.cpp.o.d"
   "CMakeFiles/Dr_road.dir/mainwindow.cpp.o"
   "CMakeFiles/Dr_road.dir/mainwindow.cpp.o.d"
+  "CMakeFiles/Dr_road.dir/py_evaluator.cpp.o"
+  "CMakeFiles/Dr_road.dir/py_evaluator.cpp.o.d"
+  "CMakeFiles/Dr_road.dir/python_bridge.cpp.o"
+  "CMakeFiles/Dr_road.dir/python_bridge.cpp.o.d"
   "Dr_road"
   "Dr_road.pdb"
 )

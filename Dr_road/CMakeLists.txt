@@ -10,6 +10,14 @@ set(CMAKE_AUTORCC ON)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(YOLACT_DIR ${CMAKE_SOURCE_DIR}/yolact)
+
+find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
+
+#add_custom_target(copy_yolact ALL
+#  COMMAND ${CMAKE_COMMAND} -E copy_directory ${YOLACT_DIR} ${CMAKE_CURRENT_BINARY_DIR}/yolact
+#)
+#add_dependencies(${PROJECT_NAME} copy_yolact)
 
 # ? ÇÑ ¹ø¸¸ ¼±¾ð, ÇÊ¿äÇÑ ¸ðµç ¸ðµâ ÇÔ²²
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets SerialPort)
@@ -17,10 +25,9 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets SerialPort)
 find_package(OpenCV REQUIRED)
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
 find_package(CURL REQUIRED)
-
+find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
 include_directories(${Python3_INCLUDE_DIRS})
 link_directories(${Python3_LIBRARY_DIRS}) # º¸Åë ÇÊ¿ä ¾øÀ½
-
 
 set(PROJECT_SOURCES
     main.cpp
@@ -41,12 +48,15 @@ set(PROJECT_SOURCES
     i2c_helper.cpp
     i2c_helper.h
     python_wrapper.h
-    detect.py
     api_client.cpp
     api_client.h
     json.hpp
     calendar.cpp
     calendar.h
+    python_bridge.cpp
+    python_bridge.h
+    py_evaluator.cpp
+    py_evaluator.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -73,6 +83,10 @@ target_link_libraries(Dr_road PRIVATE
     ${OpenCV_LIBS}
     ${CURL_LIBRARY}
     ${Python3_LIBRARIES}
+    CURL::libcurl           # ¡Ú ÀÌ·¸°Ô
+    Python3::Python         # ¡Ú ÀÌ·¸°Ô
+
+
 )
 
 set_target_properties(Dr_road PROPERTIES
@@ -85,4 +99,7 @@ set_target_properties(Dr_road PROPERTIES
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(Dr_road)
+
+
+target_include_directories(Dr_road PRIVATE ${Python3_INCLUDE_DIRS})
 endif()

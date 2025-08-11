@@ -394,7 +394,7 @@ FIND_PACKAGE_MESSAGE_DETAILS_CURL:INTERNAL=[/usr/lib/aarch64-linux-gnu/libcurl.s
 //Details about finding OpenCV
 FIND_PACKAGE_MESSAGE_DETAILS_OpenCV:INTERNAL=[/usr][v4.8.0()]
 //Details about finding Python3
-FIND_PACKAGE_MESSAGE_DETAILS_Python3:INTERNAL=[/usr/bin/python3.10][/usr/include/python3.10][/usr/lib/aarch64-linux-gnu/libpython3.10.so][cfound components: Interpreter Development Development.Module Development.Embed ][v3.10.12()]
+FIND_PACKAGE_MESSAGE_DETAILS_Python3:INTERNAL=[/home/ssafy/1340574/S13P11A104/actenv/bin/python3.10][/usr/include/python3.10][/usr/lib/aarch64-linux-gnu/libpython3.10.so][cfound components: Interpreter Development Development.Module Development.Embed ][v3.10.12()]
 PC_CURL_CFLAGS:INTERNAL=-I/usr/include/aarch64-linux-gnu
 PC_CURL_CFLAGS_I:INTERNAL=
 PC_CURL_CFLAGS_OTHER:INTERNAL=
@@ -436,13 +436,12 @@ PKG_CONFIG_ARGN-ADVANCED:INTERNAL=1
 PKG_CONFIG_EXECUTABLE-ADVANCED:INTERNAL=1
 _Python3_DEVELOPMENT_EMBED_SIGNATURE:INTERNAL=26120211728e43921d701a8e1ae27c4f
 _Python3_DEVELOPMENT_MODULE_SIGNATURE:INTERNAL=4bc14a0ea6a21ea267e38aa660e9b54b
-//Path to a program.
-_Python3_EXECUTABLE:INTERNAL=/usr/bin/python3.10
+_Python3_EXECUTABLE:INTERNAL=/home/ssafy/1340574/S13P11A104/actenv/bin/python3.10
 //Path to a file.
 _Python3_INCLUDE_DIR:INTERNAL=/usr/include/python3.10
 //Python3 Properties
-_Python3_INTERPRETER_PROPERTIES:INTERNAL=Python;3;10;12;64;;cpython-310-aarch64-linux-gnu;/usr/lib/python3.10;/usr/lib/python3.10;/usr/lib/python3/dist-packages;/usr/lib/python3/dist-packages
-_Python3_INTERPRETER_SIGNATURE:INTERNAL=b91b4035ecb3bb3f5760d35922531bcd
+_Python3_INTERPRETER_PROPERTIES:INTERNAL=Python;3;10;12;64;;cpython-310-aarch64-linux-gnu;/usr/lib/python3.10;/usr/lib/python3.10;/home/ssafy/1340574/S13P11A104/actenv/lib/python3.10/site-packages;/home/ssafy/1340574/S13P11A104/actenv/lib/python3.10/site-packages
+_Python3_INTERPRETER_SIGNATURE:INTERNAL=50e8645d8fc1823f1450e55e118188a1
 //Path to a library.
 _Python3_LIBRARY_RELEASE:INTERNAL=/usr/lib/aarch64-linux-gnu/libpython3.10.so
 __pkg_config_arguments_PC_CURL:INTERNAL=QUIET;libcurl

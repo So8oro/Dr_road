@@ -11,7 +11,8 @@
 #include "magnetometer_handler.h"
 #include "gps_handler.h"
 #include "camera_handler.h"
-
+#include "py_evaluator.h"
+#include <atomic>
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
@@ -52,6 +53,8 @@ private:
     GpsThread *gpsHandler;
     MagThread *magHandler;
 
+    PyEvaluator* evaluator_ = nullptr;
+    QTimer* evalTimer_ = nullptr;
     bool isFullScreenMode = true;
     void toggleFullscreen();
     double cur_lat;
@@ -65,7 +68,7 @@ private:
     QString s2;
     bool isAnd;
     QString fileName;
-
+     std::atomic_bool inferBusy_{false};
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;

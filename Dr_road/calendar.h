@@ -19,13 +19,13 @@ private slots:
 private:
     /** 현재 선택된 날짜의 달 기준으로 스타일 적용 함수 */
     void applyDateStyles();
-    
+
     /** 특정 년월에 대해 날짜 스타일을 적용하는 함수 */
     void applyDateStylesForMonth(int year, int month);
-    
+
     /** 파일이 있는 날짜를 찾는 함수 */
     QList<QDate> findExistingLogDates();
-    
+
     /** 특정 날짜가 선택 가능한지 확인하는 함수 */
     bool isDateSelectable(const QDate& date);
 
