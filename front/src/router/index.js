@@ -9,18 +9,24 @@ import { createRouter, createWebHistory } from 'vue-router'
 const routes = [
   {
     path: '/',
-    name: 'Dashboard',
-    component: () => import('@/pages/DashboardView.vue'),
-  },
-  {
-    path: '/map',
-    name: 'Map',
-    component: () => import('@/pages/MapView.vue'),
-  },
-  {
-    path: '/sample',
-    name: 'Sample',
-    component: () => import('@/pages/SampleView.vue'),
+    component: () => import('@/layouts/default.vue'),
+    children: [
+      {
+        path: '',
+        name: 'Dashboard',
+        component: () => import('@/pages/DashboardView.vue'),
+      },
+      {
+        path: 'map',
+        name: 'Map',
+        component: () => import('@/pages/MapView.vue'),
+      },
+      {
+        path: 'sample',
+        name: 'Sample',
+        component: () => import('@/pages/SampleView.vue'),
+      },
+    ],
   },
 ]
 
