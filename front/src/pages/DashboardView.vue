@@ -14,7 +14,6 @@
     <RegionSearch
       :error="error"
       :loading="loading"
-      :selected-region="selectedRegion"
       @region-change="handleRegionChange"
     />
 
@@ -24,7 +23,7 @@
       <DailyStatistics
         :error="statisticsError"
         :loading="statisticsLoading"
-        :region="selectedRegion"
+        :region="appStore.selectedRegion"
         :statistics="currentStatus"
       />
 
@@ -33,7 +32,7 @@
         :defect-data="defectTypeStats"
         :error="statisticsError"
         :loading="statisticsLoading"
-        :selected-region="selectedRegion"
+        :selected-region="appStore.selectedRegion"
         @status-change="handleDefectStatusChange"
       />
 
@@ -81,10 +80,12 @@
   import RegionSearch from '@/components/forms/RegionSearch.vue'
   import { useDashboardStore } from '@/stores/dashboard'
   import { useStatisticsStore } from '@/stores/statistics'
+  import { useAppStore } from '@/stores/app'
 
   // Store integration
   const dashboardStore = useDashboardStore()
   const statisticsStore = useStatisticsStore()
+  const appStore = useAppStore()
 
   // Destructure reactive state from dashboard store
   const {
@@ -109,7 +110,7 @@
   const handleDefectStatusChange = async filterData => {
     try {
       const { status, startDate, endDate } = filterData
-      const region = selectedRegion.value
+      const region = appStore.selectedRegion
 
       if (region && region.name) {
         await statisticsStore.fetchDefectTypeStats('city', region.name, status, startDate, endDate)

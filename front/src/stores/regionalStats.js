@@ -40,6 +40,12 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
       return appStore.selectedRegion
     },
 
+    // 현재 위치 정보 (API 요청용)
+    currentLocationInfo: () => {
+      const appStore = useAppStore()
+      return appStore.currentLocationInfo
+    },
+
     // 날짜 범위 계산 (기존 패턴과 동일)
     dateRange: (state) => {
       const { unit, value } = state.filters
@@ -170,11 +176,10 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
         this.error = null
 
         const { startDate, endDate } = this.dateRange
-        const region = this.currentRegion
+        const locationInfo = this.currentLocationInfo
 
         const requestData = {
-          loc_type: 'city',
-          location: region?.name || '강남구',
+          ...locationInfo,
           status: this.filters.status,
           start_date: startDate,
           end_date: endDate,

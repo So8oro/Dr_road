@@ -214,12 +214,12 @@
   // 요청 정보 표시용
   const requestInfo = computed(() => {
     const { startDate, endDate } = store.dateRange
+    const locationInfo = store.currentLocationInfo
     return {
       endpoint: '/api/status',
       method: 'POST',
       body: {
-        loc_type: 'city',
-        location: store.currentRegion?.name || '강남구',
+        ...locationInfo,
         status: store.filters.status,
         start_date: startDate,
         end_date: endDate,

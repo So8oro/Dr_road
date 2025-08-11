@@ -28,7 +28,7 @@
           <div class="d-flex align-center justify-space-between">
             <div class="d-flex align-center">
               <h2 class="text-h4 font-weight-bold text-primary mb-0">
-                {{ selectedRegion?.name || '지역을 선택하세요' }}
+                {{ appStore.selectedRegion?.name || '지역을 선택하세요' }}
               </h2>
             </div>
             <v-btn
@@ -90,18 +90,10 @@
 
 <script setup>
   import { useRegionsStore } from '@/stores/regions'
+  import { useAppStore } from '@/stores/app'
 
   // Props with validation
   defineProps({
-    selectedRegion: {
-      type: Object,
-      default: () => ({
-        id: 1,
-        name: '서울시 강남구',
-        description: '서울특별시 강남구',
-        code: '11680',
-      }),
-    },
     loading: {
       type: Boolean,
       default: false,
@@ -121,6 +113,7 @@
 
   // Store integration
   const regionsStore = useRegionsStore()
+  const appStore = useAppStore()
 
   // Reactive data
   const showRegionDialog = ref(false)
@@ -150,6 +143,10 @@
    * @param {Object} region - Selected region
    */
   const selectRegion = region => {
+    // App store에 지역 변경 알림 (모든 dashboard store 자동 새로고침)
+    appStore.updateSelectedRegion(region)
+
+    // 상위 컴포넌트에도 이벤트 발송 (호환성 유지)
     emit('region-change', region)
     showRegionDialog.value = false
   }

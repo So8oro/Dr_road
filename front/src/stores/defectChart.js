@@ -6,8 +6,8 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { apiService } from '@/services/apiService'
+import { useAppStore } from '@/stores/app'
 import { getDefaultValueByUnit, getWeekStartDate } from '@/utils/dateFilterOptions'
-import { useRegionsStore } from './regions'
 
 export const useDefectChartStore = defineStore('defectChart', () => {
   // ===== STATE =====
@@ -26,8 +26,13 @@ export const useDefectChartStore = defineStore('defectChart', () => {
   const hasData = computed(() => chartData.value.length > 0)
 
   const currentRegion = computed(() => {
-    const regionsStore = useRegionsStore()
-    return regionsStore.selectedRegion
+    const appStore = useAppStore()
+    return appStore.selectedRegion
+  })
+
+  const currentLocationInfo = computed(() => {
+    const appStore = useAppStore()
+    return appStore.currentLocationInfo
   })
 
   // 날짜 범위 계산 (unit과 value 기반)
@@ -121,13 +126,12 @@ export const useDefectChartStore = defineStore('defectChart', () => {
       loading.value = true
       error.value = null
 
-      const region = currentRegion.value
+      const locationInfo = currentLocationInfo.value
       const { startDate, endDate } = dateRange.value
 
       // 🔍 디버깅: API 요청 파라미터 로그
       const requestParams = {
-        locType: 'city',
-        location: region?.name || '강남구',
+        ...locationInfo,
         status: filters.value.status,
         startDate,
         endDate,
@@ -135,7 +139,7 @@ export const useDefectChartStore = defineStore('defectChart', () => {
       console.log('🚀 API 요청 시작:', requestParams)
 
       const response = await apiService.getDefectTypeStatistics(
-        requestParams.locType,
+        requestParams.loc_type,
         requestParams.location,
         requestParams.status,
         requestParams.startDate,
@@ -219,6 +223,7 @@ export const useDefectChartStore = defineStore('defectChart', () => {
     // Computed
     hasData,
     currentRegion,
+    currentLocationInfo,
     dateRange,
 
     // Actions

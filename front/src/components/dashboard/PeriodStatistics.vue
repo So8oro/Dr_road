@@ -204,12 +204,12 @@
   // 요청 정보 표시용
   const requestInfo = computed(() => {
     const { startDate, endDate } = store.dateRange
+    const locationInfo = store.currentLocationInfo
     return {
       endpoint: '/api/period/',
       method: 'POST',
       body: {
-        loc_type: 'city',
-        location: store.currentRegion?.name || '강남구',
+        ...locationInfo,
         start_date: startDate,
         end_date: endDate,
       },
