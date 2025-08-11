@@ -43,6 +43,9 @@
       <!-- Daily New/Complete Statistics Section -->
       <DailyNewCompleteStats />
 
+      <!-- Regional Statistics Section -->
+      <RegionalStats />
+
       <!-- Future Dashboard Sections -->
       <!-- TODO: Add more dashboard components here -->
       <!-- - Analytics Component -->
@@ -74,6 +77,7 @@
   import DefectTypeChart from '@/components/dashboard/DefectTypeChart.vue'
   import PeriodStatistics from '@/components/dashboard/PeriodStatistics.vue'
   import DailyNewCompleteStats from '@/components/dashboard/DailyNewCompleteStats.vue'
+  import RegionalStats from '@/components/dashboard/RegionalStats.vue'
   import RegionSearch from '@/components/forms/RegionSearch.vue'
   import { useDashboardStore } from '@/stores/dashboard'
   import { useStatisticsStore } from '@/stores/statistics'

@@ -152,6 +152,28 @@ export const apiService = {
       }),
     })
   },
+
+  /**
+   * 지역별 통계 조회
+   * @param {string} locType - 지역 타입 (province, city)
+   * @param {string} location - 지역명
+   * @param {string} status - 상태 (complete, new, incomplete)
+   * @param {string} startDate - 조회 시작일 (YYYY-MM-DD)
+   * @param {string} endDate - 조회 종료일 (YYYY-MM-DD)
+   * @returns {Promise<Object>} 지역별 통계 데이터
+   */
+  async getRegionalStatistics (locType, location, status, startDate, endDate) {
+    return apiRequest('/regional', {
+      method: 'POST',
+      body: JSON.stringify({
+        loc_type: locType,
+        location,
+        status,
+        start_date: startDate,
+        end_date: endDate,
+      }),
+    })
+  },
 }
 
 // 간단한 에러 테스트용 API 함수들

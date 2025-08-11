@@ -16,6 +16,7 @@ declare module 'vue' {
     FilterControls: typeof import('./src/components/common/FilterControls.vue')['default']
     HelloWorld: typeof import('./src/components/HelloWorld.vue')['default']
     PeriodStatistics: typeof import('./src/components/dashboard/PeriodStatistics.vue')['default']
+    RegionalStats: typeof import('./src/components/dashboard/RegionalStats.vue')['default']
     RegionSearch: typeof import('./src/components/forms/RegionSearch.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

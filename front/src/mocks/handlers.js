@@ -42,6 +42,60 @@ const generateLocalStats = () => {
 }
 
 /**
+ * 지역별 통계 데이터 생성 (API 명세 준수)
+ * @param {string} location - 지역명
+ * @param {string} status - 상태 (complete, new, incomplete)
+ * @param {string} startDate - 시작 날짜
+ * @param {string} endDate - 종료 날짜
+ * @returns {Array} API 명세에 맞는 지역별 통계 데이터
+ */
+const generateRegionalStats = (location, status, startDate, endDate) => {
+  console.log('🎭 지역별 통계 Mock 데이터 생성:', { location, status, startDate, endDate })
+
+  // 지역별 하위 동 목록 생성 (예: 강남구 → 압구정동, 신사동 등)
+  const subLocations = [
+    '압구정동', '신사동', '논현동', '역삼동', '도곡동',
+    '개포동', '대치동', '삼성동', '청담동', '수서동'
+  ]
+
+  // 결함 유형별 기본 가중치
+  const categoryWeights = {
+    carline: 1.0,
+    crosswalk: 0.8,
+    blackice: 0.6,
+    pothole: 0.4,
+  }
+
+  // 상태별 가중치 조정
+  const statusMultiplier = {
+    complete: 1.2,
+    new: 0.8,
+    incomplete: 1.0,
+  }
+
+  const data = subLocations.slice(0, 10).map(subLocation => {
+    const list = Object.entries(categoryWeights).map(([category, weight]) => {
+      const baseCount = Math.floor(Math.random() * 10) + 1 // 1-10
+      const statusWeight = statusMultiplier[status] || 1
+      const finalCount = Math.round(baseCount * weight * statusWeight)
+
+      return {
+        category,
+        count: Math.max(1, finalCount), // 최소 1개
+      }
+    })
+
+    return {
+      location: subLocation,
+      list,
+    }
+  })
+
+  console.log('🎯 생성된 지역별 통계 Mock 데이터:', data)
+  return data
+}
+
+/**
  * 일별 신규/완료 통계 데이터 생성 (API 명세 준수)
  * @param {string} location - 지역명
  * @param {string} startDate - 시작 날짜
@@ -582,6 +636,130 @@ export const handlers = [
         success: true,
         code: 200,
         message: '일별 신규/완료 통계를 성공적으로 조회했습니다.',
+        data,
+      })
+    } catch {
+      return HttpResponse.json(
+        {
+          success: false,
+          code: 400,
+          message: '잘못된 요청 형식입니다.',
+          data: null,
+        },
+        { status: 400 },
+      )
+    }
+  }),
+
+  // 지역별 통계 API
+  http.post('/api/regional', async ({ request }) => {
+    await simulateDelay()
+
+    // 랜덤 에러 시뮬레이션
+    if (shouldSimulateError()) {
+      return HttpResponse.json(
+        {
+          success: false,
+          code: 500,
+          message: '서버 내부 오류가 발생했습니다.',
+          data: null,
+        },
+        { status: 500 },
+      )
+    }
+
+    try {
+      const body = await request.json()
+      const { loc_type, location, status, start_date, end_date } = body
+
+      // 요청 유효성 검증
+      if (!loc_type || !location || !status || !start_date || !end_date) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '모든 필수 매개변수가 필요합니다.',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 지원하지 않는 지역 타입
+      const validLocTypes = ['province', 'city']
+      if (!validLocTypes.includes(loc_type)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: `지원하지 않는 지역 타입입니다. (지원: ${validLocTypes.join(', ')})`,
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 지원하지 않는 상태
+      const validStatuses = ['complete', 'new', 'incomplete']
+      if (!validStatuses.includes(status)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: `지원하지 않는 상태입니다. (지원: ${validStatuses.join(', ')})`,
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 날짜 형식 검증
+      const dateRegex = /^\d{4}-\d{2}-\d{2}$/
+      if (!dateRegex.test(start_date) || !dateRegex.test(end_date)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '날짜 형식이 올바르지 않습니다. (YYYY-MM-DD)',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 날짜 순서 검증
+      if (new Date(start_date) > new Date(end_date)) {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 400,
+            message: '시작 날짜는 종료 날짜보다 이전이어야 합니다.',
+            data: null,
+          },
+          { status: 400 },
+        )
+      }
+
+      // 존재하지 않는 지역 시뮬레이션
+      if (location === '존재하지않는지역') {
+        return HttpResponse.json(
+          {
+            success: false,
+            code: 404,
+            message: '해당 지역을 찾을 수 없습니다.',
+            data: null,
+          },
+          { status: 404 },
+        )
+      }
+
+      // 정상 응답
+      const data = generateRegionalStats(location, status, start_date, end_date)
+
+      return HttpResponse.json({
+        success: true,
+        code: 200,
+        message: '지역별 통계를 성공적으로 조회했습니다.',
         data,
       })
     } catch {
