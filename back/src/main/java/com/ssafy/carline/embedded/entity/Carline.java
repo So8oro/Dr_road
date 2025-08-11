@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
 @Builder
 @EntityListeners(AuditingEntityListener.class)
 @Table(name = "carline", indexes = {
+        @Index(name = "idx_lat_lng", columnList = "latitude, longitude"),
+
         @Index(name = "idx_found_at", columnList = "foundAt"),
         @Index(name = "idx_repaired_at", columnList = "repairedAt"),
         @Index(name = "idx_category", columnList = "category"),
