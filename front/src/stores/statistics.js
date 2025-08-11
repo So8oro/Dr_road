@@ -2,26 +2,22 @@
  * Statistics Store
  *
  * Manages statistics data for dashboard components.
- * Handles daily stats, cumulative data, and defect type statistics.
+ * Handles daily statistics for selected region and defect type statistics.
  *
  * State:
  * - currentStatus: Daily statistics (new, completed, pending)
- * - cumulativeStats: Historical cumulative data
- * - dailyStats: Daily breakdown data
- * - defectTypeStats: Statistics by defect type
+ * - defectTypeStats: Defect type statistics data
  * - loading: Loading state for statistics
  * - error: Error message for statistics
  *
  * Actions:
- * - fetchCurrentStatus(regionId): Load current daily statistics
- * - fetchCumulativeStats(regionId): Load cumulative statistics
- * - fetchDailyStats(regionId): Load daily breakdown
- * - fetchDefectTypeStats(regionId): Load defect type statistics
- * - fetchAllStatistics(regionId): Load all statistics data
+ * - fetchCurrentStatus(locType, location): Load current daily statistics
+ * - fetchDefectTypeStats(locType, location, status, startDate, endDate): Load defect type statistics
+ * - fetchAllStatistics(locType, location): Load all statistics data
  *
  * Usage:
  * const statisticsStore = useStatisticsStore()
- * await statisticsStore.fetchCurrentStatus(regionId)
+ * await statisticsStore.fetchCurrentStatus('city', '강남구')
  */
 
 import { defineStore } from 'pinia'
@@ -35,8 +31,6 @@ export const useStatisticsStore = defineStore('statistics', () => {
     pending: 0,
   })
 
-  const cumulativeStats = ref([])
-  const dailyStats = ref([])
   const defectTypeStats = ref([])
   const loading = ref(false)
   const error = ref(null)
@@ -52,6 +46,10 @@ export const useStatisticsStore = defineStore('statistics', () => {
     return currentStatus.value.new
       + currentStatus.value.completed
       + currentStatus.value.pending
+  })
+
+  const hasDefectData = computed(() => {
+    return defectTypeStats.value.length > 0
   })
 
   // ===== ACTIONS =====
@@ -117,7 +115,6 @@ export const useStatisticsStore = defineStore('statistics', () => {
       } else {
         error.value = error_.message || '요청 처리 중 오류가 발생했습니다'
       }
-
       console.error('Failed to fetch current status:', error_)
       throw error_
     } finally {
@@ -126,52 +123,20 @@ export const useStatisticsStore = defineStore('statistics', () => {
   }
 
   /**
-   * Fetch cumulative statistics
-   * @returns {Promise<Array>} Cumulative stats data
-   */
-  const fetchCumulativeStats = async () => {
-    try {
-      const response = await apiService.getCumulativeStatistics()
-
-      if (response.success) {
-        cumulativeStats.value = response.data
-        return response.data
-      } else {
-        throw new Error(response.message || 'API 요청이 실패했습니다.')
-      }
-    } catch (error_) {
-      console.error('Failed to fetch cumulative stats:', error_)
-      throw error_
-    }
-  }
-
-  /**
-   * Fetch daily statistics
-   * @returns {Promise<Array>} Daily stats data
-   */
-  const fetchDailyStats = async () => {
-    try {
-      const response = await apiService.getDailyStatistics()
-
-      if (response.success) {
-        dailyStats.value = response.data
-        return response.data
-      } else {
-        throw new Error(response.message || 'API 요청이 실패했습니다.')
-      }
-    } catch (error_) {
-      console.error('Failed to fetch daily stats:', error_)
-      throw error_
-    }
-  }
-
-  /**
    * Fetch defect type statistics
-   * @returns {Promise<Array>} Defect type stats data
+   * @param {string} locType - 지역 타입 (province, city, district)
+   * @param {string} location - 지역명
+   * @param {string} status - 상태 (new, complete, incomplete)
+   * @param {string} startDate - 조회 시작일 (YYYY-MM-DD)
+   * @param {string} endDate - 조회 종료일 (YYYY-MM-DD)
+   * @returns {Promise<Array>} Defect type statistics data
    */
-  const fetchDefectTypeStats = async () => {
+  const fetchDefectTypeStats = async (locType = 'city', location = '강남구', status = 'incomplete', startDate = '2025-07-01', endDate = '2025-07-31') => {
     try {
-      const response = await apiService.getDefectTypeStatistics()
+      loading.value = true
+      error.value = null
+
+      const response = await apiService.getDefectTypeStatistics(locType, location, status, startDate, endDate)
 
       if (response.success) {
         defectTypeStats.value = response.data
@@ -180,8 +145,47 @@ export const useStatisticsStore = defineStore('statistics', () => {
         throw new Error(response.message || 'API 요청이 실패했습니다.')
       }
     } catch (error_) {
+      // 에러 타입별 처리
+      if (error_.isNetworkError) {
+        error.value = '네트워크 연결을 확인해주세요'
+      } else if (error_.status) {
+        // HTTP 에러 상태 코드별 처리
+        switch (error_.status) {
+          case 400: {
+            error.value = '잘못된 요청입니다'
+            break
+          }
+          case 401: {
+            error.value = '로그인이 필요합니다'
+            break
+          }
+          case 403: {
+            error.value = '접근 권한이 없습니다'
+            break
+          }
+          case 404: {
+            error.value = '해당 지역을 찾을 수 없습니다'
+            break
+          }
+          case 500: {
+            error.value = '서버 오류가 발생했습니다'
+            break
+          }
+          case 503: {
+            error.value = '서비스를 일시적으로 사용할 수 없습니다'
+            break
+          }
+          default: {
+            error.value = error_.message || '알 수 없는 오류가 발생했습니다'
+          }
+        }
+      } else {
+        error.value = error_.message || '요청 처리 중 오류가 발생했습니다'
+      }
       console.error('Failed to fetch defect type stats:', error_)
       throw error_
+    } finally {
+      loading.value = false
     }
   }
 
@@ -196,18 +200,14 @@ export const useStatisticsStore = defineStore('statistics', () => {
       loading.value = true
       error.value = null
 
-      // Fetch all statistics in parallel
-      const [statusData, cumulativeData, dailyData, defectData] = await Promise.all([
+      // 현재 상태와 결함 유형 통계 조회
+      const [statusData, defectData] = await Promise.all([
         fetchCurrentStatus(locType, location),
-        fetchCumulativeStats(),
-        fetchDailyStats(),
-        fetchDefectTypeStats(),
+        fetchDefectTypeStats(locType, location, 'incomplete'),
       ])
 
       return {
         currentStatus: statusData,
-        cumulativeStats: cumulativeData,
-        dailyStats: dailyData,
         defectTypeStats: defectData,
       }
     } catch (error_) {
@@ -220,12 +220,14 @@ export const useStatisticsStore = defineStore('statistics', () => {
   }
 
   /**
-   * Reset statistics state
+   * Reset store state
    */
   const reset = () => {
-    currentStatus.value = { new: 0, completed: 0, pending: 0 }
-    cumulativeStats.value = []
-    dailyStats.value = []
+    currentStatus.value = {
+      new: 0,
+      completed: 0,
+      pending: 0,
+    }
     defectTypeStats.value = []
     loading.value = false
     error.value = null
@@ -233,10 +235,8 @@ export const useStatisticsStore = defineStore('statistics', () => {
 
   // ===== RETURN =====
   return {
-    // State (readonly to prevent direct mutations)
+    // State
     currentStatus: readonly(currentStatus),
-    cumulativeStats: readonly(cumulativeStats),
-    dailyStats: readonly(dailyStats),
     defectTypeStats: readonly(defectTypeStats),
     loading: readonly(loading),
     error: readonly(error),
@@ -244,11 +244,10 @@ export const useStatisticsStore = defineStore('statistics', () => {
     // Computed
     hasData,
     totalIssues,
+    hasDefectData,
 
     // Actions
     fetchCurrentStatus,
-    fetchCumulativeStats,
-    fetchDailyStats,
     fetchDefectTypeStats,
     fetchAllStatistics,
     reset,

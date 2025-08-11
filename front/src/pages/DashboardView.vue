@@ -28,9 +28,17 @@
         :statistics="currentStatus"
       />
 
+      <!-- Defect Type Chart Section -->
+      <DefectTypeChart
+        :defect-data="defectTypeStats"
+        :error="statisticsError"
+        :loading="statisticsLoading"
+        :selected-region="selectedRegion"
+        @status-change="handleDefectStatusChange"
+      />
+
       <!-- Future Dashboard Sections -->
       <!-- TODO: Add more dashboard components here -->
-      <!-- - Charts Component -->
       <!-- - Analytics Component -->
       <!-- - Reports Component -->
     </div>
@@ -56,6 +64,7 @@
   import { storeToRefs } from 'pinia'
   import ErrorTestPanel from '@/components/common/ErrorTestPanel.vue'
   import DailyStatistics from '@/components/dashboard/DailyStatistics.vue'
+  import DefectTypeChart from '@/components/dashboard/DefectTypeChart.vue'
   import RegionSearch from '@/components/forms/RegionSearch.vue'
   import { useDashboardStore } from '@/stores/dashboard'
   import { useStatisticsStore } from '@/stores/statistics'
@@ -75,12 +84,27 @@
   // Destructure reactive state from statistics store
   const {
     currentStatus,
+    defectTypeStats,
     loading: statisticsLoading,
     error: statisticsError,
   } = storeToRefs(statisticsStore)
 
   // Destructure actions
   const { handleRegionChange, initializeDashboard } = dashboardStore
+
+  // Handle defect status change
+  const handleDefectStatusChange = async filterData => {
+    try {
+      const { status, startDate, endDate } = filterData
+      const region = selectedRegion.value
+
+      if (region && region.name) {
+        await statisticsStore.fetchDefectTypeStats('city', region.name, status, startDate, endDate)
+      }
+    } catch (error_) {
+      console.error('Failed to fetch defect type stats:', error_)
+    }
+  }
 
   // Load initial data on component mount
   onMounted(async () => {

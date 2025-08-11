@@ -7,14 +7,14 @@
 // Composables
 import { createApp } from 'vue'
 
+// MSW Mock Service Worker
+import { startMocking } from '@/mocks/browser'
+
 // Plugins
 import { registerPlugins } from '@/plugins'
 
 // Components
 import App from './App.vue'
-
-// MSW Mock Service Worker
-import { startMocking } from '@/mocks/browser'
 
 // Styles
 import 'unfonts.css'

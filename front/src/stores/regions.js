@@ -41,17 +41,19 @@ export const useRegionsStore = defineStore('regions', () => {
   // ===== COMPUTED =====
   const hasRegions = computed(() => regions.value.length > 0)
 
-  const regionById = computed(() => (id) => {
+  const regionById = computed(() => id => {
     return regions.value.find(region => region.id === id)
   })
 
-  const regionsByName = computed(() => (query) => {
-    if (!query) return regions.value
+  const regionsByName = computed(() => query => {
+    if (!query) {
+      return regions.value
+    }
 
     const searchQuery = query.toLowerCase()
     return regions.value.filter(region =>
-      region.name.toLowerCase().includes(searchQuery) ||
-      region.description.toLowerCase().includes(searchQuery)
+      region.name.toLowerCase().includes(searchQuery)
+      || region.description.toLowerCase().includes(searchQuery),
     )
   })
 
@@ -87,7 +89,7 @@ export const useRegionsStore = defineStore('regions', () => {
    * @param {number} id - Region ID
    * @returns {Promise<Object>} Region data
    */
-  const fetchRegionById = async (id) => {
+  const fetchRegionById = async id => {
     try {
       const response = await apiService.getRegionById(id)
 
@@ -106,7 +108,7 @@ export const useRegionsStore = defineStore('regions', () => {
    * Update selected region
    * @param {Object} region - New region object
    */
-  const updateSelectedRegion = (region) => {
+  const updateSelectedRegion = region => {
     selectedRegion.value = region
     console.log('Selected region updated:', region.name)
   }
@@ -116,7 +118,7 @@ export const useRegionsStore = defineStore('regions', () => {
    * @param {string} query - Search query
    * @returns {Array} Filtered regions
    */
-  const searchRegions = (query) => {
+  const searchRegions = query => {
     return regionsByName.value(query)
   }
 
