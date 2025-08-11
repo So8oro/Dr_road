@@ -64,7 +64,9 @@ public interface MapRepository extends JpaRepository<Carline, Long> {
     @Query(value = """
     SELECT c.carline_id AS carlineId,
            c.section_id AS sectionId,
-           li.image_url AS imageUrl
+           li.image_url AS imageUrl,
+           c.latitude AS latitude,
+           c.longitude AS longitude
     FROM carline c
     JOIN line_images li ON c.line_image_id = li.line_image_id
     WHERE c.carline_id = :carlineId
