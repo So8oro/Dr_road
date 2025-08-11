@@ -3,21 +3,9 @@
  *
  * Provides realistic mock data for frontend-only development.
  * Structured for easy backend integration later.
+ *
+ * Note: 지역 데이터는 /src/constants/regions.js로 이동되었습니다.
  */
-
-// Mock regions data
-export const mockRegions = [
-  { id: 1, name: '서울시 강남구', description: '서울특별시 강남구', code: '11680' },
-  { id: 2, name: '서울시 서초구', description: '서울특별시 서초구', code: '11690' },
-  { id: 3, name: '서울시 송파구', description: '서울특별시 송파구', code: '11710' },
-  { id: 4, name: '서울시 마포구', description: '서울특별시 마포구', code: '11440' },
-  { id: 5, name: '서울시 종로구', description: '서울특별시 종로구', code: '11110' },
-  { id: 6, name: '서울시 중구', description: '서울특별시 중구', code: '11140' },
-  { id: 7, name: '서울시 용산구', description: '서울특별시 용산구', code: '11170' },
-  { id: 8, name: '서울시 성동구', description: '서울특별시 성동구', code: '11200' },
-  { id: 9, name: '서울시 광진구', description: '서울특별시 광진구', code: '11215' },
-  { id: 10, name: '서울시 동대문구', description: '서울특별시 동대문구', code: '11230' },
-]
 
 // Mock dashboard data
 export const mockDashboardData = {

@@ -6,7 +6,8 @@
  */
 
 import { http, HttpResponse } from 'msw'
-import { mockDashboardData, mockRegions } from '@/utils/mockData'
+import { mockDashboardData } from '@/utils/mockData'
+import { REGIONS } from '@/constants/regions'
 
 /**
  * 랜덤 에러 시뮬레이션 (10% 확률)
@@ -795,8 +796,8 @@ export const handlers = [
       success: true,
       code: 200,
       message: '지역 목록을 성공적으로 조회했습니다.',
-      data: mockRegions,
-      total: mockRegions.length,
+      data: REGIONS,
+      total: REGIONS.length,
     })
   }),
 
@@ -818,7 +819,7 @@ export const handlers = [
 
     const { id } = params
     const regionId = Number.parseInt(id, 10)
-    const region = mockRegions.find(r => r.id === regionId)
+    const region = REGIONS.find(r => r.id === regionId)
 
     if (!region) {
       return HttpResponse.json(

@@ -28,7 +28,7 @@
           <div class="d-flex align-center justify-space-between">
             <div class="d-flex align-center">
               <h2 class="text-h4 font-weight-bold text-primary mb-0">
-                {{ appStore.selectedRegion?.name || '지역을 선택하세요' }}
+                {{ appStore.selectedRegion?.description || '지역을 선택하세요' }}
               </h2>
             </div>
             <v-btn
@@ -62,11 +62,16 @@
             />
             <v-list class="region-list">
               <v-list-item
-                v-for="region in filteredRegions"
+                v-for="region in sortedRegions"
                 :key="region.id"
                 class="region-item"
                 @click="selectRegion(region)"
               >
+                <template #prepend>
+                  <v-icon :color="getRegionTypeColor(region.type)">
+                    {{ getRegionTypeIcon(region.type) }}
+                  </v-icon>
+                </template>
                 <v-list-item-title>{{ region.name }}</v-list-item-title>
                 <v-list-item-subtitle>{{ region.description }}</v-list-item-subtitle>
               </v-list-item>
@@ -124,18 +129,24 @@
     return regionsStore.regionsByName(searchQuery.value)
   })
 
+  // 지역을 타입별로 정렬 (province > city > district)
+  const sortedRegions = computed(() => {
+    const typeOrder = { province: 1, city: 2, district: 3 }
+    return [...filteredRegions.value].sort((a, b) => {
+      const orderDiff = typeOrder[a.type] - typeOrder[b.type]
+      if (orderDiff !== 0) return orderDiff
+      return a.name.localeCompare(b.name)
+    })
+  })
+
   // Methods
   /**
    * Open region selection dialog
    */
-  const openRegionDialog = async () => {
+  const openRegionDialog = () => {
     showRegionDialog.value = true
     searchQuery.value = ''
-
-    // Load regions if not already loaded
-    if (!regionsStore.hasRegions) {
-      await regionsStore.fetchRegions()
-    }
+    // 정적 지역 목록을 사용하므로 API 호출 불필요
   }
 
   /**
@@ -156,6 +167,42 @@
    */
   const filterRegions = () => {
     // Computed property handles filtering automatically
+  }
+
+  /**
+   * 지역 타입별 아이콘 반환
+   * @param {string} type - 지역 타입
+   * @returns {string} 아이콘 이름
+   */
+  const getRegionTypeIcon = type => {
+    switch (type) {
+      case 'province':
+        return 'mdi-map'
+      case 'city':
+        return 'mdi-city'
+      case 'district':
+        return 'mdi-home-map-marker'
+      default:
+        return 'mdi-map-marker'
+    }
+  }
+
+  /**
+   * 지역 타입별 색상 반환
+   * @param {string} type - 지역 타입
+   * @returns {string} 색상
+   */
+  const getRegionTypeColor = type => {
+    switch (type) {
+      case 'province':
+        return 'primary'
+      case 'city':
+        return 'info'
+      case 'district':
+        return 'success'
+      default:
+        return 'grey'
+    }
   }
 </script>
 

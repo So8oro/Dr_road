@@ -10,7 +10,8 @@
  * @deprecated MSW로 대체됨. 삭제 예정.
  */
 
-import { mockDashboardData, mockRegions } from '@/utils/mockData'
+import { mockDashboardData } from '@/utils/mockData'
+import { REGIONS } from '@/constants/regions'
 
 /**
  * Simulate API delay
@@ -38,8 +39,8 @@ export const mockApi = {
     await delay(800)
     simulateError()
     return {
-      data: mockRegions,
-      total: mockRegions.length,
+      data: REGIONS,
+      total: REGIONS.length,
       success: true,
     }
   },
@@ -52,7 +53,7 @@ export const mockApi = {
   async getRegionById (id) {
     await delay(500)
     simulateError()
-    const region = mockRegions.find(r => r.id === id)
+    const region = REGIONS.find(r => r.id === id)
     if (!region) {
       throw new Error('Region not found')
     }

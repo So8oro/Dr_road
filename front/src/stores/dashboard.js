@@ -61,10 +61,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
       const regionsStore = useRegionsStore()
       const statisticsStore = useStatisticsStore()
 
-      // Load regions if not already loaded
-      if (!regionsStore.hasRegions) {
-        await regionsStore.fetchRegions()
-      }
+      // 지역 목록은 정적이므로 API 호출 불필요
 
       // Load statistics for selected region with new API format
       const selectedRegion = regionsStore.selectedRegion

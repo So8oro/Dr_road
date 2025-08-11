@@ -8,24 +8,19 @@
 
 import { defineStore } from 'pinia'
 import { nextTick } from 'vue'
+import { DEFAULT_REGION, getLocationInfo } from '@/constants/regions'
 
 export const useAppStore = defineStore('app', {
   state: () => ({
     // 전역 선택된 지역
-    selectedRegion: {
-      id: 1,
-      name: '서울시 강남구',
-      description: '서울특별시 강남구',
-      code: '11680',
-    },
+    selectedRegion: DEFAULT_REGION,
   }),
 
   getters: {
     // 현재 위치 정보 (API 요청용)
-    currentLocationInfo: state => ({
-      loc_type: 'city',
-      location: state.selectedRegion?.name || '강남구',
-    }),
+    currentLocationInfo: state => {
+      return getLocationInfo(state.selectedRegion)
+    },
   },
 
   actions: {
@@ -87,12 +82,7 @@ export const useAppStore = defineStore('app', {
      * Store 리셋
      */
     reset () {
-      this.selectedRegion = {
-        id: 1,
-        name: '서울시 강남구',
-        description: '서울특별시 강남구',
-        code: '11680',
-      }
+      this.selectedRegion = DEFAULT_REGION
     },
   },
 })
