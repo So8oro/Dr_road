@@ -43,10 +43,64 @@
       <!-- Response Data -->
       <div>
         <h4>응답 데이터:</h4>
+
+        <!-- Chart Visualization -->
+        <div style="margin-bottom: 20px;">
+          <div style="max-width: 500px; margin: 0 auto; min-height: 300px; position: relative;">
+            <!-- Loading State for Chart -->
+            <div v-if="store.loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px;">
+              <div style="margin-bottom: 16px;">
+                <svg style="animation: spin 1s linear infinite; width: 40px; height: 40px;" viewBox="0 0 24 24">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    fill="none"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-dasharray="32"
+                    stroke-dashoffset="32"
+                    stroke-width="4"
+                  >
+                    <animate
+                      attributeName="stroke-dasharray"
+                      dur="2s"
+                      repeatCount="indefinite"
+                      values="0 32;16 16;0 32;0 32"
+                    />
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      dur="2s"
+                      repeatCount="indefinite"
+                      values="0;-16;-32;-32"
+                    />
+                  </circle>
+                </svg>
+              </div>
+              <p style="color: #666; margin: 0;">차트를 불러오는 중...</p>
+            </div>
+
+            <!-- Error State for Chart -->
+            <div v-else-if="store.error" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; color: #666;">
+              <div style="margin-bottom: 16px; font-size: 48px;">📊</div>
+              <p style="margin: 0;">차트를 불러올 수 없습니다</p>
+              <p style="margin: 4px 0 0 0; font-size: 14px;">{{ store.error }}</p>
+            </div>
+
+            <!-- Chart Canvas -->
+            <canvas v-else-if="store.chartData.length > 0" ref="chartCanvas" />
+
+            <!-- No Data State -->
+            <div v-else style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; color: #666;">
+              <div style="margin-bottom: 16px; font-size: 48px;">📈</div>
+              <p style="margin: 0;">표시할 데이터가 없습니다</p>
+            </div>
+          </div>
+        </div>
+
         <pre>{{ JSON.stringify(store.chartData, null, 2) }}</pre>
 
         <!-- 변경 사항 확인용 -->
-        <div v-if="store.chartData.length > 0" style="margin-top: 10px; padding: 10px; background: #f5f5f5; border-radius: 4px;">
+        <div v-if="store.chartData.length > 0" style="margin-top: 10px; padding: 10px; background: #202124; border-radius: 4px;">
           <strong>🔍 데이터 변화 확인:</strong><br>
           <span v-for="(item, index) in store.chartData" :key="index">
             {{ item.category }}: {{ item.portion }}
@@ -80,16 +134,38 @@
 </template>
 
 <script setup>
-  import { computed, nextTick, onMounted, ref } from 'vue'
+  import { ArcElement, Chart, DoughnutController, Legend, Tooltip } from 'chart.js'
+  import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import FilterControls from '@/components/common/FilterControls.vue'
   import { useDefectChartStore } from '@/stores/defectChart'
   import { generateOptionsByUnit, getDefaultValueByUnit } from '@/utils/dateFilterOptions'
+
+  // Chart.js 컴포넌트 등록
+  Chart.register(ArcElement, DoughnutController, Legend, Tooltip)
 
   // Store 사용
   const store = useDefectChartStore()
 
   // 필터 컨트롤 참조
   const filterControlsRef = ref(null)
+
+  // 차트 관련 참조
+  const chartCanvas = ref(null)
+  let chartInstance = null
+
+  // 차트 색상 설정
+  const chartColors = [
+    '#FF6384', // Red
+    '#36A2EB', // Blue
+    '#FFCE56', // Yellow
+    '#4BC0C0', // Teal
+    '#9966FF', // Purple
+    '#FF9F40', // Orange
+    '#FF6384', // Pink
+    '#C9CBCF', // Grey
+    '#4BC0C0', // Light Blue
+    '#FFCE56', // Light Yellow
+  ]
 
   // Filter configuration
   const filterConfig = computed(() => [
@@ -151,6 +227,64 @@
     }
   })
 
+  // 통합된 차트 렌더링 함수 (생성/업데이트 통합)
+  const renderChart = () => {
+    // 항상 기존 차트 제거
+    if (chartInstance) {
+      chartInstance.destroy()
+      chartInstance = null
+    }
+
+    // 데이터나 캔버스가 없으면 종료
+    if (!chartCanvas.value || store.chartData.length === 0) {
+      return
+    }
+
+    // 새 차트 생성
+    const ctx = chartCanvas.value.getContext('2d')
+    const labels = store.chartData.map(item => item.category)
+    const data = store.chartData.map(item => item.portion)
+    const backgroundColor = chartColors.slice(0, store.chartData.length)
+
+    chartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [{
+          label: '결함 유형별 비율',
+          data,
+          backgroundColor,
+          borderWidth: 2,
+          borderColor: '#fff',
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              padding: 20,
+              usePointStyle: true,
+            },
+          },
+          tooltip: {
+            callbacks: {
+              label (context) {
+                const label = context.label || ''
+                const value = context.parsed || 0
+                const total = context.dataset.data.reduce((a, b) => a + b, 0)
+                const percentage = ((value / total) * 100).toFixed(1)
+                return `${label}: ${value} (${percentage}%)`
+              },
+            },
+          },
+        },
+      },
+    })
+  }
+
   // 필터 변경 핸들러 (cascade 기능 포함)
   const handleFilterChange = async filterChangeEvent => {
     const { key, value } = filterChangeEvent
@@ -170,8 +304,36 @@
     }
   }
 
-  // 컴포넌트 마운트 시 초기화
-  onMounted(() => {
-    store.initialize()
+  // chartData 변경 감지하여 차트 렌더링
+  watch(() => store.chartData, () => {
+    nextTick(() => {
+      renderChart()
+    })
+  }, { deep: true })
+
+  // 컴포넌트 마운트 시 비동기 초기화
+  onMounted(async () => {
+    await store.initialize() // API 완료까지 대기
+    nextTick(() => {
+      renderChart() // 데이터 로딩 완료 후 차트 생성
+    })
+  })
+
+  // 컴포넌트 언마운트 시 차트 정리
+  onBeforeUnmount(() => {
+    if (chartInstance) {
+      chartInstance.destroy()
+    }
   })
 </script>
+
+<style scoped>
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>
