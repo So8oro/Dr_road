@@ -2,6 +2,7 @@
   <div class="page-wrap">
     <KakaoMap
       :auto-radius="true"
+      :bubbles="bubbles"
       :center="center"
       :level="5"
       :markers="markers"
@@ -45,12 +46,13 @@
   import { computed, ref } from 'vue'
   import KakaoMap from '@/components/map/KakaoMap.vue'
   import PinDetailPanel from '@/components/map/PinDetailPanel.vue'
-  import { fetchDamagedLanes, fetchPinDetail, normalizeMarkers } from '@/services/mapService'
+  import { fetchBubbles, fetchDamagedLanes, fetchPinDetail, normalizeMarkers } from '@/services/mapService'
   import { useMapStore } from '@/stores/map'
 
   const center = ref({ lat: 37.5665, lng: 126.978 })
   const radius = ref(500)
   const markers = ref([])
+  const bubbles = ref([])
   const loading = ref(false)
   const mapStore = useMapStore()
   const selectedPin = computed({
@@ -81,13 +83,24 @@
       reloadAbort = new AbortController()
 
       loading.value = true
-      const res = await fetchDamagedLanes(
-        center.value.lat,
-        center.value.lng,
-        radius.value,
-        { signal: reloadAbort.signal },
-      )
-      markers.value = normalizeMarkers(res)
+
+      if (radius.value >= 4000) {
+        // Fetch bubbles
+        const res = await fetchBubbles(
+          center.value.lat, center.value.lng, radius.value,
+          { signal: reloadAbort.signal },
+        )
+        bubbles.value = res.data || []
+        markers.value = [] // Clear markers when showing bubbles
+      } else {
+        // Fetch markers
+        const res = await fetchDamagedLanes(
+          center.value.lat, center.value.lng, radius.value,
+          { signal: reloadAbort.signal },
+        )
+        markers.value = normalizeMarkers(res)
+        bubbles.value = [] // Clear bubbles when showing markers
+      }
     } catch (error) {
       if (error?.name !== 'AbortError') {
         console.error(error)

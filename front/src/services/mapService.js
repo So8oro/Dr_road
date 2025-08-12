@@ -44,6 +44,39 @@ export async function fetchDamagedLanes (centerLat, centerLng, radius) {
 }
 
 /**
+ * 버블 데이터 조회 (반경이 4000m 이상일 때 사용)
+ * @param {number} centerLat - 중심 위도
+ * @param {number} centerLng - 중심 경도
+ * @param {number} radius - 탐색 반경(미터)
+ * @param {Object} opts - 옵션 (signal 등)
+ * @returns {Promise<{data:Array}>}
+ */
+export async function fetchBubbles (centerLat, centerLng, radius, opts = {}) {
+  const { signal } = opts
+  const params = new URLSearchParams({
+    centerLat: String(centerLat),
+    centerLng: String(centerLng),
+    radius: String(radius),
+  })
+
+  const url = `${API_BASE_URL}/map/bubbles?${params.toString()}`
+  const res = await fetch(url, {
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  const body = await res.json().catch(() => null)
+
+  if (!res.ok || !body) {
+    const msg = body?.message || `HTTP ${res.status}`
+    const err = new Error(msg)
+    err.status = res.status
+    throw err
+  }
+
+  return body
+}
+
+/**
  * 응답을 지도 마커용 좌표 배열로 평탄화
  * 백엔드 응답 예시 구조에 맞춰 `coordinate` 배열을 우선 사용합니다.
  * @param {{data:Array<{sectionId:number,coordinate:Array<{carline_id:number,latitude:number,longitude:number}>}>}} apiResponse

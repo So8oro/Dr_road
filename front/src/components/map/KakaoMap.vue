@@ -30,6 +30,11 @@
       type: Array,
       default: () => [],
     },
+    bubbles: {
+      // Array<{ lat:number, lng:number, count:number }>
+      type: Array,
+      default: () => [],
+    },
     // 반경 원 표시 여부
     showRadius: {
       type: Boolean,
@@ -52,6 +57,7 @@
   const mapContainer = ref(null)
   let mapInstance = null
   let markerObjects = []
+  let bubbleObjects = []
   const errorMessage = ref('')
   let radiusCircle = null
   let suppressNextMapClick = false
@@ -112,6 +118,11 @@
     markerObjects = []
   }
 
+  function clearBubbles () {
+    for (const b of bubbleObjects) b.setMap(null)
+    bubbleObjects = []
+  }
+
   function renderMarkers (markers) {
     if (!mapInstance || !window.kakao?.maps) return
     clearMarkers()
@@ -129,6 +140,29 @@
         }, 0)
       })
       markerObjects.push(marker)
+    }
+  }
+
+  function renderBubbles (bubbles) {
+    if (!mapInstance || !window.kakao?.maps) return
+    clearBubbles()
+    for (const bubble of bubbles) {
+      const position = new window.kakao.maps.LatLng(bubble.lat, bubble.lng)
+      const size = Math.max(20, Math.min(60, bubble.count * 2)) // count에 따라 크기 조정
+
+      const bubbleMarker = new window.kakao.maps.Circle({
+        center: position,
+        radius: size,
+        strokeWeight: 2,
+        strokeColor: '#1976d2',
+        strokeOpacity: 0.8,
+        strokeStyle: 'solid',
+        fillColor: '#1976d2',
+        fillOpacity: 0.3,
+      })
+
+      bubbleMarker.setMap(mapInstance)
+      bubbleObjects.push(bubbleMarker)
     }
   }
 
@@ -190,6 +224,7 @@
       await loadKakaoScript()
       createMap()
       renderMarkers(props.markers)
+      renderBubbles(props.bubbles)
       if (props.autoRadius) updateAutoRadius()
       else drawRadiusCircle(props.radius)
     } catch (error) {
@@ -200,11 +235,16 @@
 
   onBeforeUnmount(() => {
     clearMarkers()
+    clearBubbles()
     mapInstance = null
   })
 
   watch(() => props.markers, next => {
     renderMarkers(next || [])
+  }, { deep: true })
+
+  watch(() => props.bubbles, next => {
+    renderBubbles(next || [])
   }, { deep: true })
 
   watch(() => props.center, next => {

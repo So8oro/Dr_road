@@ -80,7 +80,7 @@ export default defineConfig({
     proxy: process.env.VITE_USE_MOCK_API === 'false'
       ? {
           '/api': {
-            target: process.env.VITE_API_BASE_URL || 'http://54.180.238.250:8080',
+            target: process.env.VITE_API_BASE_URL || 'http://i13a104.p.ssafy.io:8080',
             changeOrigin: true,
             secure: false,
             ws: true,
