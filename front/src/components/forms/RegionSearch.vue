@@ -94,8 +94,8 @@
 </template>
 
 <script setup>
-  import { useRegionsStore } from '@/stores/regions'
   import { useAppStore } from '@/stores/app'
+  import { useRegionsStore } from '@/stores/regions'
 
   // Props with validation
   defineProps({
@@ -176,14 +176,18 @@
    */
   const getRegionTypeIcon = type => {
     switch (type) {
-      case 'province':
+      case 'province': {
         return 'mdi-map'
-      case 'city':
+      }
+      case 'city': {
         return 'mdi-city'
-      case 'district':
+      }
+      case 'district': {
         return 'mdi-home-map-marker'
-      default:
+      }
+      default: {
         return 'mdi-map-marker'
+      }
     }
   }
 
@@ -194,14 +198,18 @@
    */
   const getRegionTypeColor = type => {
     switch (type) {
-      case 'province':
+      case 'province': {
         return 'primary'
-      case 'city':
+      }
+      case 'city': {
         return 'info'
-      case 'district':
+      }
+      case 'district': {
         return 'success'
-      default:
+      }
+      default: {
         return 'grey'
+      }
     }
   }
 </script>

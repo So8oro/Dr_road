@@ -6,6 +6,7 @@
  */
 
 import { http, HttpResponse } from 'msw'
+import { REGIONS } from '@/constants/regions'
 import { mockDashboardData } from '@/utils/mockData'
 
 /**
@@ -55,12 +56,12 @@ const generateRegionalStats = (location, status, startDate, endDate) => {
   // 지역별 하위 동 목록 생성 (예: 강남구 → 압구정동, 신사동 등)
   const subLocations = [
     '압구정동', '신사동', '논현동', '역삼동', '도곡동',
-    '개포동', '대치동', '삼성동', '청담동', '수서동'
+    '개포동', '대치동', '삼성동', '청담동', '수서동',
   ]
 
   // 결함 유형별 기본 가중치
   const categoryWeights = {
-    carline: 1.0,
+    carline: 1,
     crosswalk: 0.8,
     blackice: 0.6,
     pothole: 0.4,
@@ -70,7 +71,7 @@ const generateRegionalStats = (location, status, startDate, endDate) => {
   const statusMultiplier = {
     complete: 1.2,
     new: 0.8,
-    incomplete: 1.0,
+    incomplete: 1,
   }
 
   const data = subLocations.slice(0, 10).map(subLocation => {
@@ -110,7 +111,7 @@ const generateDailyStats = (location, startDate, endDate) => {
   const data = []
 
   // 날짜별로 신규/완료 통계 생성
-  let currentDate = new Date(start)
+  const currentDate = new Date(start)
 
   while (currentDate <= end) {
     // 일별 신규/완료 건수 (랜덤)
@@ -146,7 +147,7 @@ const generatePeriodStats = (location, startDate, endDate) => {
   const data = []
 
   // 날짜별로 누적 통계 생성
-  let currentDate = new Date(start)
+  const currentDate = new Date(start)
   let cumulativeComplete = 0
   let cumulativeIncomplete = 0
 
@@ -186,8 +187,8 @@ const generateDefectTypeStats = (status, location, startDate, endDate) => {
 
   // 지역별 가중치 (지역에 따라 다른 패턴)
   const locationWeights = {
-    '강남구': { carline: 1.2, crosswalk: 0.8, blackice: 0.6, pothole: 1.1 },
-    '서울시': { carline: 1.0, crosswalk: 1.0, blackice: 1.0, pothole: 1.0 },
+    강남구: { carline: 1.2, crosswalk: 0.8, blackice: 0.6, pothole: 1.1 },
+    서울시: { carline: 1, crosswalk: 1, blackice: 1, pothole: 1 },
     default: { carline: 0.9, crosswalk: 1.1, blackice: 1.3, pothole: 0.8 },
   }
 
@@ -233,8 +234,6 @@ const generateDefectTypeStats = (status, location, startDate, endDate) => {
   console.log('🎯 생성된 Mock 데이터 (API 명세 준수):', result)
   return result
 }
-
-
 
 export const handlers = [
   // 지역 당일 통계 API

@@ -18,7 +18,7 @@ const API_BASE_URL = process.env.NODE_ENV === 'production'
  * @param {number} radius - 탐색 반경(미터)
  * @returns {Promise<{status:number,message:string,data:Array<{sectionId:number,data:Array<{latitude:number,longitude:number}>}>}>}
  */
-export async function fetchDamagedLanes(centerLat, centerLng, radius) {
+export async function fetchDamagedLanes (centerLat, centerLng, radius) {
   const params = new URLSearchParams({
     centerLat: String(centerLat),
     centerLng: String(centerLng),
@@ -49,9 +49,10 @@ export async function fetchDamagedLanes(centerLat, centerLng, radius) {
  * @param {{data:Array<{sectionId:number,coordinate:Array<{carline_id:number,latitude:number,longitude:number}>}>}} apiResponse
  * @returns {Array<{lat:number,lng:number,sectionId:number,carlineId:number|undefined}>}
  */
-export function normalizeMarkers(apiResponse) {
-
-  if (!apiResponse?.data) return []
+export function normalizeMarkers (apiResponse) {
+  if (!apiResponse?.data) {
+    return []
+  }
   const points = []
   for (const section of apiResponse.data) {
     const { sectionId } = section
@@ -59,8 +60,8 @@ export function normalizeMarkers(apiResponse) {
     if (Array.isArray(items)) {
       for (const p of items) {
         if (
-          typeof p?.latitude === 'number' &&
-          typeof p?.longitude === 'number'
+          typeof p?.latitude === 'number'
+          && typeof p?.longitude === 'number'
         ) {
           const carlineId = p.carline_id ?? p.carlineId ?? p.id
           points.push({ lat: p.latitude, lng: p.longitude, sectionId, carlineId })
@@ -71,9 +72,8 @@ export function normalizeMarkers(apiResponse) {
   return points
 }
 
-
 // src/services/mapService.js
-export async function fetchPinDetail(carlineId, opts = {}) {
+export async function fetchPinDetail (carlineId, opts = {}) {
   const { signal } = opts
   const url = `${API_BASE_URL}/map/${encodeURIComponent(carlineId)}`
   const res = await fetch(url, { headers: { Accept: 'application/json' }, signal })
@@ -81,7 +81,9 @@ export async function fetchPinDetail(carlineId, opts = {}) {
 
   if (!res.ok || !body) {
     const msg = body?.message || `HTTP ${res.status}`
-    const err = new Error(msg); err.status = res.status; throw err
+    const err = new Error(msg)
+    err.status = res.status
+    throw err
   }
 
   const d = body.data ?? body
@@ -94,6 +96,3 @@ export async function fetchPinDetail(carlineId, opts = {}) {
     imageUrl: d.image_url,
   }
 }
-
-
-

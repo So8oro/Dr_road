@@ -38,10 +38,10 @@ export const useStatisticsStore = defineStore('statistics', () => {
   // ===== COMPUTED =====
   const hasData = computed(() => {
     // API 응답이 성공했으면 데이터가 있다고 간주 (값이 0이어도 유효한 데이터)
-    return currentStatus.value !== null &&
-           (currentStatus.value.new >= 0 ||
-            currentStatus.value.completed >= 0 ||
-            currentStatus.value.pending >= 0)
+    return currentStatus.value !== null
+      && (currentStatus.value.new >= 0
+        || currentStatus.value.completed >= 0
+        || currentStatus.value.pending >= 0)
   })
 
   const totalIssues = computed(() => {

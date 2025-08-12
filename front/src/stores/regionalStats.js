@@ -107,7 +107,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
     },
 
     // 데이터 존재 여부 확인
-    hasData: (state) => {
+    hasData: state => {
       // API 응답이 성공했으면 데이터가 있다고 간주 (빈 배열이어도 유효한 데이터)
       return state.rawData !== null && Array.isArray(state.rawData)
     },

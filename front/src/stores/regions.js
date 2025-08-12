@@ -19,7 +19,7 @@
  */
 
 import { defineStore } from 'pinia'
-import { REGIONS, DEFAULT_REGION } from '@/constants/regions'
+import { DEFAULT_REGION, REGIONS } from '@/constants/regions'
 
 export const useRegionsStore = defineStore('regions', () => {
   // ===== STATE =====

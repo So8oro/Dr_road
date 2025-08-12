@@ -66,18 +66,18 @@
 </template>
 
 <script setup>
-  import { onMounted } from 'vue'
   import { storeToRefs } from 'pinia'
+  import { onMounted } from 'vue'
 
+  import DailyNewCompleteStats from '@/components/dashboard/DailyNewCompleteStats.vue'
   import DailyStatistics from '@/components/dashboard/DailyStatistics.vue'
   import DefectTypeChart from '@/components/dashboard/DefectTypeChart.vue'
   import PeriodStatistics from '@/components/dashboard/PeriodStatistics.vue'
-  import DailyNewCompleteStats from '@/components/dashboard/DailyNewCompleteStats.vue'
   import RegionalStats from '@/components/dashboard/RegionalStats.vue'
   import RegionSearch from '@/components/forms/RegionSearch.vue'
+  import { useAppStore } from '@/stores/app'
   import { useDashboardStore } from '@/stores/dashboard'
   import { useStatisticsStore } from '@/stores/statistics'
-  import { useAppStore } from '@/stores/app'
 
   // Store integration
   const dashboardStore = useDashboardStore()
@@ -86,7 +86,6 @@
 
   // Destructure reactive state from dashboard store
   const {
-    selectedRegion,
     loading,
     error,
     hasData,

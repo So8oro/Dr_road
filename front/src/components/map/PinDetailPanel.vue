@@ -2,8 +2,8 @@
   <v-navigation-drawer
     v-model="open"
     location="right"
-    width="360"
     :scrim="false"
+    width="360"
   >
     <div class="drawer-content">
       <div class="header">
@@ -12,21 +12,21 @@
       </div>
 
       <div v-if="detailLoading" class="py-8">
-        <v-skeleton-loader type="image" class="hero-img" />
+        <v-skeleton-loader class="hero-img" type="image" />
       </div>
 
       <template v-else-if="detail">
         <!-- ✅ 최상단 이미지 -->
         <template v-if="detail.imageUrl && !imgError">
           <v-img
-            :src="detail.imageUrl"
+            aspect-ratio="16/9"
             class="hero-img"
             cover
-            aspect-ratio="16/9"
+            :src="detail.imageUrl"
             @error="imgError = true"
           >
             <template #placeholder>
-              <v-skeleton-loader type="image" class="hero-img" />
+              <v-skeleton-loader class="hero-img" type="image" />
             </template>
           </v-img>
         </template>
@@ -39,7 +39,7 @@
           <div><strong>위도:</strong> {{ detail.latitude }}</div>
           <div><strong>경도:</strong> {{ detail.longitude }}</div>
           <div class="mt-2">
-            <a :href="detail.imageUrl" target="_blank" rel="noopener" v-if="detail.imageUrl">원본 열기</a>
+            <a v-if="detail.imageUrl" :href="detail.imageUrl" rel="noopener" target="_blank">원본 열기</a>
           </div>
         </div>
       </template>
@@ -50,21 +50,22 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
-import { useMapStore } from '@/stores/map'
+  import { computed, ref } from 'vue'
+  import { useMapStore } from '@/stores/map'
 
-const emit = defineEmits(['close'])
-const store = useMapStore()
+  const emit = defineEmits(['close'])
+  const store = useMapStore()
 
-const open = computed({
-  get: () => !!store.selectedPin,
-  set: (v) => { if (!v) emit('close') }
-})
+  const open = computed({
+    get: () => !!store.selectedPin,
+    set: v => {
+      if (!v) emit('close')
+    },
+  })
 
-const detail = computed(() => store.detail)
-const detailLoading = computed(() => store.detailLoading)
-const detailError = computed(() => store.detailError) // 필요시 표시
-const imgError = ref(false)
+  const detail = computed(() => store.detail)
+  const detailLoading = computed(() => store.detailLoading)
+  const imgError = ref(false)
 </script>
 
 <style scoped>

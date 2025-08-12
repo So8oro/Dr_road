@@ -46,7 +46,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
     },
 
     // 날짜 범위 계산 (기존 periodStats.js와 동일한 패턴)
-    dateRange: (state) => {
+    dateRange: state => {
       const { unit, value } = state.filters
       let startDate, endDate
 
@@ -100,13 +100,13 @@ export const useDailyStatsStore = defineStore('dailyStats', {
     },
 
     // 데이터 존재 여부 확인
-    hasData: (state) => {
+    hasData: state => {
       // API 응답이 성공했으면 데이터가 있다고 간주 (빈 배열이어도 유효한 데이터)
       return state.rawData !== null && Array.isArray(state.rawData)
     },
 
     // 차트용 데이터 변환
-    processedChartData: (state) => {
+    processedChartData: state => {
       if (!state.rawData || state.rawData.length === 0) {
         return {
           labels: [],
@@ -119,7 +119,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
         const date = new Date(item.date)
         return date.toLocaleDateString('ko-KR', {
           month: 'short',
-          day: 'numeric'
+          day: 'numeric',
         })
       })
 
@@ -138,7 +138,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
     /**
      * Store 초기화
      */
-    async initialize() {
+    async initialize () {
       try {
         this.loading = true
         this.error = null
@@ -156,7 +156,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
     /**
      * API 데이터 요청
      */
-    async fetchData() {
+    async fetchData () {
       try {
         this.loading = true
         this.error = null
@@ -176,7 +176,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
           requestData.loc_type,
           requestData.location,
           requestData.start_date,
-          requestData.end_date
+          requestData.end_date,
         )
 
         console.log('✅ [Daily Stats] API 응답:', response)
@@ -200,7 +200,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
     /**
      * 필터 업데이트
      */
-    async updateFilter(key, value) {
+    async updateFilter (key, value) {
       console.log(`🔧 [Daily Stats] 필터 업데이트: ${key} = ${value}`)
 
       this.filters[key] = value
@@ -217,7 +217,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
     /**
      * 지역 변경시 데이터 새로고침
      */
-    async refreshOnRegionChange() {
+    async refreshOnRegionChange () {
       console.log('🌍 [Daily Stats] 지역 변경으로 인한 데이터 새로고침')
       await this.fetchData()
     },
@@ -225,7 +225,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
     /**
      * 수동 새로고침
      */
-    async refresh() {
+    async refresh () {
       console.log('🔄 [Daily Stats] 수동 새로고침')
       await this.fetchData()
     },
@@ -233,7 +233,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
     /**
      * Store 리셋
      */
-    reset() {
+    reset () {
       this.loading = false
       this.error = null
       this.rawData = []

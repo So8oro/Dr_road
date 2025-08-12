@@ -16,12 +16,12 @@
           <div class="row">
             <label>반경(m)</label>
             <input
+              v-model.number="radius"
               disabled
               min="100"
               step="100"
               type="number"
-              v-model.number="radius"
-            />
+            >
             <button
               class="reload-btn"
               :disabled="loading"
@@ -73,7 +73,7 @@
     radius.value = next
   }
 
-  let reloadAbort, detailAbort
+  let reloadAbort
 
   async function reload () {
     try {
