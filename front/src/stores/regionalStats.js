@@ -46,8 +46,14 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
       return appStore.currentLocationInfo
     },
 
+    // 현재 지역이 district 타입인지 확인
+    isDistrictType: () => {
+      const appStore = useAppStore()
+      return appStore.currentLocationInfo?.loc_type === 'district'
+    },
+
     // 날짜 범위 계산 (기존 패턴과 동일)
-    dateRange: (state) => {
+    dateRange: state => {
       const { unit, value } = state.filters
       let startDate, endDate
 
@@ -101,7 +107,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
     },
 
     // 스택형 바 차트용 데이터 변환
-    processedChartData: (state) => {
+    processedChartData: state => {
       if (!state.rawData || state.rawData.length === 0) {
         return {
           labels: [],
@@ -115,21 +121,21 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
       // 결함 유형별 데이터 그룹화
       const categoryMap = new Map()
 
-      state.rawData.forEach(item => {
-        item.list.forEach(categoryData => {
+      for (const item of state.rawData) {
+        for (const categoryData of item.list) {
           if (!categoryMap.has(categoryData.category)) {
             categoryMap.set(categoryData.category, [])
           }
           categoryMap.get(categoryData.category).push(categoryData.count)
-        })
-      })
+        }
+      }
 
       // 결함 유형별 색상 정의
       const categoryColors = {
-        carline: '#FF6384',     // Red
-        crosswalk: '#36A2EB',   // Blue
-        blackice: '#FFCE56',    // Yellow
-        pothole: '#4BC0C0',     // Teal
+        carline: '#FF6384', // Red
+        crosswalk: '#36A2EB', // Blue
+        blackice: '#FFCE56', // Yellow
+        pothole: '#4BC0C0', // Teal
       }
 
       // 데이터셋 생성
@@ -152,7 +158,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
     /**
      * Store 초기화
      */
-    async initialize() {
+    async initialize () {
       try {
         this.loading = true
         this.error = null
@@ -170,13 +176,21 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
     /**
      * API 데이터 요청
      */
-    async fetchData() {
+    async fetchData () {
       try {
         this.loading = true
         this.error = null
 
         const { startDate, endDate } = this.dateRange
         const locationInfo = this.currentLocationInfo
+
+        // district 타입인 경우 API 요청하지 않음
+        if (locationInfo.loc_type === 'district') {
+          console.log('📍 [Regional Stats] District 타입 - API 요청 건너뜀')
+          this.rawData = []
+          this.chartData = []
+          return
+        }
 
         const requestData = {
           ...locationInfo,
@@ -192,7 +206,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
           requestData.location,
           requestData.status,
           requestData.start_date,
-          requestData.end_date
+          requestData.end_date,
         )
 
         console.log('✅ [Regional Stats] API 응답:', response)
@@ -216,7 +230,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
     /**
      * 필터 업데이트
      */
-    async updateFilter(key, value) {
+    async updateFilter (key, value) {
       console.log(`🔧 [Regional Stats] 필터 업데이트: ${key} = ${value}`)
 
       this.filters[key] = value
@@ -233,7 +247,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
     /**
      * 지역 변경시 데이터 새로고침
      */
-    async refreshOnRegionChange() {
+    async refreshOnRegionChange () {
       console.log('🌍 [Regional Stats] 지역 변경으로 인한 데이터 새로고침')
       await this.fetchData()
     },
@@ -241,7 +255,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
     /**
      * 수동 새로고침
      */
-    async refresh() {
+    async refresh () {
       console.log('🔄 [Regional Stats] 수동 새로고침')
       await this.fetchData()
     },
@@ -249,7 +263,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
     /**
      * Store 리셋
      */
-    reset() {
+    reset () {
       this.loading = false
       this.error = null
       this.rawData = []

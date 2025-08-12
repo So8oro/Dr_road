@@ -26,110 +26,120 @@
     <div v-else>
       <h3>지역별 통계</h3>
 
-      <!-- Filter Controls (DefectTypeChart와 동일한 패턴) -->
-      <FilterControls
-        ref="filterControlsRef"
-        v-model="store.filters"
-        :filters="filterConfig"
-        :loading="store.loading"
-        @filter-change="handleFilterChange"
-      />
-
-      <!-- Request Info -->
-      <div>
-        <h4>요청 정보:</h4>
-        <pre>{{ JSON.stringify(requestInfo, null, 2) }}</pre>
+      <!-- District Type Message -->
+      <div v-if="store.isDistrictType" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
+        <div style="margin-bottom: 16px; font-size: 48px;">🏢</div>
+        <p style="margin: 0; font-size: 18px; font-weight: 500;">하위 지역이 없습니다</p>
+        <p style="margin: 8px 0 0 0; font-size: 14px; color: #999;">{{ store.currentRegion?.description }} 은/는 최하위 행정구역입니다</p>
       </div>
 
-      <!-- Response Data -->
-      <div>
-        <h4>응답 데이터:</h4>
+      <!-- Normal Content for non-district types -->
+      <div v-else>
+        <!-- Filter Controls (DefectTypeChart와 동일한 패턴) -->
+        <FilterControls
+          ref="filterControlsRef"
+          v-model="store.filters"
+          :filters="filterConfig"
+          :loading="store.loading"
+          @filter-change="handleFilterChange"
+        />
 
-        <!-- Chart Visualization -->
-        <div style="margin-bottom: 20px;">
-          <div style="max-width: 800px; margin: 0 auto; min-height: 400px; position: relative;">
-            <!-- Loading State for Chart -->
-            <div v-if="store.loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
-              <div style="margin-bottom: 16px;">
-                <svg style="animation: spin 1s linear infinite; width: 40px; height: 40px;" viewBox="0 0 24 24">
-                  <circle
-                    cx="12"
-                    cy="12"
-                    fill="none"
-                    r="10"
-                    stroke="currentColor"
-                    stroke-dasharray="32"
-                    stroke-dashoffset="32"
-                    stroke-width="4"
-                  >
-                    <animate
-                      attributeName="stroke-dasharray"
-                      dur="2s"
-                      repeatCount="indefinite"
-                      values="0 32;16 16;0 32;0 32"
-                    />
-                    <animate
-                      attributeName="stroke-dashoffset"
-                      dur="2s"
-                      repeatCount="indefinite"
-                      values="0;-16;-32;-32"
-                    />
-                  </circle>
-                </svg>
+        <!-- Request Info -->
+        <div>
+          <h4>요청 정보:</h4>
+          <pre>{{ JSON.stringify(requestInfo, null, 2) }}</pre>
+        </div>
+
+        <!-- Response Data -->
+        <div>
+          <h4>응답 데이터:</h4>
+
+          <!-- Chart Visualization -->
+          <div style="margin-bottom: 20px;">
+            <div style="max-width: 800px; margin: 0 auto; min-height: 400px; position: relative;">
+              <!-- Loading State for Chart -->
+              <div v-if="store.loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
+                <div style="margin-bottom: 16px;">
+                  <svg style="animation: spin 1s linear infinite; width: 40px; height: 40px;" viewBox="0 0 24 24">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      fill="none"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-dasharray="32"
+                      stroke-dashoffset="32"
+                      stroke-width="4"
+                    >
+                      <animate
+                        attributeName="stroke-dasharray"
+                        dur="2s"
+                        repeatCount="indefinite"
+                        values="0 32;16 16;0 32;0 32"
+                      />
+                      <animate
+                        attributeName="stroke-dashoffset"
+                        dur="2s"
+                        repeatCount="indefinite"
+                        values="0;-16;-32;-32"
+                      />
+                    </circle>
+                  </svg>
+                </div>
+                <p style="color: #666; margin: 0;">차트를 불러오는 중...</p>
               </div>
-              <p style="color: #666; margin: 0;">차트를 불러오는 중...</p>
-            </div>
 
-            <!-- Error State for Chart -->
-            <div v-else-if="store.error" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
-              <div style="margin-bottom: 16px; font-size: 48px;">📊</div>
-              <p style="margin: 0;">차트를 불러올 수 없습니다</p>
-              <p style="margin: 4px 0 0 0; font-size: 14px;">{{ store.error }}</p>
-            </div>
+              <!-- Error State for Chart -->
+              <div v-else-if="store.error" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
+                <div style="margin-bottom: 16px; font-size: 48px;">📊</div>
+                <p style="margin: 0;">차트를 불러올 수 없습니다</p>
+                <p style="margin: 4px 0 0 0; font-size: 14px;">{{ store.error }}</p>
+              </div>
 
-            <!-- Chart Canvas -->
-            <canvas v-else-if="store.chartData.length > 0" ref="chartCanvas" />
+              <!-- Chart Canvas -->
+              <canvas v-else-if="store.chartData.length > 0" ref="chartCanvas" />
 
-            <!-- No Data State -->
-            <div v-else style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
-              <div style="margin-bottom: 16px; font-size: 48px;">📊</div>
-              <p style="margin: 0;">표시할 데이터가 없습니다</p>
+              <!-- No Data State -->
+              <div v-else style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
+                <div style="margin-bottom: 16px; font-size: 48px;">📊</div>
+                <p style="margin: 0;">표시할 데이터가 없습니다</p>
+              </div>
             </div>
+          </div>
+
+          <pre>{{ JSON.stringify(store.chartData, null, 2) }}</pre>
+
+          <!-- 변경 사항 확인용 -->
+          <div v-if="store.chartData.length > 0" style="margin-top: 10px; padding: 10px; background: #202124; border-radius: 4px;">
+            <strong>🔍 데이터 변화 확인:</strong><br>
+            <span v-for="(item, index) in store.chartData" :key="index">
+              {{ item.location }}:
+              <span v-for="(categoryData, catIndex) in item.list" :key="catIndex">
+                {{ categoryData.category }} {{ categoryData.count }}
+                <span v-if="catIndex < item.list.length - 1">, </span>
+              </span>
+              <br>
+            </span>
           </div>
         </div>
 
-        <pre>{{ JSON.stringify(store.chartData, null, 2) }}</pre>
-
-        <!-- 변경 사항 확인용 -->
-        <div v-if="store.chartData.length > 0" style="margin-top: 10px; padding: 10px; background: #202124; border-radius: 4px;">
-          <strong>🔍 데이터 변화 확인:</strong><br>
-          <span v-for="(item, index) in store.chartData" :key="index">
-            {{ item.location }}:
-            <span v-for="(categoryData, catIndex) in item.list" :key="catIndex">
-              {{ categoryData.category }} {{ categoryData.count }}
-              <span v-if="catIndex < item.list.length - 1">, </span>
-            </span>
-            <br>
-          </span>
+        <!-- Filters State -->
+        <div>
+          <h4>현재 필터:</h4>
+          <pre>{{ JSON.stringify(store.filters, null, 2) }}</pre>
         </div>
-      </div>
 
-      <!-- Filters State -->
-      <div>
-        <h4>현재 필터:</h4>
-        <pre>{{ JSON.stringify(store.filters, null, 2) }}</pre>
-      </div>
+        <!-- Region Info -->
+        <div>
+          <h4>선택된 지역:</h4>
+          <pre>{{ JSON.stringify(store.currentRegion, null, 2) }}</pre>
+        </div>
 
-      <!-- Region Info -->
-      <div>
-        <h4>선택된 지역:</h4>
-        <pre>{{ JSON.stringify(store.currentRegion, null, 2) }}</pre>
-      </div>
-
-      <!-- Date Range -->
-      <div>
-        <h4>계산된 날짜 범위:</h4>
-        <pre>{{ JSON.stringify(store.dateRange, null, 2) }}</pre>
+        <!-- Date Range -->
+        <div>
+          <h4>계산된 날짜 범위:</h4>
+          <pre>{{ JSON.stringify(store.dateRange, null, 2) }}</pre>
+        </div>
       </div>
     </div>
   </div>
