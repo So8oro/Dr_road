@@ -36,6 +36,8 @@
         <div class="meta">
           <div><strong>carline_id:</strong> {{ detail.carlineId }}</div>
           <div><strong>section_id:</strong> {{ detail.sectionId }}</div>
+          <div><strong>위도:</strong> {{ detail.latitude }}</div>
+          <div><strong>경도:</strong> {{ detail.longitude }}</div>
           <div class="mt-2">
             <a :href="detail.imageUrl" target="_blank" rel="noopener" v-if="detail.imageUrl">원본 열기</a>
           </div>

@@ -50,6 +50,7 @@ export async function fetchDamagedLanes(centerLat, centerLng, radius) {
  * @returns {Array<{lat:number,lng:number,sectionId:number,carlineId:number|undefined}>}
  */
 export function normalizeMarkers(apiResponse) {
+
   if (!apiResponse?.data) return []
   const points = []
   for (const section of apiResponse.data) {
@@ -70,22 +71,6 @@ export function normalizeMarkers(apiResponse) {
   return points
 }
 
-/**
- * 핀 상세 조회 (carlineId 기반)
- * @param {number|string} carlineId
- */
-// export async function fetchPinDetail(carlineId) {
-//   const url = `${API_BASE_URL}/map/${carlineId}`
-//   const response = await fetch(url, { headers: { 'Content-Type': 'application/json' } })
-//   if (!response.ok) {
-//     const errorData = await response.json().catch(() => ({}))
-//     const error = new Error(errorData.message || `HTTP Error: ${response.status}`)
-//     error.status = response.status
-//     error.response = errorData
-//     throw error
-//   }
-//   return response.json()
-// }
 
 // src/services/mapService.js
 export async function fetchPinDetail(carlineId, opts = {}) {
@@ -100,10 +85,12 @@ export async function fetchPinDetail(carlineId, opts = {}) {
   }
 
   const d = body.data ?? body
-  // ✅ 상세는 이 3가지만 정규화
+  // ✅ 상세는 이 5가지만 정규화
   return {
     carlineId: d.carline_id,
     sectionId: d.section_id,
+    latitude: d.latitude,
+    longitude: d.longitude,
     imageUrl: d.image_url,
   }
 }
