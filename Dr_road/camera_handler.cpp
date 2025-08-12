@@ -41,19 +41,16 @@ void CameraThread::run() {
         emit frameReady(convertToQImage(frame));
 
         // 2ÃÊ¸¶´Ù ÇÑ Àå¾¿ ÀÔ·Â Æú´õ¿¡ ÀúÀå (MainWindowÀÇ inferDir°¡ ÁÖ±âÀûÀ¸·Î Ã³¸®)
-        if (saveThrottle.elapsed() > 2000) {
+        if (saveThrottle.elapsed() > 500) { // 1ÃÊ
             saveThrottle.restart();
 
-            const QString ts = QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss_zzz");
-            const QString fname = QString("frame_%1.jpg").arg(ts);
+            const QString fname = QString("frame.jpg");
             const QString fpath = inputDir + "/" + fname;
 
-            // JPEG·Î ÀúÀå(Ç°Áú ±âº»). ÇÊ¿äÇÏ¸é imwrite ÆÄ¶ó¹ÌÅÍ Á¶Á¤
-            if (!cv::imwrite(fpath.toStdString(), frame)) {
-                qDebug() << "[WARN] ÇÁ·¹ÀÓ ÀúÀå ½ÇÆÐ:" << fpath;
+            if (cv::imwrite(fpath.toStdString(), frame)) {
+                emit imageSaved(fpath);  // ¡ç ÀúÀå Á÷ÈÄ ½Ã±×³Î ¹ßÇà
             } else {
-                // ÇÊ¿äÇÏ¸é ÀúÀå ÀÌº¥Æ® ½ÅÈ£¸¦ ¸¸µé ¼öµµ ÀÖÀ½ (Áö±ÝÀº UI¿¡¼­ ¾È ¾¸)
-                // qDebug() << "[SAVE]" << fpath;
+                qDebug() << "[WARN] ÇÁ·¹ÀÓ ÀúÀå ½ÇÆÐ:" << fpath;
             }
         }
 

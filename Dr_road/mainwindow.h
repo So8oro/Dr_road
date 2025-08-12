@@ -68,7 +68,7 @@ private:
     QString s2;
     bool isAnd;
     QString fileName;
-     std::atomic_bool inferBusy_{false};
+    bool inferBusy_ = false;
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;

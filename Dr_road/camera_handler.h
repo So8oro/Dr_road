@@ -21,7 +21,7 @@ public:
 
 signals:
     void frameReady(QImage);
-    void defectDetected(QImage, QString);  // A¨öAo¥ìE AI©öIAo¢¬| UI¡¤I Au¢¥¨­
+    void imageSaved(const QString& filePath);
 
 
 private:

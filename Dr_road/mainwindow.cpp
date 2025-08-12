@@ -39,86 +39,82 @@ MainWindow::MainWindow(QWidget *parent)
             0.60                                        // score ÀÓ°èÄ¡
         );
     connect(cameraThread, &CameraThread::frameReady, this, &MainWindow::onFrameReady);
-    connect(cameraThread, &CameraThread::defectDetected, this, &MainWindow::onDefectDetected);
     connect(gpsHandler, &GpsThread::gpsConnect, this, &MainWindow::onGpsStatusChanged);
     connect(gpsHandler, &GpsThread::gpsUpdated, this, &MainWindow::showGpsdata);
     connect(magHandler, &MagThread::magConnect, this, &MainWindow::onMagStatusChanged);
     connect(magHandler, &MagThread::sendAzimuth, this, &MainWindow::showAzimuth);
+    connect(cameraThread, &CameraThread::imageSaved, this,
+            [this](const QString& newest /* Ç×»ó /home/ssafy/result/image/frame.jpg */) {
 
+        if (inferBusy_) {
+            qDebug() << "[Eval] busy ¡æ skip:" << newest;
+            return;
+        }
+        inferBusy_ = true;
 
+        const QString outDir = "/home/ssafy/result/image/output";  // ¡Ú Ãâ·Â Æú´õ
+        QDir().mkpath(outDir);
+
+        QString savedPath;  // inferOneÀÌ ¿ì¼± ÀúÀåÇÑ °æ·Î
+        QString err;
+        bool ok = evaluator_->inferOne(newest, outDir, &savedPath, &err);
+
+        if (!ok) {
+            qDebug() << "[Eval] failed:" << err;
+        } else if (savedPath.isEmpty()) {
+            qDebug() << "[Eval] no detection";
+        } else if (!QFileInfo::exists(savedPath)) {
+            qDebug() << "[Eval] saved image not found:" << savedPath;
+        } else {
+            // ¡Ú ÃÖÁ¾ ÆÄÀÏ¸í: detect_YYYYMMDD_HHmmss_zzz.jpg
+            const QString ts = QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss_zzz");
+
+            // ?? ¸¸¾à ³¯Â¥¸¸ ¿øÇÏ¸é ¾Æ·¡ ÁÙ·Î ±³Ã¼:
+            // const QString ts = QDate::currentDate().toString("yyyyMMdd");
+
+            const QString finalPath = outDir + "/detect_" + ts + ".jpg";
+
+            // inferOneÀÌ ¸¸µç °á°ú¸¦ ¿øÇÏ´Â ÆÄÀÏ¸íÀ¸·Î ÀÌµ¿(ÀÌ¸§ º¯°æ)
+            bool renamed = QFile::rename(savedPath, finalPath);
+            if (!renamed) {
+                // µ¿ÀÏ ÆÄÀÏ½Ã½ºÅÛÀÌ ¾Æ´Ï°Å³ª ÆÄÀÏ Àá±è µîÀÇ °æ¿ì º¹»ç ÈÄ ¿øº» Á¦°Å ½Ãµµ
+                if (QFile::copy(savedPath, finalPath)) {
+                    QFile::remove(savedPath);
+                    renamed = true;
+                }
+            }
+
+            if (!renamed) {
+                qDebug() << "[Eval] rename/copy failed ¡æ keep original:" << savedPath;
+                // ±×·¡µµ UI¿¡´Â º¸¿©ÁÖÀÚ
+                QImage result(savedPath);
+                if (!result.isNull()) onDefectDetected(result, savedPath);
+            } else {
+                QImage result(finalPath);
+                if (!result.isNull()) onDefectDetected(result, finalPath);
+                else qDebug() << "[Eval] final image load failed:" << finalPath;
+            }
+        }
+
+        inferBusy_ = false;
+    });
     cameraThread->start();
     gpsHandler->start();
     magHandler->start();
 
-    evalTimer_ = new QTimer(this);
-    connect(evalTimer_, &QTimer::timeout, this, [this] {
-        const QString inDir  = "/home/ssafy/result/image/input";
-        const QString outDir = "/home/ssafy/result/image/detected";
-
-        // Ãâ·Â µð·ºÅä¸® º¸Àå
-        QDir().mkpath(outDir);
-
-        QDir din(inDir);
-        QStringList files = din.entryList(QStringList() << "*.jpg" << "*.png" << "*.jpeg",
-                                          QDir::Files, QDir::Time); // ÃÖ½Å¼ø
-        if (files.isEmpty()) return;
-
-        // ÃÖ½Å 1Àå¸¸ Ã³¸®
-        const QString newest = din.absoluteFilePath(files.first());
-
-        QString savedPath;
-        QString err;
-        bool ok = evaluator_->inferOne(newest, outDir, &savedPath, &err);
-
-        // 1) Ãß·Ð ÀÚÃ¼ ½ÇÆÐ ½Ã ½ºÅµ
-        if (!ok) {
-            qDebug() << "[Eval] failed:" << err;
-            goto move_and_exit;
-        }
-
-        // 2) ¹Ì°ËÃâ ÄÉÀÌ½º: savedPath == "" ÀÌ¸é ¿ÏÀü ½ºÅµ (UI/·Î±×/·Îµå X)
-        if (savedPath.isEmpty()) {
-            qDebug() << "[Eval] no detection ¡æ skip any saving/loading";
-            goto move_and_exit;
-        }
-
-        // 3) ÆÄÀÏ Á¸Àç °ËÁõ
-        if (!QFileInfo::exists(savedPath)) {
-            qDebug() << "[Eval] saved image not found ¡æ skip:" << savedPath;
-            goto move_and_exit;
-        }
-
-        // 4) UI ¹Ý¿µ
-        {
-            QImage result(savedPath);
-            if (!result.isNull()) {
-                onDefectDetected(result, savedPath);   // ¡ç ÀÌ ÇÑ ÁÙ·Î Ã³¸®
-            } else {
-                qDebug() << "[Eval] saved image load failed:" << savedPath;
-            }
-        }
 
 
-    move_and_exit:
-        // ÀÔ·Â ÆÄÀÏ Á¤¸®(ÀçÃ³¸® ¹æÁö): processed/·Î ÀÌµ¿
-        QDir().mkpath(inDir + "/processed");
-        const QString moved = inDir + "/processed/" + QFileInfo(newest).fileName();
-        if (!QFile::rename(newest, moved)) {
-            // rename ½ÇÆÐÇÏ¸é »èÁ¦ µî ¼±ÅÃ
-            // QFile::remove(newest);
-        }
-    });
-    evalTimer_->start(2000);
 
-    QString todayStr = QDate::currentDate().toString("yyyyMMdd");
-    fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(todayStr);
-    loadLogFile(fileName);
-    ui->tabWidget->setCurrentIndex(0);
+    // ¾Æ·¡ºÎÅÍ ±âÁ¸ ³¯Â¥/·Î±× Å¸ÀÌ¸Ó´Â À¯Áö
+     QString todayStr = QDate::currentDate().toString("yyyyMMdd");
+     fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(todayStr);
+     loadLogFile(fileName);
+     ui->tabWidget->setCurrentIndex(0);
 
-    QTimer *timer = new QTimer(this);
-    connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
-    timer->start(1000);
-    updateDateTime();
+     QTimer *timer = new QTimer(this);
+     connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
+     timer->start(1000);
+     updateDateTime();
 }
 
 MainWindow::~MainWindow() {

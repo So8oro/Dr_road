@@ -22,8 +22,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_CameraThread_t {
-    QByteArrayData data[4];
-    char stringdata0[40];
+    QByteArrayData data[5];
+    char stringdata0[45];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -35,10 +35,12 @@ static const qt_meta_stringdata_CameraThread_t qt_meta_stringdata_CameraThread =
 QT_MOC_LITERAL(0, 0, 12), // "CameraThread"
 QT_MOC_LITERAL(1, 13, 10), // "frameReady"
 QT_MOC_LITERAL(2, 24, 0), // ""
-QT_MOC_LITERAL(3, 25, 14) // "defectDetected"
+QT_MOC_LITERAL(3, 25, 10), // "imageSaved"
+QT_MOC_LITERAL(4, 36, 8) // "filePath"
 
     },
-    "CameraThread\0frameReady\0\0defectDetected"
+    "CameraThread\0frameReady\0\0imageSaved\0"
+    "filePath"
 };
 #undef QT_MOC_LITERAL
 
@@ -57,11 +59,11 @@ static const uint qt_meta_data_CameraThread[] = {
 
  // signals: name, argc, parameters, tag, flags
        1,    1,   24,    2, 0x06 /* Public */,
-       3,    2,   27,    2, 0x06 /* Public */,
+       3,    1,   27,    2, 0x06 /* Public */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::QImage,    2,
-    QMetaType::Void, QMetaType::QImage, QMetaType::QString,    2,    2,
+    QMetaType::Void, QMetaType::QString,    4,
 
        0        // eod
 };
@@ -73,7 +75,7 @@ void CameraThread::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id
         (void)_t;
         switch (_id) {
         case 0: _t->frameReady((*reinterpret_cast< QImage(*)>(_a[1]))); break;
-        case 1: _t->defectDetected((*reinterpret_cast< QImage(*)>(_a[1])),(*reinterpret_cast< QString(*)>(_a[2]))); break;
+        case 1: _t->imageSaved((*reinterpret_cast< const QString(*)>(_a[1]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
@@ -86,8 +88,8 @@ void CameraThread::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id
             }
         }
         {
-            using _t = void (CameraThread::*)(QImage , QString );
-            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&CameraThread::defectDetected)) {
+            using _t = void (CameraThread::*)(const QString & );
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&CameraThread::imageSaved)) {
                 *result = 1;
                 return;
             }
@@ -143,9 +145,9 @@ void CameraThread::frameReady(QImage _t1)
 }
 
 // SIGNAL 1
-void CameraThread::defectDetected(QImage _t1, QString _t2)
+void CameraThread::imageSaved(const QString & _t1)
 {
-    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))) };
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 1, _a);
 }
 QT_WARNING_POP
