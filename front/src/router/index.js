@@ -1,32 +1,38 @@
 /**
- * router/index.ts
+ * router/index.js
  *
- * Automatic routes for `./src/pages/*.vue`
+ * Vue Router configuration
  */
 
-import { setupLayouts } from 'virtual:generated-layouts'
-import { createRouter, createWebHistory } from 'vue-router/auto'
-import { routes as autoRoutes } from 'vue-router/auto-routes'
-const manualRoutes = [
+import { createRouter, createWebHistory } from 'vue-router'
+
+const routes = [
   {
     path: '/',
-    name: 'DashBoard',
-    component: () => import('@/pages/DashboardView.vue'),
-  },
-  {
-    path: '/map',
-    name: 'Map',
-    component: () => import('@/pages/MapView.vue'),
-  },
-  {
-    path: '/sample',
-    name: 'Sample',
-    component: () => import('@/pages/SampleView.vue'),
+    component: () => import('@/layouts/default.vue'),
+    children: [
+      {
+        path: '',
+        name: 'Dashboard',
+        component: () => import('@/pages/DashboardView.vue'),
+      },
+      {
+        path: 'map',
+        name: 'Map',
+        component: () => import('@/pages/MapView.vue'),
+      },
+      {
+        path: 'sample',
+        name: 'Sample',
+        component: () => import('@/pages/SampleView.vue'),
+      },
+    ],
   },
 ]
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: setupLayouts([...autoRoutes, ...manualRoutes]),
+  routes,
 })
 
 // Workaround for https://github.com/vitejs/vite/issues/11804

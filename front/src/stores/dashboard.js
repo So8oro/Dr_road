@@ -61,10 +61,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
       const regionsStore = useRegionsStore()
       const statisticsStore = useStatisticsStore()
 
-      // Load regions if not already loaded
-      if (!regionsStore.hasRegions) {
-        await regionsStore.fetchRegions()
-      }
+      // 지역 목록은 정적이므로 API 호출 불필요
 
       // Load statistics for selected region with new API format
       const selectedRegion = regionsStore.selectedRegion
@@ -82,10 +79,9 @@ export const useDashboardStore = defineStore('dashboard', () => {
 
   /**
    * Refresh all dashboard data
-   * @param {number} regionId - Optional region ID override
    * @returns {Promise<void>}
    */
-  const refreshDashboard = async (regionId = null) => {
+  const refreshDashboard = async () => {
     try {
       refreshing.value = true
       error.value = null
@@ -93,13 +89,11 @@ export const useDashboardStore = defineStore('dashboard', () => {
       const regionsStore = useRegionsStore()
       const statisticsStore = useStatisticsStore()
 
-      const targetRegionId = regionId || regionsStore.selectedRegion.id
-
       // Refresh all statistics with new API format
       const region = regionsStore.selectedRegion
       await statisticsStore.fetchAllStatistics('city', region?.name || '강남구')
 
-      console.log('Dashboard refreshed for region:', targetRegionId)
+      console.log('Dashboard refreshed for region:', region?.name || '강남구')
     } catch (error_) {
       error.value = error_.message
       console.error('Failed to refresh dashboard:', error_)
@@ -111,10 +105,10 @@ export const useDashboardStore = defineStore('dashboard', () => {
 
   /**
    * Update date filter and refresh data
-   * @param {Date} date - New date
+   * @param {Date} date - Selected date
    * @returns {Promise<void>}
    */
-  const updateDateFilter = async (date) => {
+  const updateDateFilter = async date => {
     try {
       currentDate.value = date
       await refreshDashboard()
@@ -127,20 +121,21 @@ export const useDashboardStore = defineStore('dashboard', () => {
 
   /**
    * Handle region change across all stores
-   * @param {Object} region - New region object
+   * @param {Object} region - Selected region
    * @returns {Promise<void>}
    */
-  const handleRegionChange = async (region) => {
+  const handleRegionChange = async region => {
     try {
       const regionsStore = useRegionsStore()
+      const statisticsStore = useStatisticsStore()
 
       // Update selected region
       regionsStore.updateSelectedRegion(region)
 
-      // Refresh dashboard data for new region with new API format
-      await refreshDashboard()
+      // Refresh all statistics for new region
+      await statisticsStore.fetchAllStatistics('city', region?.name || '강남구')
 
-      console.log('Region changed to:', region.name)
+      console.log('Region changed to:', region?.name)
     } catch (error_) {
       console.error('Failed to handle region change:', error_)
       throw error_

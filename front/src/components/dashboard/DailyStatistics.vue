@@ -16,7 +16,7 @@
     <v-card v-if="loading" class="mb-6">
       <v-card-title>지역당일통계</v-card-title>
       <v-card-text class="text-center pa-8">
-        <v-progress-circular indeterminate color="primary" />
+        <v-progress-circular color="primary" indeterminate />
         <p class="mt-4 text-grey">데이터를 불러오는 중...</p>
       </v-card-text>
     </v-card>
@@ -25,7 +25,7 @@
     <v-card v-else-if="error" class="mb-6">
       <v-card-title>지역당일통계</v-card-title>
       <v-card-text>
-        <v-alert color="error" class="mb-4">
+        <v-alert class="mb-4" color="error">
           {{ error }}
         </v-alert>
       </v-card-text>
@@ -38,8 +38,8 @@
         <v-chip
           v-if="region?.name"
           color="primary"
-          variant="outlined"
           size="small"
+          variant="outlined"
         >
           {{ region.name }}
         </v-chip>
@@ -105,7 +105,7 @@
 
 <script setup>
   // Props with validation
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
   // Note: props variable needed for computed property access
   const props = defineProps({
     region: {

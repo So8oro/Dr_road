@@ -14,7 +14,6 @@
     <RegionSearch
       :error="error"
       :loading="loading"
-      :selected-region="selectedRegion"
       @region-change="handleRegionChange"
     />
 
@@ -24,13 +23,30 @@
       <DailyStatistics
         :error="statisticsError"
         :loading="statisticsLoading"
-        :region="selectedRegion"
+        :region="appStore.selectedRegion"
         :statistics="currentStatus"
       />
 
+      <!-- Defect Type Chart Section -->
+      <DefectTypeChart
+        :defect-data="defectTypeStats"
+        :error="statisticsError"
+        :loading="statisticsLoading"
+        :selected-region="appStore.selectedRegion"
+        @status-change="handleDefectStatusChange"
+      />
+
+      <!-- Period Statistics Section -->
+      <PeriodStatistics />
+
+      <!-- Daily New/Complete Statistics Section -->
+      <DailyNewCompleteStats />
+
+      <!-- Regional Statistics Section -->
+      <RegionalStats />
+
       <!-- Future Dashboard Sections -->
       <!-- TODO: Add more dashboard components here -->
-      <!-- - Charts Component -->
       <!-- - Analytics Component -->
       <!-- - Reports Component -->
     </div>
@@ -53,16 +69,23 @@
 </template>
 
 <script setup>
+  import { onMounted } from 'vue'
   import { storeToRefs } from 'pinia'
   import ErrorTestPanel from '@/components/common/ErrorTestPanel.vue'
   import DailyStatistics from '@/components/dashboard/DailyStatistics.vue'
+  import DefectTypeChart from '@/components/dashboard/DefectTypeChart.vue'
+  import PeriodStatistics from '@/components/dashboard/PeriodStatistics.vue'
+  import DailyNewCompleteStats from '@/components/dashboard/DailyNewCompleteStats.vue'
+  import RegionalStats from '@/components/dashboard/RegionalStats.vue'
   import RegionSearch from '@/components/forms/RegionSearch.vue'
   import { useDashboardStore } from '@/stores/dashboard'
   import { useStatisticsStore } from '@/stores/statistics'
+  import { useAppStore } from '@/stores/app'
 
   // Store integration
   const dashboardStore = useDashboardStore()
   const statisticsStore = useStatisticsStore()
+  const appStore = useAppStore()
 
   // Destructure reactive state from dashboard store
   const {
@@ -75,12 +98,27 @@
   // Destructure reactive state from statistics store
   const {
     currentStatus,
+    defectTypeStats,
     loading: statisticsLoading,
     error: statisticsError,
   } = storeToRefs(statisticsStore)
 
   // Destructure actions
   const { handleRegionChange, initializeDashboard } = dashboardStore
+
+  // Handle defect status change
+  const handleDefectStatusChange = async filterData => {
+    try {
+      const { status, startDate, endDate } = filterData
+      const region = appStore.selectedRegion
+
+      if (region && region.name) {
+        await statisticsStore.fetchDefectTypeStats('city', region.name, status, startDate, endDate)
+      }
+    } catch (error_) {
+      console.error('Failed to fetch defect type stats:', error_)
+    }
+  }
 
   // Load initial data on component mount
   onMounted(async () => {

@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <side-bar />
+    <SideBar />
     <v-main>
       <router-view />
     </v-main>

@@ -64,7 +64,7 @@ export const apiService = {
    * @param {string} location - 지역명
    * @returns {Promise<Object>} 당일 통계 데이터
    */
-  async getLocalStatistics(locType, location) {
+  async getLocalStatistics (locType, location) {
     return apiRequest('/local', {
       method: 'POST',
       body: JSON.stringify({
@@ -75,10 +75,32 @@ export const apiService = {
   },
 
   /**
+   * 결함 유형별 통계 조회
+   * @param {string} locType - 지역 타입 (province, city, district)
+   * @param {string} location - 지역명
+   * @param {string} status - 상태 (new, complete, incomplete)
+   * @param {string} startDate - 조회 시작일 (YYYY-MM-DD)
+   * @param {string} endDate - 조회 종료일 (YYYY-MM-DD)
+   * @returns {Promise<Object>} 결함 유형별 통계 데이터
+   */
+  async getDefectTypeStatistics (locType, location, status, startDate, endDate) {
+    return apiRequest('/status', {
+      method: 'POST',
+      body: JSON.stringify({
+        loc_type: locType,
+        location,
+        status,
+        start_date: startDate,
+        end_date: endDate,
+      }),
+    })
+  },
+
+  /**
    * 지역 목록 조회
    * @returns {Promise<Object>} 지역 목록
    */
-  async getRegions() {
+  async getRegions () {
     return apiRequest('/regions')
   },
 
@@ -87,91 +109,93 @@ export const apiService = {
    * @param {number} id - 지역 ID
    * @returns {Promise<Object>} 지역 상세 정보
    */
-  async getRegionById(id) {
+  async getRegionById (id) {
     return apiRequest(`/regions/${id}`)
   },
 
   /**
-   * 누적 통계 조회
-   * @returns {Promise<Object>} 누적 통계 데이터
+   * 기간 누적 통계 조회
+   * @param {string} locType - 지역 타입 (province, city, district)
+   * @param {string} location - 지역명
+   * @param {string} startDate - 조회 시작일 (YYYY-MM-DD)
+   * @param {string} endDate - 조회 종료일 (YYYY-MM-DD)
+   * @returns {Promise<Object>} 기간 누적 통계 데이터
    */
-  async getCumulativeStatistics() {
-    return apiRequest('/statistics/cumulative')
+  async getPeriodStatistics (locType, location, startDate, endDate) {
+    return apiRequest('/period/', {
+      method: 'POST',
+      body: JSON.stringify({
+        loc_type: locType,
+        location,
+        start_date: startDate,
+        end_date: endDate,
+      }),
+    })
   },
 
   /**
-   * 일별 통계 조회
-   * @returns {Promise<Object>} 일별 통계 데이터
+   * 일별 신규/완료 통계 조회
+   * @param {string} locType - 지역 타입 (province, city, district)
+   * @param {string} location - 지역명
+   * @param {string} startDate - 조회 시작일 (YYYY-MM-DD)
+   * @param {string} endDate - 조회 종료일 (YYYY-MM-DD)
+   * @returns {Promise<Object>} 일별 신규/완료 통계 데이터
    */
-  async getDailyStatistics() {
-    return apiRequest('/statistics/daily')
-  },
-
-  /**
-   * 결함 유형별 통계 조회
-   * @returns {Promise<Object>} 결함 유형별 통계 데이터
-   */
-  async getDefectTypeStatistics() {
-    return apiRequest('/statistics/defect-types')
+  async getDailyStatistics (locType, location, startDate, endDate) {
+    return apiRequest('/daily', {
+      method: 'POST',
+      body: JSON.stringify({
+        loc_type: locType,
+        location,
+        start_date: startDate,
+        end_date: endDate,
+      }),
+    })
   },
 
   /**
    * 지역별 통계 조회
+   * @param {string} locType - 지역 타입 (province, city)
+   * @param {string} location - 지역명
+   * @param {string} status - 상태 (complete, new, incomplete)
+   * @param {string} startDate - 조회 시작일 (YYYY-MM-DD)
+   * @param {string} endDate - 조회 종료일 (YYYY-MM-DD)
    * @returns {Promise<Object>} 지역별 통계 데이터
    */
-  async getRegionStatistics() {
-    return apiRequest('/statistics/regions')
+  async getRegionalStatistics (locType, location, status, startDate, endDate) {
+    return apiRequest('/regional', {
+      method: 'POST',
+      body: JSON.stringify({
+        loc_type: locType,
+        location,
+        status,
+        start_date: startDate,
+        end_date: endDate,
+      }),
+    })
   },
 }
 
-// 에러 테스트용 API 함수들
+// 간단한 에러 테스트용 API 함수들
 export const testApiService = {
   /**
    * 400 Bad Request 테스트
    */
-  async testBadRequest() {
+  async testBadRequest () {
     return apiRequest('/local/bad-request', { method: 'POST' })
   },
 
   /**
    * 401 Unauthorized 테스트
    */
-  async testUnauthorized() {
+  async testUnauthorized () {
     return apiRequest('/local/unauthorized', { method: 'POST' })
-  },
-
-  /**
-   * 403 Forbidden 테스트
-   */
-  async testForbidden() {
-    return apiRequest('/local/forbidden', { method: 'POST' })
   },
 
   /**
    * 404 Not Found 테스트
    */
-  async testNotFound() {
+  async testNotFound () {
     return apiRequest('/local/not-found', { method: 'POST' })
-  },
-
-  /**
-   * 503 Service Unavailable 테스트
-   */
-  async testServiceUnavailable() {
-    return apiRequest('/local/unavailable', { method: 'POST' })
-  },
-
-  /**
-   * 네트워크 에러 테스트
-   */
-  async testNetworkError() {
-    return apiRequest('/local/network-error', { method: 'POST' })
-  },
-
-  /**
-   * 타임아웃 테스트
-   */
-  async testTimeout() {
-    return apiRequest('/local/timeout', { method: 'POST' })
   },
 }
