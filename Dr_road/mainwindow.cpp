@@ -92,14 +92,12 @@ MainWindow::MainWindow(QWidget *parent)
         {
             QImage result(savedPath);
             if (!result.isNull()) {
-                ui->label_defect->setPixmap(QPixmap::fromImage(result));
-                writeLog(QString("Defect inference saved: %1").arg(savedPath));
-                // ÇÊ¿ä ½Ã emit:
-                // emit defectDetected(result, savedPath);
+                onDefectDetected(result, savedPath);   // ¡ç ÀÌ ÇÑ ÁÙ·Î Ã³¸®
             } else {
                 qDebug() << "[Eval] saved image load failed:" << savedPath;
             }
         }
+
 
     move_and_exit:
         // ÀÔ·Â ÆÄÀÏ Á¤¸®(ÀçÃ³¸® ¹æÁö): processed/·Î ÀÌµ¿
@@ -139,7 +137,7 @@ void MainWindow::onDefectDetected(const QImage &img, const QString& imagePath) {
 
     //sendApiRequest(cur_lat, cur_lon, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
 
-    //sendApiRequest(37.4512191, 127.240545, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
+    sendApiRequest(37.4512191, 127.240545, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
 }
 
 void MainWindow::updateDateTime() {

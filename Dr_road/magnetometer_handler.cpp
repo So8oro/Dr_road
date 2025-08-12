@@ -91,8 +91,8 @@ void MagThread::run() {
             if (my_raw > max_my) max_my = my_raw;
             if (my_raw < min_my) min_my = my_raw;
 
-            int offset_x = -159.5;;
-            int offset_y = 157.5;
+            int offset_x = -85;//-159.5;;
+            int offset_y = 10;//157.5;
 
             float ax = (float)ax_raw;
             float ay = (float)ay_raw;
@@ -120,8 +120,8 @@ void MagThread::run() {
             float heading = atan2(my_soft, mx_soft);
             float heading_deg = heading * 180.0f / M_PI;
 
-            heading_deg = 360.0f - heading_deg;
-            if (heading_deg >= 360.0f) heading_deg -= 360.0f;
+//            heading_deg = 360.0f - heading_deg;
+//            if (heading_deg >= 360.0f) heading_deg -= 360.0f;
 
 
             float magnetic_heading = heading_deg - MAGNETIC_DECLINATION;
