@@ -37,9 +37,11 @@ export const useStatisticsStore = defineStore('statistics', () => {
 
   // ===== COMPUTED =====
   const hasData = computed(() => {
-    return currentStatus.value.new > 0
-      || currentStatus.value.completed > 0
-      || currentStatus.value.pending > 0
+    // API 응답이 성공했으면 데이터가 있다고 간주 (값이 0이어도 유효한 데이터)
+    return currentStatus.value !== null &&
+           (currentStatus.value.new >= 0 ||
+            currentStatus.value.completed >= 0 ||
+            currentStatus.value.pending >= 0)
   })
 
   const totalIssues = computed(() => {
@@ -66,12 +68,12 @@ export const useStatisticsStore = defineStore('statistics', () => {
 
       const response = await apiService.getLocalStatistics(locType, location)
 
-      if (response.success) {
+      if (response.code === 200 && response.data) {
         // API 응답 형식에 맞춰 매핑
         currentStatus.value = {
-          new: response.data.new,
-          completed: response.data.complete,
-          pending: response.data.incomplete,
+          new: response.data.new_count || response.data.new || 0,
+          completed: response.data.complete_count || response.data.complete || 0,
+          pending: response.data.incomplete_count || response.data.incomplete || 0,
         }
         return response.data
       } else {
@@ -138,7 +140,7 @@ export const useStatisticsStore = defineStore('statistics', () => {
 
       const response = await apiService.getDefectTypeStatistics(locType, location, status, startDate, endDate)
 
-      if (response.success) {
+      if (response.code === 200 && response.data) {
         defectTypeStats.value = response.data
         return response.data
       } else {

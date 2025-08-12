@@ -76,10 +76,24 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    proxy: {
+    // 환경변수로 Mock API 사용 시에는 프록시 비활성화
+    proxy: process.env.VITE_USE_MOCK_API !== 'false' ? undefined : {
       '/api': {
-        target: 'http://127.0.0.1:8080',
+        target: process.env.VITE_API_BASE_URL || 'http://54.180.238.250:8080',
         changeOrigin: true,
+        secure: false,
+        ws: true,
+        configure: (proxy, _options) => {
+          proxy.on('error', (err, _req, _res) => {
+            console.log('proxy error', err);
+          });
+          proxy.on('proxyReq', (proxyReq, req, _res) => {
+            console.log('Sending Request to the Target:', req.method, req.url);
+          });
+          proxy.on('proxyRes', (proxyRes, req, _res) => {
+            console.log('Received Response from the Target:', proxyRes.statusCode, req.url);
+          });
+        },
       }
     }
   },

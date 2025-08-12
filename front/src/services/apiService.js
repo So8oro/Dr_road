@@ -8,9 +8,12 @@
 /**
  * API 요청 기본 설정
  */
-const API_BASE_URL = process.env.NODE_ENV === 'production'
-  ? process.env.VUE_APP_API_BASE_URL || '/api'
-  : '/api'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+  || (import.meta.env.PROD ? '/api' : '/api')
+
+console.log('🔧 API Base URL:', API_BASE_URL)
+console.log('🌍 Environment:', import.meta.env.MODE)
+console.log('🔄 Use Mock API:', import.meta.env.VITE_USE_MOCK_API)
 
 /**
  * HTTP 요청 헬퍼 함수
@@ -65,7 +68,7 @@ export const apiService = {
    * @returns {Promise<Object>} 당일 통계 데이터
    */
   async getLocalStatistics (locType, location) {
-    return apiRequest('/local', {
+    return apiRequest('/stat/local', {
       method: 'POST',
       body: JSON.stringify({
         loc_type: locType,
@@ -84,7 +87,7 @@ export const apiService = {
    * @returns {Promise<Object>} 결함 유형별 통계 데이터
    */
   async getDefectTypeStatistics (locType, location, status, startDate, endDate) {
-    return apiRequest('/status', {
+    return apiRequest('/stat/status', {
       method: 'POST',
       body: JSON.stringify({
         loc_type: locType,
@@ -101,7 +104,7 @@ export const apiService = {
    * @returns {Promise<Object>} 지역 목록
    */
   async getRegions () {
-    return apiRequest('/regions')
+    return apiRequest('/stat/regions')
   },
 
   /**
@@ -110,7 +113,7 @@ export const apiService = {
    * @returns {Promise<Object>} 지역 상세 정보
    */
   async getRegionById (id) {
-    return apiRequest(`/regions/${id}`)
+    return apiRequest(`/stat/regions/${id}`)
   },
 
   /**
@@ -122,7 +125,7 @@ export const apiService = {
    * @returns {Promise<Object>} 기간 누적 통계 데이터
    */
   async getPeriodStatistics (locType, location, startDate, endDate) {
-    return apiRequest('/period/', {
+    return apiRequest('/stat/period', {
       method: 'POST',
       body: JSON.stringify({
         loc_type: locType,
@@ -142,7 +145,7 @@ export const apiService = {
    * @returns {Promise<Object>} 일별 신규/완료 통계 데이터
    */
   async getDailyStatistics (locType, location, startDate, endDate) {
-    return apiRequest('/daily', {
+    return apiRequest('/stat/daily', {
       method: 'POST',
       body: JSON.stringify({
         loc_type: locType,
@@ -163,7 +166,7 @@ export const apiService = {
    * @returns {Promise<Object>} 지역별 통계 데이터
    */
   async getRegionalStatistics (locType, location, status, startDate, endDate) {
-    return apiRequest('/regional', {
+    return apiRequest('/stat/regional', {
       method: 'POST',
       body: JSON.stringify({
         loc_type: locType,
@@ -173,29 +176,5 @@ export const apiService = {
         end_date: endDate,
       }),
     })
-  },
-}
-
-// 간단한 에러 테스트용 API 함수들
-export const testApiService = {
-  /**
-   * 400 Bad Request 테스트
-   */
-  async testBadRequest () {
-    return apiRequest('/local/bad-request', { method: 'POST' })
-  },
-
-  /**
-   * 401 Unauthorized 테스트
-   */
-  async testUnauthorized () {
-    return apiRequest('/local/unauthorized', { method: 'POST' })
-  },
-
-  /**
-   * 404 Not Found 테스트
-   */
-  async testNotFound () {
-    return apiRequest('/local/not-found', { method: 'POST' })
   },
 }

@@ -8,7 +8,7 @@
  */
 
 const API_BASE_URL = process.env.NODE_ENV === 'production'
-  ? process.env.VUE_APP_API_BASE_URL || '/api'
+  ? import.meta.env.VITE_API_BASE_URL || '/api'
   : '/api'
 
 /**

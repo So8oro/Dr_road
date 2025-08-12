@@ -1,22 +1,32 @@
 <template>
   <div class="page-wrap">
     <KakaoMap
+      :auto-radius="true"
       :center="center"
       :level="5"
       :markers="markers"
-      :auto-radius="true"
       :show-radius="false"
       @center-changed="onCenterChanged"
-      @radius-changed="onRadiusChanged"
-      @marker-click="onMarkerClick"
       @map-click="onMapClick"
+      @marker-click="onMarkerClick"
+      @radius-changed="onRadiusChanged"
     >
       <template #controls>
         <div class="panel">
           <div class="row">
             <label>반경(m)</label>
-            <input type="number" v-model.number="radius" min="100" step="100" disabled />
-            <button :disabled="loading" @click="reload" class="reload-btn">
+            <input
+              disabled
+              min="100"
+              step="100"
+              type="number"
+              v-model.number="radius"
+            />
+            <button
+              class="reload-btn"
+              :disabled="loading"
+              @click="reload"
+            >
               <span v-if="loading" class="btn-spinner" />
               <span>{{ loading ? '조회 중...' : '현재 반경으로 조회' }}</span>
             </button>
@@ -32,81 +42,81 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import KakaoMap from '@/components/map/KakaoMap.vue'
-import PinDetailPanel from '@/components/map/PinDetailPanel.vue'
-import { fetchDamagedLanes, normalizeMarkers, fetchPinDetail } from '@/services/mapService'
-import { useMapStore } from '@/stores/map'
+  import { computed, ref } from 'vue'
+  import KakaoMap from '@/components/map/KakaoMap.vue'
+  import PinDetailPanel from '@/components/map/PinDetailPanel.vue'
+  import { fetchDamagedLanes, fetchPinDetail, normalizeMarkers } from '@/services/mapService'
+  import { useMapStore } from '@/stores/map'
 
-const center = ref({ lat: 37.5665, lng: 126.9780 })
-const radius = ref(500)
-const markers = ref([])
-const loading = ref(false)
-const mapStore = useMapStore()
-const selectedPin = computed({
-  get: () => mapStore.selectedPin,
-  set: (v) => mapStore.setSelectedPin(v),
-})
+  const center = ref({ lat: 37.5665, lng: 126.978 })
+  const radius = ref(500)
+  const markers = ref([])
+  const loading = ref(false)
+  const mapStore = useMapStore()
+  const selectedPin = computed({
+    get: () => mapStore.selectedPin,
+    set: v => mapStore.setSelectedPin(v),
+  })
 
-function onMapClick() {
-  // 선택 해제 → 패널 닫힘
-  mapStore.setSelectedPin(null)
-  mapStore.clearDetail()
-  // 필요시 포커스/하이라이트도 해제
-}
+  function onMapClick () {
+    // 선택 해제 → 패널 닫힘
+    mapStore.setSelectedPin(null)
+    mapStore.clearDetail()
+    // 필요시 포커스/하이라이트도 해제
+  }
 
+  function onCenterChanged (next) {
+    center.value = next
+  }
 
-function onCenterChanged(next) {
-  center.value = next
-}
+  function onRadiusChanged (next) {
+    radius.value = next
+  }
 
-function onRadiusChanged(next) {
-  radius.value = next
-}
+  let reloadAbort, detailAbort
 
+  async function reload () {
+    try {
+      reloadAbort?.abort()
+      reloadAbort = new AbortController()
 
-let reloadAbort, detailAbort
-
-async function reload() {
-  try {
-    reloadAbort?.abort()
-    reloadAbort = new AbortController()
-
-    loading.value = true
-    const res = await fetchDamagedLanes(
-      center.value.lat, center.value.lng, radius.value,
-      { signal: reloadAbort.signal } // <- 서비스에서 지원하도록 옵션 추가 권장
-    )
-    markers.value = normalizeMarkers(res)
-  } catch (err) {
-    if (err?.name !== 'AbortError') {
-      console.error(err)
-      alert(err.message || '조회 실패')
+      loading.value = true
+      const res = await fetchDamagedLanes(
+        center.value.lat,
+        center.value.lng,
+        radius.value,
+        { signal: reloadAbort.signal },
+      )
+      markers.value = normalizeMarkers(res)
+    } catch (error) {
+      if (error?.name !== 'AbortError') {
+        console.error(error)
+        alert(error.message || '조회 실패')
+      }
+    } finally {
+      loading.value = false
     }
-  } finally {
-    loading.value = false
   }
-}
 
-async function onMarkerClick(point) {
-  if (!point?.carlineId) return
-  mapStore.setSelectedPin(point)
-  mapStore.clearDetail()
+  async function onMarkerClick (point) {
+    if (!point?.carlineId) return
+    mapStore.setSelectedPin(point)
+    mapStore.clearDetail()
 
-  try {
-    mapStore.setDetailLoading(true)
-    const detail = await fetchPinDetail(point.carlineId) // ✅ {carlineId, sectionId, imageUrl}
-    mapStore.setDetail(detail)
-  } catch (e) {
-    console.error(e)
-    mapStore.setDetailError(e?.message || '상세 조회 실패')
-  } finally {
-    mapStore.setDetailLoading(false)
+    try {
+      mapStore.setDetailLoading(true)
+      const detail = await fetchPinDetail(point.carlineId)
+      mapStore.setDetail(detail)
+    } catch (error) {
+      console.error(error)
+      mapStore.setDetailError(error?.message || '상세 조회 실패')
+    } finally {
+      mapStore.setDetailLoading(false)
+    }
   }
-}
 
-// 첫 로드 시 조회
-reload()
+  // 첫 로드 시 조회
+  reload()
 </script>
 
 <style scoped>
@@ -148,7 +158,7 @@ input[type="number"] {
 
 .loading-overlay {
   position: absolute;
-  inset: 64px 0 0 256px; /* approximate to account for layout sidebar/header; adjust if needed */
+  inset: 64px 0 0 256px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,7 +174,6 @@ input[type="number"] {
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* 임시: 사이드 상세 패널을 layout의 drawer 오른쪽에 오버레이로 표시 */
 .detail-panel {
   position: fixed;
   top: 64px;

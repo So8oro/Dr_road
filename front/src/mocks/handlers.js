@@ -7,7 +7,6 @@
 
 import { http, HttpResponse } from 'msw'
 import { mockDashboardData } from '@/utils/mockData'
-import { REGIONS } from '@/constants/regions'
 
 /**
  * 랜덤 에러 시뮬레이션 (10% 확률)
@@ -239,7 +238,7 @@ const generateDefectTypeStats = (status, location, startDate, endDate) => {
 
 export const handlers = [
   // 지역 당일 통계 API
-  http.post('/api/local', async ({ request }) => {
+  http.post('/api/stat/local', async ({ request }) => {
     await simulateDelay()
 
     // 랜덤 에러 시뮬레이션
@@ -322,7 +321,7 @@ export const handlers = [
   }),
 
   // 결함 유형별 통계 API
-  http.post('/api/status', async ({ request }) => {
+  http.post('/api/stat/status', async ({ request }) => {
     await simulateDelay()
 
     // 랜덤 에러 시뮬레이션
@@ -433,7 +432,7 @@ export const handlers = [
   }),
 
   // 기간 누적 통계 API
-  http.post('/api/period/', async ({ request }) => {
+  http.post('/api/stat/period/', async ({ request }) => {
     await simulateDelay()
 
     // 랜덤 에러 시뮬레이션
@@ -543,7 +542,7 @@ export const handlers = [
   }),
 
   // 일별 신규/완료 통계 API
-  http.post('/api/daily', async ({ request }) => {
+  http.post('/api/stat/daily', async ({ request }) => {
     await simulateDelay()
 
     // 랜덤 에러 시뮬레이션
@@ -653,7 +652,7 @@ export const handlers = [
   }),
 
   // 지역별 통계 API
-  http.post('/api/regional', async ({ request }) => {
+  http.post('/api/stat/regional', async ({ request }) => {
     await simulateDelay()
 
     // 랜덤 에러 시뮬레이션
@@ -777,7 +776,7 @@ export const handlers = [
   }),
 
   // 지역 목록 조회 (Region 검색창에 필수)
-  http.get('/api/regions', async () => {
+  http.get('/api/stat/regions', async () => {
     await simulateDelay(500, 1000)
 
     if (shouldSimulateError()) {
@@ -802,7 +801,7 @@ export const handlers = [
   }),
 
   // 지역별 상세 정보 (Region 검색창에서 선택 시 사용)
-  http.get('/api/regions/:id', async ({ params }) => {
+  http.get('/api/stat/regions/:id', async ({ params }) => {
     await simulateDelay(300, 800)
 
     if (shouldSimulateError()) {

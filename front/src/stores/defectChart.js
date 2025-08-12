@@ -23,7 +23,10 @@ export const useDefectChartStore = defineStore('defectChart', () => {
   })
 
   // ===== COMPUTED =====
-  const hasData = computed(() => chartData.value.length > 0)
+  const hasData = computed(() => {
+    // API 응답이 성공했으면 데이터가 있다고 간주 (빈 배열이어도 유효한 데이터)
+    return chartData.value !== null && Array.isArray(chartData.value)
+  })
 
   const currentRegion = computed(() => {
     const appStore = useAppStore()
@@ -149,7 +152,7 @@ export const useDefectChartStore = defineStore('defectChart', () => {
       // 🔍 디버깅: API 응답 로그
       console.log('📥 API 응답:', response)
 
-      if (response.success) {
+      if (response.code === 200 && response.data !== undefined) {
         chartData.value = response.data || []
         return response.data
       } else {

@@ -99,6 +99,12 @@ export const useDailyStatsStore = defineStore('dailyStats', {
       return { startDate, endDate }
     },
 
+    // 데이터 존재 여부 확인
+    hasData: (state) => {
+      // API 응답이 성공했으면 데이터가 있다고 간주 (빈 배열이어도 유효한 데이터)
+      return state.rawData !== null && Array.isArray(state.rawData)
+    },
+
     // 차트용 데이터 변환
     processedChartData: (state) => {
       if (!state.rawData || state.rawData.length === 0) {
@@ -175,7 +181,7 @@ export const useDailyStatsStore = defineStore('dailyStats', {
 
         console.log('✅ [Daily Stats] API 응답:', response)
 
-        if (response.success && response.data) {
+        if (response.code === 200 && response.data !== undefined) {
           this.rawData = response.data
           this.chartData = response.data
         } else {
