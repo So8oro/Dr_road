@@ -23,11 +23,7 @@
               step="100"
               type="number"
             >
-            <button
-              class="reload-btn"
-              :disabled="loading"
-              @click="reload"
-            >
+            <button class="reload-btn" :disabled="loading" @click="reload">
               <span v-if="loading" class="btn-spinner" />
               <span>{{ loading ? '조회 중...' : '현재 반경으로 조회' }}</span>
             </button>
@@ -64,7 +60,7 @@
     // 선택 해제 → 패널 닫힘
     mapStore.setSelectedPin(null)
     mapStore.clearDetail()
-    // 필요시 포커스/하이라이트도 해제
+  // 필요시 포커스/하이라이트도 해제
   }
 
   function onCenterChanged (next) {
@@ -75,7 +71,7 @@
     radius.value = next
   }
 
-  let reloadAbort
+  let reloadAbort, detailAbort
 
   async function reload () {
     try {
@@ -96,7 +92,7 @@
         // Fetch markers
         const res = await fetchDamagedLanes(
           center.value.lat, center.value.lng, radius.value,
-          { signal: reloadAbort.signal },
+          { signal: reloadAbort.signal }, // <- 서비스에서 지원하도록 옵션 추가 권장
         )
         markers.value = normalizeMarkers(res)
         bubbles.value = [] // Clear bubbles when showing markers
@@ -118,7 +114,7 @@
 
     try {
       mapStore.setDetailLoading(true)
-      const detail = await fetchPinDetail(point.carlineId)
+      const detail = await fetchPinDetail(point.carlineId) // ✅ {carlineId, sectionId, imageUrl}
       mapStore.setDetail(detail)
     } catch (error) {
       console.error(error)
@@ -171,7 +167,7 @@ input[type="number"] {
 
 .loading-overlay {
   position: absolute;
-  inset: 64px 0 0 256px;
+  inset: 64px 0 0 256px; /* approximate to account for layout sidebar/header; adjust if needed */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -187,6 +183,7 @@ input[type="number"] {
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* 임시: 사이드 상세 패널을 layout의 drawer 오른쪽에 오버레이로 표시 */
 .detail-panel {
   position: fixed;
   top: 64px;

@@ -8,7 +8,7 @@
  */
 
 const API_BASE_URL = process.env.NODE_ENV === 'production'
-  ? import.meta.env.VITE_API_BASE_URL || '/api'
+  ? process.env.VUE_APP_API_BASE_URL || '/api'
   : '/api'
 
 /**
@@ -44,36 +44,35 @@ export async function fetchDamagedLanes (centerLat, centerLng, radius) {
 }
 
 /**
- * 버블 데이터 조회 (반경이 4000m 이상일 때 사용)
+ * 버블 정보 조회
  * @param {number} centerLat - 중심 위도
  * @param {number} centerLng - 중심 경도
  * @param {number} radius - 탐색 반경(미터)
- * @param {Object} opts - 옵션 (signal 등)
- * @returns {Promise<{data:Array}>}
+ * @returns {Promise<{status:number,message:string,data:Array<{city:string,latitude:number,longitude:number,count:number}>}>}
  */
 export async function fetchBubbles (centerLat, centerLng, radius, opts = {}) {
-  const { signal } = opts
   const params = new URLSearchParams({
     centerLat: String(centerLat),
     centerLng: String(centerLng),
     radius: String(radius),
   })
 
-  const url = `${API_BASE_URL}/map/bubbles?${params.toString()}`
-  const res = await fetch(url, {
-    headers: { Accept: 'application/json' },
-    signal,
-  })
-  const body = await res.json().catch(() => null)
+  const url = `${API_BASE_URL}/map/bubble?${params.toString()}`
 
-  if (!res.ok || !body) {
-    const msg = body?.message || `HTTP ${res.status}`
-    const err = new Error(msg)
-    err.status = res.status
-    throw err
+  const response = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    signal: opts.signal, // AbortController signal
+  })
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}))
+    const error = new Error(errorData.message || `HTTP Error: ${response.status}`)
+    error.status = response.status
+    error.response = errorData
+    throw error
   }
 
-  return body
+  return response.json()
 }
 
 /**
@@ -114,9 +113,7 @@ export async function fetchPinDetail (carlineId, opts = {}) {
 
   if (!res.ok || !body) {
     const msg = body?.message || `HTTP ${res.status}`
-    const err = new Error(msg)
-    err.status = res.status
-    throw err
+    const err = new Error(msg); err.status = res.status; throw err
   }
 
   const d = body.data ?? body

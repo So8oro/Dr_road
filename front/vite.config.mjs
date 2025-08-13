@@ -76,28 +76,13 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    // 환경변수로 Mock API 사용 시에는 프록시 비활성화
-    proxy: process.env.VITE_USE_MOCK_API === 'false'
-      ? {
-          '/api': {
-            target: process.env.VITE_API_BASE_URL || 'http://i13a104.p.ssafy.io:8080',
-            changeOrigin: true,
-            secure: false,
-            ws: true,
-            configure: proxy => {
-              proxy.on('error', err => {
-                console.log('proxy error', err)
-              })
-              proxy.on('proxyReq', (proxyReq, req) => {
-                console.log('Sending Request to the Target:', req.method, req.url)
-              })
-              proxy.on('proxyRes', (proxyRes, req) => {
-                console.log('Received Response from the Target:', proxyRes.statusCode, req.url)
-              })
-            },
-          },
-        }
-      : undefined,
+    proxy: {
+      '/api': {
+        // target: 'http://127.0.0.1:8080',
+        target: 'http://i13a104.p.ssafy.io:8080',
+        changeOrigin: true,
+      }
+    }
   },
   css: {
     preprocessorOptions: {
@@ -110,3 +95,4 @@ export default defineConfig({
     },
   },
 })
+

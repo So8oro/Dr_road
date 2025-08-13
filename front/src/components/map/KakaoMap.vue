@@ -31,7 +31,7 @@
       default: () => [],
     },
     bubbles: {
-      // Array<{ lat:number, lng:number, count:number }>
+      // Array<{ city: string, latitude: number, longitude: number, count: number }>
       type: Array,
       default: () => [],
     },
@@ -57,10 +57,11 @@
   const mapContainer = ref(null)
   let mapInstance = null
   let markerObjects = []
-  let bubbleObjects = []
+  let bubbleObjects = [] // New: Store bubble overlays
   const errorMessage = ref('')
   let radiusCircle = null
   let suppressNextMapClick = false
+  let currentRadius = props.radius // New: Track current radius
 
   function loadKakaoScript () {
     return new Promise((resolve, reject) => {
@@ -77,10 +78,10 @@
       }
       script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${appKey}&autoload=false`
       script.async = true
-      script.addEventListener('error', () => {
+      script.onerror = () => {
         errorMessage.value = 'Kakao Maps SDK 로드 실패 (네트워크 또는 도메인 허용 설정 확인)'
         reject(new Error('Kakao Maps SDK 로드 실패'))
-      })
+      }
       document.head.append(script)
       script.addEventListener('load', () => {
         window.kakao.maps.load(() => resolve())
@@ -104,10 +105,12 @@
       const center = mapInstance.getCenter()
       emit('center-changed', { lat: center.getLat(), lng: center.getLng() })
       if (props.autoRadius) updateAutoRadius()
+      updateMapDisplay() // New: Call to update map display
     })
 
     window.kakao.maps.event.addListener(mapInstance, 'zoom_changed', () => {
       if (props.autoRadius) updateAutoRadius()
+      updateMapDisplay() // New: Call to update map display
     })
 
     emit('map-ready', mapInstance)
@@ -116,11 +119,6 @@
   function clearMarkers () {
     for (const m of markerObjects) m.setMap(null)
     markerObjects = []
-  }
-
-  function clearBubbles () {
-    for (const b of bubbleObjects) b.setMap(null)
-    bubbleObjects = []
   }
 
   function renderMarkers (markers) {
@@ -143,26 +141,38 @@
     }
   }
 
+  function clearBubbles () {
+    for (const b of bubbleObjects) b.setMap(null)
+    bubbleObjects = []
+  }
+
   function renderBubbles (bubbles) {
     if (!mapInstance || !window.kakao?.maps) return
     clearBubbles()
     for (const bubble of bubbles) {
-      const position = new window.kakao.maps.LatLng(bubble.lat, bubble.lng)
-      const size = Math.max(20, Math.min(60, bubble.count * 2)) // count에 따라 크기 조정
-
-      const bubbleMarker = new window.kakao.maps.Circle({
-        center: position,
-        radius: size,
-        strokeWeight: 2,
-        strokeColor: '#1976d2',
-        strokeOpacity: 0.8,
-        strokeStyle: 'solid',
-        fillColor: '#1976d2',
-        fillOpacity: 0.3,
+      const position = new window.kakao.maps.LatLng(bubble.latitude, bubble.longitude)
+      const content = `<div class="custom-bubble" style="padding: 8px; background-color: #007bff; color: white; border-radius: 20px; text-align: center; font-weight: bold; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                        <div style="font-size: 14px;">${bubble.city}</div>
+                        <div style="font-size: 18px;">${bubble.count}</div>
+                      </div>`
+      const customOverlay = new window.kakao.maps.CustomOverlay({
+        position: position,
+        content: content,
+        yAnchor: 1, // To position the overlay correctly
       })
+      customOverlay.setMap(mapInstance)
+      bubbleObjects.push(customOverlay)
+    }
+  }
 
-      bubbleMarker.setMap(mapInstance)
-      bubbleObjects.push(bubbleMarker)
+  function updateMapDisplay () {
+    // 4km = 4000m
+    if (currentRadius >= 4000) {
+      clearMarkers()
+      renderBubbles(props.bubbles)
+    } else {
+      clearBubbles()
+      renderMarkers(props.markers)
     }
   }
 
@@ -215,8 +225,10 @@
 
   function updateAutoRadius () {
     const r = computeRadiusFromMap()
+    currentRadius = r // New: Update currentRadius
     emit('radius-changed', r)
     drawRadiusCircle(r)
+    updateMapDisplay() // New: Call to update map display
   }
 
   onMounted(async () => {
@@ -224,9 +236,12 @@
       await loadKakaoScript()
       createMap()
       renderMarkers(props.markers)
-      renderBubbles(props.bubbles)
       if (props.autoRadius) updateAutoRadius()
-      else drawRadiusCircle(props.radius)
+      else {
+        drawRadiusCircle(props.radius)
+        currentRadius = props.radius // New: Initialize currentRadius
+      }
+      updateMapDisplay() // New: Initial call to update map display
     } catch (error) {
       // errorMessage already set in loader
       console.error(error)
@@ -235,16 +250,21 @@
 
   onBeforeUnmount(() => {
     clearMarkers()
-    clearBubbles()
     mapInstance = null
   })
 
   watch(() => props.markers, next => {
-    renderMarkers(next || [])
+    // Only render markers if the radius is less than 4km
+    if (currentRadius < 4000) {
+      renderMarkers(next || [])
+    }
   }, { deep: true })
 
   watch(() => props.bubbles, next => {
-    renderBubbles(next || [])
+    // Only render bubbles if the radius is 4km or more
+    if (currentRadius >= 4000) {
+      renderBubbles(next || [])
+    }
   }, { deep: true })
 
   watch(() => props.center, next => {
@@ -253,11 +273,14 @@
     mapInstance.setCenter(center)
     if (props.autoRadius) updateAutoRadius()
     else drawRadiusCircle(props.radius)
+    updateMapDisplay() // New: Call to update map display
   })
 
   watch(() => props.radius, next => {
     if (!mapInstance || props.autoRadius) return
     drawRadiusCircle(next)
+    currentRadius = next // New: Update currentRadius
+    updateMapDisplay() // New: Call to update map display
   })
 </script>
 

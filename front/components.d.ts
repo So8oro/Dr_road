@@ -8,10 +8,13 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppFooter: typeof import('./src/components/AppFooter.vue')['default']
     DailyNewCompleteStats: typeof import('./src/components/dashboard/DailyNewCompleteStats.vue')['default']
     DailyStatistics: typeof import('./src/components/dashboard/DailyStatistics.vue')['default']
     DefectTypeChart: typeof import('./src/components/dashboard/DefectTypeChart.vue')['default']
+    ErrorTestPanel: typeof import('./src/components/common/ErrorTestPanel.vue')['default']
     FilterControls: typeof import('./src/components/common/FilterControls.vue')['default']
+    HelloWorld: typeof import('./src/components/HelloWorld.vue')['default']
     KakaoMap: typeof import('./src/components/map/KakaoMap.vue')['default']
     PeriodStatistics: typeof import('./src/components/dashboard/PeriodStatistics.vue')['default']
     PinDetailPanel: typeof import('./src/components/map/PinDetailPanel.vue')['default']
