@@ -7,6 +7,7 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.Locale;
 
 @Entity
 @Getter
@@ -86,7 +87,7 @@ public class Carline {
         return Carline.builder()
                 .lineImage(lineImage)
                 .sectionId(sectionId)
-                .category(CategoryType.valueOf(category))
+                .category(CategoryType.valueOf(category.trim().toUpperCase(Locale.ROOT)))
                 .latitude(latitude)
                 .longitude(longitude)
                 .dmgPerc(dmgPerc)
