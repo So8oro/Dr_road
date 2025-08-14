@@ -84,10 +84,11 @@ public class Carline {
     private String district;
 
     public static Carline of(LineImage lineImage, Long sectionId, String category, Double latitude, Double longitude, Double dmgPerc, String province, String city, String district) {
+
         return Carline.builder()
                 .lineImage(lineImage)
                 .sectionId(sectionId)
-                .category(CategoryType.valueOf(category.trim().toUpperCase(Locale.ROOT)))
+                .category(CategoryType.valueOf(category.toUpperCase()))
                 .latitude(latitude)
                 .longitude(longitude)
                 .dmgPerc(dmgPerc)
