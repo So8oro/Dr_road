@@ -86,7 +86,7 @@ public class Carline {
         return Carline.builder()
                 .lineImage(lineImage)
                 .sectionId(sectionId)
-                .category(CategoryType.TRAFFIC_LANE)
+                .category(CategoryType.valueOf(category))
                 .latitude(latitude)
                 .longitude(longitude)
                 .dmgPerc(dmgPerc)
