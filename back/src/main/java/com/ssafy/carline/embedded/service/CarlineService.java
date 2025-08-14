@@ -86,25 +86,44 @@ public class CarlineService {
         duplicated = isDuplicated(centerLat, centerLon, cachePoints, duplicated);
 
         // 신규일 경우만 두 키 모두에 저장
-        if (!duplicated) {
-            log.info("[신규 차선] 위경도: ({},{}), S3 업로드 시도", centerLat, centerLon);
-            String imageUrl = s3Service.uploadImage(img);
-            LineImage lineImage = LineImage.of(imageUrl);
-            lineImageRepository.save(lineImage);
-            log.info("[S3 업로드 성공] 이미지 URL: {}", imageUrl);
+//        if (!duplicated) {
+//            log.info("[신규 차선] 위경도: ({},{}), S3 업로드 시도", centerLat, centerLon);
+//            String imageUrl = s3Service.uploadImage(img);
+//            LineImage lineImage = LineImage.of(imageUrl);
+//            lineImageRepository.save(lineImage);
+//            log.info("[S3 업로드 성공] 이미지 URL: {}", imageUrl);
+//
+//            redisTemplate.opsForSet().add(cacheKey, centerLat + "," + centerLon); // 중복체크 캐시용
+//
+//            // 실제 차선 중심 좌표로 행정동 추출
+//            AddressDto addressDto = kakaoApi.getAddress(centerLat, centerLon);
+//
+//            String json = objectMapper.writeValueAsString(
+//                    CarlineSaveDto.toDto(lineImage.getLineImageId(), sectorId, maxDmgPercBox.category(), centerLat, centerLon, maxDmgPercBox.dmgPerc(), addressDto)
+//            );
+//
+//            redisTemplate.opsForSet().add(newKey, json);
+//            log.info("[Redis 저장 완료] cacheKey={}, newKey={}", cacheKey, newKey);
+//        }
 
-            redisTemplate.opsForSet().add(cacheKey, centerLat + "," + centerLon); // 중복체크 캐시용
+        // 시연 용 코드
+        log.info("[신규 차선] 위경도: ({},{}), S3 업로드 시도", centerLat, centerLon);
+        String imageUrl = s3Service.uploadImage(img);
+        LineImage lineImage = LineImage.of(imageUrl);
+        lineImageRepository.save(lineImage);
+        log.info("[S3 업로드 성공] 이미지 URL: {}", imageUrl);
 
-            // 실제 차선 중심 좌표로 행정동 추출
-            AddressDto addressDto = kakaoApi.getAddress(centerLat, centerLon);
+        redisTemplate.opsForSet().add(cacheKey, centerLat + "," + centerLon); // 중복체크 캐시용
 
-            String json = objectMapper.writeValueAsString(
-                    CarlineSaveDto.toDto(lineImage.getLineImageId(), sectorId, maxDmgPercBox.category(), centerLat, centerLon, maxDmgPercBox.dmgPerc(), addressDto)
-            );
+        // 실제 차선 중심 좌표로 행정동 추출
+        AddressDto addressDto = kakaoApi.getAddress(centerLat, centerLon);
 
-            redisTemplate.opsForSet().add(newKey, json);
-            log.info("[Redis 저장 완료] cacheKey={}, newKey={}", cacheKey, newKey);
-        }
+        String json = objectMapper.writeValueAsString(
+                CarlineSaveDto.toDto(lineImage.getLineImageId(), sectorId, maxDmgPercBox.category(), centerLat, centerLon, maxDmgPercBox.dmgPerc(), addressDto)
+        );
+
+        redisTemplate.opsForSet().add(newKey, json);
+        log.info("[Redis 저장 완료] cacheKey={}, newKey={}", cacheKey, newKey);
     }
 
     private BoxDto maxBox(List<BoxDto> box) {
