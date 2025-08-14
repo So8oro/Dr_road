@@ -53,23 +53,31 @@ public class StatService {
     public List<RegionalStatResponseDto> getRegionalStat(RegionalStatRequestDto dto) {
         List<RegionalStatDto> result = regionalStatRepository.findStat(
                 dto.locType(), dto.location(), dto.status(), dto.startDate(), dto.endDate());
-        log.debug("[getRegionalStat] locType={}, location={}, status={}, startDate={}, endDate={} -> 결과 건수: {}",
-                dto.locType(), dto.location(), dto.status(), dto.startDate(), dto.endDate(), result.size());
 
-        Map<String, Integer> categoryCountMap = result.stream()
-                .collect(Collectors.toMap(
-                        RegionalStatDto::getCategory,
-                        RegionalStatDto::getCount
-                ));
+        Map<String, List<RegionalStatDto>> groupedByRegion = result.stream()
+                .collect(Collectors.groupingBy(RegionalStatDto::getRegion));
 
-        List<CategoryDto> categoriesWithCount = allCategories.stream()
-                .map(categoryType -> new CategoryDto(
-                        categoryType.name(),
-                        categoryCountMap.getOrDefault(categoryType.name(), 0)
-                ))
+        return groupedByRegion.entrySet().stream()
+                .map(entry -> {
+                    String region = entry.getKey();
+                    List<RegionalStatDto> stats = entry.getValue();
+
+                    Map<String, Integer> categoryCountMap = stats.stream()
+                            .collect(Collectors.toMap(
+                                    RegionalStatDto::getCategory,
+                                    RegionalStatDto::getCount
+                            ));
+
+                    List<CategoryDto> categoriesWithCount = allCategories.stream()
+                            .map(categoryType -> new CategoryDto(
+                                    categoryType.name(),
+                                    categoryCountMap.getOrDefault(categoryType.name(), 0)
+                            ))
+                            .toList();
+
+                    return new RegionalStatResponseDto(region, categoriesWithCount);
+                })
                 .toList();
-
-        return List.of(new RegionalStatResponseDto(dto.location(), categoriesWithCount));
     }
 
     public List<StatusStatResponseDto> getStatusStat(StatusStatRequestDto dto) {
