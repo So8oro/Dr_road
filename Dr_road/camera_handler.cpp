@@ -41,7 +41,7 @@ void CameraThread::run() {
         emit frameReady(convertToQImage(frame));
 
         // 2ÃÊ¸¶´Ù ÇÑ Àå¾¿ ÀÔ·Â Æú´õ¿¡ ÀúÀå (MainWindowÀÇ inferDir°¡ ÁÖ±âÀûÀ¸·Î Ã³¸®)
-        if (saveThrottle.elapsed() > 500) { // 1ÃÊ
+        if (saveThrottle.elapsed() > 1000) { // 1ÃÊ
             saveThrottle.restart();
 
             const QString fname = QString("frame.jpg");

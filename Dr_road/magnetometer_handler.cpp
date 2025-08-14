@@ -92,7 +92,7 @@ void MagThread::run() {
             if (my_raw < min_my) min_my = my_raw;
 
             int offset_x = -85;//-159.5;;
-            int offset_y = 10;//157.5;
+            int offset_y = -30;//10;//157.5;
 
             float ax = (float)ax_raw;
             float ay = (float)ay_raw;

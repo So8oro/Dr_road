@@ -34,9 +34,9 @@ MainWindow::MainWindow(QWidget *parent)
     gpsHandler = new GpsThread(this);
     magHandler = new MagThread(this);
     evaluator_ = new PyEvaluator(
-            "/home/ssafy/1340574/S13P11A104/Dr_road/yolact",   // evaluator.py À§Ä¡
-            "/home/ssafy/1340574/S13P11A104/Dr_road/yolact/weights/yolact_mapillary_134_150000.pth",           // weight
-            0.60                                        // score ÀÓ°èÄ¡
+            "/home/ssafy/1340574/S13P11A104/Dr_road/yolact",   // evaluator.py A¡×A¢®
+            "/home/ssafy/1340574/S13P11A104/Dr_road/yolact/weights/yolact_mapillary_101_100000.pth",           // weight
+            0.60                                        // score AO¡ÆeA¢®
         );
     connect(cameraThread, &CameraThread::frameReady, this, &MainWindow::onFrameReady);
     connect(gpsHandler, &GpsThread::gpsConnect, this, &MainWindow::onGpsStatusChanged);
@@ -44,18 +44,18 @@ MainWindow::MainWindow(QWidget *parent)
     connect(magHandler, &MagThread::magConnect, this, &MainWindow::onMagStatusChanged);
     connect(magHandler, &MagThread::sendAzimuth, this, &MainWindow::showAzimuth);
     connect(cameraThread, &CameraThread::imageSaved, this,
-            [this](const QString& newest /* Ç×»ó /home/ssafy/result/image/frame.jpg */) {
+            [this](const QString& newest /* C¡¿¡ío /home/ssafy/result/image/frame.jpg */) {
 
         if (inferBusy_) {
-            qDebug() << "[Eval] busy ¡æ skip:" << newest;
+            qDebug() << "[Eval] busy ¢®©¡ skip:" << newest;
             return;
         }
         inferBusy_ = true;
 
-        const QString outDir = "/home/ssafy/result/image/output";  // ¡Ú Ãâ·Â Æú´õ
+        const QString outDir = "/home/ssafy/result/image/output";  // ¢®U Aa¡¤A ¨¡u¢¥o
         QDir().mkpath(outDir);
 
-        QString savedPath;  // inferOneÀÌ ¿ì¼± ÀúÀåÇÑ °æ·Î
+        QString savedPath;  // inferOneAI ¢¯i¨ù¡¾ AuAaCN ¡Æ©¡¡¤I
         QString err;
         bool ok = evaluator_->inferOne(newest, outDir, &savedPath, &err);
 
@@ -66,18 +66,18 @@ MainWindow::MainWindow(QWidget *parent)
         } else if (!QFileInfo::exists(savedPath)) {
             qDebug() << "[Eval] saved image not found:" << savedPath;
         } else {
-            // ¡Ú ÃÖÁ¾ ÆÄÀÏ¸í: detect_YYYYMMDD_HHmmss_zzz.jpg
+            // ¢®U AOA¨ú ¨¡AAI¢¬i: detect_YYYYMMDD_HHmmss_zzz.jpg
             const QString ts = QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss_zzz");
 
-            // ?? ¸¸¾à ³¯Â¥¸¸ ¿øÇÏ¸é ¾Æ·¡ ÁÙ·Î ±³Ã¼:
+            // ?? ¢¬¢¬¨úa ©ø?A¡Í¢¬¢¬ ¢¯©ªCI¢¬e ¨ú¨¡¡¤¢® AU¡¤I ¡¾©øA¨ù:
             // const QString ts = QDate::currentDate().toString("yyyyMMdd");
 
             const QString finalPath = outDir + "/detect_" + ts + ".jpg";
 
-            // inferOneÀÌ ¸¸µç °á°ú¸¦ ¿øÇÏ´Â ÆÄÀÏ¸íÀ¸·Î ÀÌµ¿(ÀÌ¸§ º¯°æ)
+            // inferOneAI ¢¬¢¬¥ìc ¡Æa¡Æu¢¬| ¢¯©ªCI¢¥A ¨¡AAI¢¬iA¢¬¡¤I AI¥ì¢¯(AI¢¬¡× ¨¬?¡Æ©¡)
             bool renamed = QFile::rename(savedPath, finalPath);
             if (!renamed) {
-                // µ¿ÀÏ ÆÄÀÏ½Ã½ºÅÛÀÌ ¾Æ´Ï°Å³ª ÆÄÀÏ Àá±è µîÀÇ °æ¿ì º¹»ç ÈÄ ¿øº» Á¦°Å ½Ãµµ
+                // ¥ì¢¯AI ¨¡AAI¨öA¨ö¨¬AUAI ¨ú¨¡¢¥I¡ÆA©ø¨£ ¨¡AAI Aa¡¾e ¥ìiAC ¡Æ©¡¢¯i ¨¬©ö¡íc EA ¢¯©ª¨¬¡í A|¡ÆA ¨öA¥ì¥ì
                 if (QFile::copy(savedPath, finalPath)) {
                     QFile::remove(savedPath);
                     renamed = true;
@@ -85,8 +85,8 @@ MainWindow::MainWindow(QWidget *parent)
             }
 
             if (!renamed) {
-                qDebug() << "[Eval] rename/copy failed ¡æ keep original:" << savedPath;
-                // ±×·¡µµ UI¿¡´Â º¸¿©ÁÖÀÚ
+                qDebug() << "[Eval] rename/copy failed ¢®©¡ keep original:" << savedPath;
+                // ¡¾¡¿¡¤¢®¥ì¥ì UI¢¯¢®¢¥A ¨¬¢¬¢¯¨ÏAOAU
                 QImage result(savedPath);
                 if (!result.isNull()) onDefectDetected(result, savedPath);
             } else {
@@ -105,7 +105,7 @@ MainWindow::MainWindow(QWidget *parent)
 
 
 
-    // ¾Æ·¡ºÎÅÍ ±âÁ¸ ³¯Â¥/·Î±× Å¸ÀÌ¸Ó´Â À¯Áö
+    // ¨ú¨¡¡¤¢®¨¬IAI ¡¾aA¢¬ ©ø?A¡Í/¡¤I¡¾¡¿ A¢¬AI¢¬O¢¥A A?Ao
      QString todayStr = QDate::currentDate().toString("yyyyMMdd");
      fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(todayStr);
      loadLogFile(fileName);
@@ -131,9 +131,9 @@ void MainWindow::onDefectDetected(const QImage &img, const QString& imagePath) {
     ui->label_defect->setPixmap(QPixmap::fromImage(img));
     writeLog("Defect detected");
 
-    //sendApiRequest(cur_lat, cur_lon, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
+    sendApiRequest(cur_lat, cur_lon, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
 
-    sendApiRequest(37.4512191, 127.240545, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
+    //sendApiRequest(37.4512191, 127.240545, cur_azi, jsonPath.toStdString(), imagePath.toStdString());
 }
 
 void MainWindow::updateDateTime() {
@@ -188,19 +188,19 @@ void MainWindow::showGpsdata(double latitude, double longitude) {
 
 void MainWindow::writeLog(const QString& message)
 {
-    // 1. ·Î±× µð·ºÅä¸® »ý¼º (¾øÀ¸¸é)/home/ssafy/log
+    // 1. ¡¤I¡¾¡¿ ¥ì©£¡¤¨¬Aa¢¬¢ç ¡íy¨ù¨¬ (¨ú©ªA¢¬¢¬e)/home/ssafy/log
     QString logDirPath = "/home/ssafy/result/log";
     QDir dir(logDirPath);
     if (!dir.exists())
         dir.mkpath(".");
 
-    // 2. ³¯Â¥ ±â¹Ý ÆÄÀÏ ÀÌ¸§
+    // 2. ©ø?A¡Í ¡¾a©öY ¨¡AAI AI¢¬¡×
     QString todayStr = QDate::currentDate().toString("yyyyMMdd");
     QString filePath = QString("%1/system_log_%2.txt").arg(logDirPath, todayStr);
 
     QString timeStr = QTime::currentTime().toString("hh:mm:ss");
     QString logLine = QString("[%1] %2").arg(timeStr, message);
-    // ÆÄÀÏ¿¡ ·Î±× ¾²±â
+    // ¨¡AAI¢¯¢® ¡¤I¡¾¡¿ ¨ú©÷¡¾a
     QFile file(filePath);
     if (file.open(QIODevice::Append | QIODevice::Text)) {
         QTextStream out(&file);
@@ -222,10 +222,10 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
 void MainWindow::toggleFullscreen()
 {
     if (isFullScreenMode) {
-        showNormal(); // Ã¢ ¸ðµå·Î ÀüÈ¯
+        showNormal(); // A¡Ë ¢¬©£¥ìa¡¤I AuE?
         isFullScreenMode = false;
     } else {
-        showFullScreen(); // ÀüÃ¼È­¸é ¸ðµå
+        showFullScreen(); // AuA¨ùE¡©¢¬e ¢¬©£¥ìa
         isFullScreenMode = true;
     }
 }
@@ -240,14 +240,14 @@ void MainWindow::on_open_btn_clicked() {
         QString dateStr = selected.toString("yyyyMMdd");
         fileName = QString("/home/ssafy/result/log/system_log_%1.txt").arg(dateStr);
 
-        loadLogFile(fileName);  // ·Î±× ÆÄÀÏ ÀÐ±â
+        loadLogFile(fileName);  // ¡¤I¡¾¡¿ ¨¡AAI A¨¢¡¾a
     }
 }
 
 void MainWindow::loadLogFile(const QString &filePath) {
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        QMessageBox::warning(this, "ÆÄÀÏ ¿­±â ¿À·ù", filePath + " ÆÄÀÏÀ» ¿­ ¼ö ¾ø½À´Ï´Ù.");
+        QMessageBox::warning(this, "¨¡AAI ¢¯¡©¡¾a ¢¯A¡¤u", filePath + " ¨¡AAIA¡í ¢¯¡© ¨ùo ¨ú©ª¨öA¢¥I¢¥U.");
         return;
     }
 
@@ -259,17 +259,17 @@ void MainWindow::loadLogFile(const QString &filePath) {
     ui->log_viewer->setPlainText(logLines.join("\n"));
     file.close();
 
-    // ?? ÆÄÀÏ¸í¿¡¼­ ³¯Â¥ Á¤º¸ ÃßÃâ ÈÄ currentLogFileDate ¾÷µ¥ÀÌÆ®
+    // ?? ¨¡AAI¢¬i¢¯¢®¨ù¡© ©ø?A¡Í A¢´¨¬¢¬ A©¬Aa EA currentLogFileDate ¨ú¡À¥ì¡ÍAI¨¡¢ç
     QFileInfo info(filePath);
-    QString baseName = info.baseName();  // ¿¹: "system_log_20250803"
-    QString datePart = baseName.right(8); // ¸¶Áö¸· 8ÀÚ¸® "20250803"
+    QString baseName = info.baseName();  // ¢¯©ö: "system_log_20250803"
+    QString datePart = baseName.right(8); // ¢¬¢ÒAo¢¬¡¤ 8AU¢¬¢ç "20250803"
     currentLogFileDate = datePart;
 }
 
 void MainWindow::on_search_filter_btn_clicked() {
-    loadLogFile(fileName);  // ·Î±× ÆÄÀÏ ÀÐ±â
+    loadLogFile(fileName);  // ¡¤I¡¾¡¿ ¨¡AAI A¨¢¡¾a
 
-    // ? ÇöÀç UI »óÅÂ¿¡¼­ ÇÊÅÍ¸µ ¹Ù·Î Àû¿ë
+    // ? CoAc UI ¡íoAA¢¯¢®¨ù¡© CEAI¢¬¥ì ©öU¡¤I Au¢¯e
     QString s1 = ui->search1->text();
     QString s2 = ui->search2->text();
     QString f1 = ui->filter1->text();
@@ -289,20 +289,20 @@ void MainWindow::set_filter_search(const QString& search1,
     bool hasSearch = !search1.trimmed().isEmpty() || !search2.trimmed().isEmpty();
     bool hasFilter = !filter1.trimmed().isEmpty() || !filter2.trimmed().isEmpty();
 
-    // ?? ¾Æ¹« °Ë»ö¾îµµ ¾ø´Â °æ¿ì: ÀüÃ¼ ·Î±× Ãâ·Â
+    // ?? ¨ú¨¡©ö¡ì ¡ÆE¡ío¨úi¥ì¥ì ¨ú©ª¢¥A ¡Æ©¡¢¯i: AuA¨ù ¡¤I¡¾¡¿ Aa¡¤A
     if (!hasSearch && !hasFilter) {
         ui->log_viewer->setPlainText(logLines.join("\n"));
         return;
     }
 
     for (const QString& line : logLines) {
-        // ?? ÇÊÅÍ Å°¿öµå Á¶°Ç
+        // ?? CEAI A¡Æ¢¯o¥ìa A¢Ò¡ÆC
         if (!filter1.trimmed().isEmpty() && line.contains(filter1, Qt::CaseInsensitive))
             continue;
         if (!filter2.trimmed().isEmpty() && line.contains(filter2, Qt::CaseInsensitive))
             continue;
 
-        // ?? °Ë»ö Å°¿öµå Á¶°Ç
+        // ?? ¡ÆE¡ío A¡Æ¢¯o¥ìa A¢Ò¡ÆC
         bool match = true;
         if (hasSearch) {
             bool contains1 = search1.trimmed().isEmpty() ? true : line.contains(search1, Qt::CaseInsensitive);

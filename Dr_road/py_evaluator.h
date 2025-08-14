@@ -14,7 +14,7 @@ public:
                   const QString& outputDir,
                   QString* errMsg = nullptr);
 
-    // ? ´ÜÀÏ ÀÌ¹ÌÁö
+    // ? ¢¥UAI AI©öIAo
     bool inferOne(const QString& imagePath,
                   const QString& outputDir,
                   QString* outSavedPath = nullptr,

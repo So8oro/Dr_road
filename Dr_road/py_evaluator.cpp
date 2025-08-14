@@ -18,12 +18,12 @@ static QString dumpPyErr() {
     return msg;
 }
 
-/* ====== »ý¼ºÀÚ (¹Ýµå½Ã Á¤ÀÇ ÇÊ¿ä) ====== */
+/* ====== ¡íy¨ù¨¬AU (©öY¥ìa¨öA A¢´AC CE¢¯a) ====== */
 PyEvaluator::PyEvaluator(const QString& pyModuleDir,
                          const QString& weight,
                          double score_thresh)
 {
-    // ÃÖ¼Ò ½ºÅÓ: ¸µÅ© È®ÀÎ¿ë
+    // AO¨ùO ¨ö¨¬AO: ¢¬¥ìA¨Ï E¢çAI¢¯e
     if (!Py_IsInitialized()) {
         Py_Initialize();
         PyEval_SaveThread();
@@ -31,13 +31,13 @@ PyEvaluator::PyEvaluator(const QString& pyModuleDir,
 
     PyGILState_STATE g = PyGILState_Ensure();
 
-    // sys.path Ãß°¡
+    // sys.path A©¬¡Æ¢®
     PyObject* sysPath = PySys_GetObject(const_cast<char*>("path"));
     PyObject* pPath = PyUnicode_FromString(pyModuleDir.toUtf8().constData());
     PyList_Append(sysPath, pPath);
     Py_DECREF(pPath);
 
-    // evaluator.EvalSession(weight, score) »ý¼º
+    // evaluator.EvalSession(weight, score) ¡íy¨ù¨¬
     PyObject* pName = PyUnicode_FromString("evaluator");
     PyObject* pModule = PyImport_Import(pName);
     if (!pModule) {
@@ -66,14 +66,14 @@ PyEvaluator::PyEvaluator(const QString& pyModuleDir,
     PyGILState_Release(g);
 }
 
-/* ====== ¼Ò¸êÀÚ (¹Ýµå½Ã Á¤ÀÇ ÇÊ¿ä) ====== */
+/* ====== ¨ùO¢¬eAU (©öY¥ìa¨öA A¢´AC CE¢¯a) ====== */
 PyEvaluator::~PyEvaluator() {
     PyGILState_STATE g = PyGILState_Ensure();
     if (pSession_) { Py_DECREF(pSession_); pSession_ = nullptr; }
     PyGILState_Release(g);
 }
 
-/* ====== inferDir (¹Ýµå½Ã Á¤ÀÇ ÇÊ¿ä) ====== */
+/* ====== inferDir (©öY¥ìa¨öA A¢´AC CE¢¯a) ====== */
 bool PyEvaluator::inferDir(const QString& inputDir,
                            const QString& outputDir,
                            QString* errMsg) {
@@ -104,7 +104,7 @@ bool PyEvaluator::inferDir(const QString& inputDir,
     return true;
 }
 
-/* ====== inferOne (ÀÌ¹Ì ÀÖÀ¸´Ï À¯Áö) ====== */
+/* ====== inferOne (AI©öI AOA¢¬¢¥I A?Ao) ====== */
 bool PyEvaluator::inferOne(const QString& imagePath,
                            const QString& outputDir,
                            QString* outSavedPath,
