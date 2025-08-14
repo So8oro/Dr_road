@@ -1,35 +1,26 @@
-/**
- * Map Service
- *
- * 백엔드의 `/api/map` 엔드포인트를 호출하여
- * 지도 중심 좌표와 반경에 해당하는 훼손 차선 좌표를 조회합니다.
- *
- * 기존 `apiService.js`를 건드리지 않기 위해 별도 파일로 구성했습니다.
- */
-
 const API_BASE_URL = process.env.NODE_ENV === 'production'
   ? process.env.VUE_APP_API_BASE_URL || '/api'
   : '/api'
 
 /**
- * 훼손 차선 좌표 조회
- * @param {number} centerLat - 중심 위도
- * @param {number} centerLng - 중심 경도
- * @param {number} radius - 탐색 반경(미터)
- * @returns {Promise<{status:number,message:string,data:Array<{sectionId:number,data:Array<{latitude:number,longitude:number}>}>}>}
+ * 훼손 차선 좌표 조회 (핀)
+ * @param {number} centerLat
+ * @param {number} centerLng
+ * @param {number} radius
+ * @param {{signal?:AbortSignal}} opts
  */
-export async function fetchDamagedLanes (centerLat, centerLng, radius) {
+export async function fetchDamagedLanes (centerLat, centerLng, radius, opts = {}) {
   const params = new URLSearchParams({
     centerLat: String(centerLat),
     centerLng: String(centerLng),
     radius: String(radius),
   })
 
-  // 백엔드 컨트롤러: GET /map/pin
   const url = `${API_BASE_URL}/map/pin?${params.toString()}`
 
   const response = await fetch(url, {
     headers: { 'Content-Type': 'application/json' },
+    signal: opts.signal, // ✅ Abort 지원
   })
 
   if (!response.ok) {
@@ -45,10 +36,6 @@ export async function fetchDamagedLanes (centerLat, centerLng, radius) {
 
 /**
  * 버블 정보 조회
- * @param {number} centerLat - 중심 위도
- * @param {number} centerLng - 중심 경도
- * @param {number} radius - 탐색 반경(미터)
- * @returns {Promise<{status:number,message:string,data:Array<{city:string,latitude:number,longitude:number,count:number}>}>}
  */
 export async function fetchBubbles (centerLat, centerLng, radius, opts = {}) {
   const params = new URLSearchParams({
@@ -61,7 +48,7 @@ export async function fetchBubbles (centerLat, centerLng, radius, opts = {}) {
 
   const response = await fetch(url, {
     headers: { 'Content-Type': 'application/json' },
-    signal: opts.signal, // AbortController signal
+    signal: opts.signal, // ✅ Abort 지원
   })
 
   if (!response.ok) {
@@ -77,24 +64,16 @@ export async function fetchBubbles (centerLat, centerLng, radius, opts = {}) {
 
 /**
  * 응답을 지도 마커용 좌표 배열로 평탄화
- * 백엔드 응답 예시 구조에 맞춰 `coordinate` 배열을 우선 사용합니다.
- * @param {{data:Array<{sectionId:number,coordinate:Array<{carline_id:number,latitude:number,longitude:number}>}>}} apiResponse
- * @returns {Array<{lat:number,lng:number,sectionId:number,carlineId:number|undefined}>}
  */
 export function normalizeMarkers (apiResponse) {
-  if (!apiResponse?.data) {
-    return []
-  }
+  if (!apiResponse?.data) return []
   const points = []
   for (const section of apiResponse.data) {
     const { sectionId } = section
     const items = section.coordinate || section.coordinates || section.data
     if (Array.isArray(items)) {
       for (const p of items) {
-        if (
-          typeof p?.latitude === 'number'
-          && typeof p?.longitude === 'number'
-        ) {
+        if (typeof p?.latitude === 'number' && typeof p?.longitude === 'number') {
           const carlineId = p.carline_id ?? p.carlineId ?? p.id
           points.push({ lat: p.latitude, lng: p.longitude, sectionId, carlineId })
         }
@@ -104,7 +83,6 @@ export function normalizeMarkers (apiResponse) {
   return points
 }
 
-// src/services/mapService.js
 export async function fetchPinDetail (carlineId, opts = {}) {
   const { signal } = opts
   const url = `${API_BASE_URL}/map/${encodeURIComponent(carlineId)}`
@@ -117,7 +95,6 @@ export async function fetchPinDetail (carlineId, opts = {}) {
   }
 
   const d = body.data ?? body
-  // ✅ 상세는 이 5가지만 정규화
   return {
     carlineId: d.carline_id,
     sectionId: d.section_id,
