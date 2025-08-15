@@ -33,6 +33,8 @@ public class CarlineService {
     private final KakaoApi kakaoApi;
     private final LineImageRepository lineImageRepository;
 
+    private static final double SECTOR_DEG = 0.005d; // 0.005 degrees ≈ 500m cell
+
     @Transactional
     public void receiveCarline(MultipartFile img, EmbedRequestDto requestDto) throws IOException {
 
@@ -67,23 +69,42 @@ public class CarlineService {
         double centerLon = centerLatLon[1];
         log.info("BOX 픽셀좌표처리({},{}) → 위경도({},{})", maxDmgPercBox.x(), maxDmgPercBox.y(), centerLat, centerLon);
 
-        // 캐시 키 (DB + 신규 포함 전체 차선 조회/중복 검증용)
+        // 현재 좌표가 속하는 대표 섹터 키
         String cacheKey = SectorUtils.getSectorKey(centerLat, centerLon);
-        Long sectorId = SectorUtils.sectorKeyToId(cacheKey);
+        long sectorId = SectorUtils.sectorKeyToId(cacheKey);
         if (sectorId < 0) {
             throw new CustomException(ErrorCode.SECTOR_OUT_OF_RANGE, "sectorId: " + sectorId);
         }
-
-        // 신규 데이터 적재 후보 키
         String newKey = cacheKey.replace("sector:", "sector:new:");
 
-        // 중복 검증 (캐시+신규 적재 후보 전체 set 검사)
-        Set<String> cachePoints = redisTemplate.opsForSet().members(cacheKey);
-        Set<String> newPoints = redisTemplate.opsForSet().members(newKey);
-        log.info("[중복 체크] sectorKey: {}, cachePoints: {}, newPoints: {}", cacheKey, cachePoints.size(), newPoints.size());
+        // 1) 반경 100m 내 "모든" 섹터를 계산
+        List<String> sectorKeysIn100m = getSectorKeysWithinRadius(centerLat, centerLon, 100);
 
-        boolean duplicated = false;
-        duplicated = isDuplicated(centerLat, centerLon, cachePoints, duplicated);
+        // 2) 각 섹터의 기존/신규 후보 좌표를 모두 모아 중복 검사 풀을 구성
+        java.util.Set<String> allNearbyPoints = new java.util.HashSet<>();
+        int loadedCacheSets = 0;
+        int loadedNewSets = 0;
+        for (String k : sectorKeysIn100m) {
+            Set<String> s1 = redisTemplate.opsForSet().members(k);
+            if (s1 != null && !s1.isEmpty()) {
+                allNearbyPoints.addAll(s1);
+                loadedCacheSets += s1.size();
+            }
+            String nk = k.replace("sector:", "sector:new:");
+            Set<String> s2 = redisTemplate.opsForSet().members(nk);
+            if (s2 != null && !s2.isEmpty()) {
+                allNearbyPoints.addAll(s2);
+                loadedNewSets += s2.size();
+            }
+
+            // (선택) 섹터 캐시가 비어있다면 DB에서 워밍업할 수 있음
+            // warmUpSectorIfEmpty(k);
+        }
+        log.info("[중복 체크 준비] 반경100m 섹터수={}, cache 합계={}, new 합계={}, 총 비교대상={}",
+                sectorKeysIn100m.size(), loadedCacheSets, loadedNewSets, allNearbyPoints.size());
+
+        // 3) 수신 좌표가 반경 10m 내에 이미 존재하는지 검사 (미터 단위의 정확한 거리 계산)
+        boolean duplicated = isDuplicatedWithinMeters(centerLat, centerLon, allNearbyPoints);
 
         // 신규일 경우만 두 키 모두에 저장
         if (!duplicated) {
@@ -119,23 +140,78 @@ public class CarlineService {
         return box.get(idx);
     }
 
-    private boolean isDuplicated(double centerLat, double centerLon, Set<String> cachePoints, boolean duplicated) {
-        for (String latlon : cachePoints) {
-            String[] split = latlon.split(",");
-            double lat = Double.parseDouble(split[0]);
-            double lon = Double.parseDouble(split[1]);
-            if (isWithinRange(centerLat, centerLon, lat, lon, 0.00001)) {
-                log.debug("[중복] 기존 좌표와 1m 이내: ({},{} <-> {},{})", centerLat, centerLon, lat, lon);
-                duplicated = true;
-                break;
+    /**
+     * 반경 radiusMeters 내에 걸치는 모든 섹터 키를 계산한다.
+     * 셀 크기는 0.005도(약 500m)로 가정한다.
+     */
+    private List<String> getSectorKeysWithinRadius(double centerLat, double centerLon, double radiusMeters) {
+        double dLat = radiusMeters / 111_000d;
+        double dLon = radiusMeters / (111_000d * Math.cos(Math.toRadians(centerLat)));
+
+        double minLat = centerLat - dLat;
+        double maxLat = centerLat + dLat;
+        double minLon = centerLon - dLon;
+        double maxLon = centerLon + dLon;
+
+        int latIdxMin = (int) Math.floor(minLat / SECTOR_DEG);
+        int latIdxMax = (int) Math.floor(maxLat / SECTOR_DEG);
+        int lonIdxMin = (int) Math.floor(minLon / SECTOR_DEG);
+        int lonIdxMax = (int) Math.floor(maxLon / SECTOR_DEG);
+
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        for (int i = latIdxMin; i <= latIdxMax; i++) {
+            for (int j = lonIdxMin; j <= lonIdxMax; j++) {
+                double latSample = i * SECTOR_DEG + 1e-9; // 경계 이슈 방지용 미소 오프셋
+                double lonSample = j * SECTOR_DEG + 1e-9;
+                String key = SectorUtils.getSectorKey(latSample, lonSample);
+                keys.add(key);
             }
         }
-        return duplicated;
+        return new java.util.ArrayList<>(keys);
     }
 
-    private boolean isWithinRange(double lat1, double lon1, double lat2, double lon2, double range) {
-        double dLat = lat1 - lat2;
-        double dLon = lon1 - lon2;
-        return (dLat * dLat + dLon * dLon) <= (range * range);
+    private boolean isDuplicatedWithinMeters(double centerLat, double centerLon, Set<String> points) {
+        if (points == null || points.isEmpty()) return false;
+        for (String latlon : points) {
+            // 신규 적재 후보(JSON)와 캐시 좌표("lat,lon")가 섞여 있으므로 유형 분기
+            if (latlon.indexOf('{') == 0) {
+                // newKey에 저장된 JSON일 가능성: "..., \"latitude\": 37.x, \"longitude\": 127.x ..."
+                try {
+                    com.fasterxml.jackson.databind.JsonNode node = objectMapper.readTree(latlon);
+                    double lat = node.path("latitude").asDouble(Double.NaN);
+                    double lon = node.path("longitude").asDouble(Double.NaN);
+                    if (!Double.isNaN(lat) && !Double.isNaN(lon)) {
+                        if (haversineDistanceMeters(centerLat, centerLon, lat, lon) <= 10.0) {
+                            log.debug("[중복] 기존 좌표와 {}m 이내(JSON): ({},{}) <-> ({},{})", 10.0, centerLat, centerLon, lat, lon);
+                            return true;
+                        }
+                    }
+                } catch (Exception ignore) {
+                    // 파싱 실패 시 무시하고 다음 항목 검사
+                }
+            } else {
+                // 캐시 좌표 "lat,lon"
+                String[] split = latlon.split(",");
+                if (split.length != 2) continue;
+                double lat = Double.parseDouble(split[0]);
+                double lon = Double.parseDouble(split[1]);
+                if (haversineDistanceMeters(centerLat, centerLon, lat, lon) <= 10.0) {
+                    log.debug("[중복] 기존 좌표와 {}m 이내: ({},{}) <-> ({},{})", 10.0, centerLat, centerLon, lat, lon);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private double haversineDistanceMeters(double lat1, double lon1, double lat2, double lon2) {
+        final double R = 6371000.0; // meters
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLon = Math.toRadians(lon2 - lon1);
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
     }
 }
