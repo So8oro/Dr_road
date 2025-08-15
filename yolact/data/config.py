@@ -56,26 +56,10 @@ COCO_LABEL_MAP = { 1:  1,  2:  2,  3:  3,  4:  4,  5:  5,  6:  6,  7:  7,  8:  8
 
 # Mapillary category names in order of their “id” fields
 MAPILLARY_CLASSES = (
-    "Crosswalk - Plain",
-    "Lane Marking - Dashed Line",
-    "Lane Marking - Straight Line",
-    "Lane Marking - Zigzag Line",
-    "Lane Marking - Arrow (Left)",
-    "Lane Marking - Arrow (Other)",
-    "Lane Marking - Arrow (Right)",
-    "Lane Marking - Arrow (Split Left or Straight)",
-    "Lane Marking - Arrow (Split Right or Straight)",
-    "Lane Marking - Arrow (Straight)",
-    "Lane Marking - Crosswalk",
-    "Lane Marking - Give Way (Row)",
-    "Lane Marking - Give Way (Single)",
-    "Lane Marking - Hatched (Chevron)",
-    "Lane Marking - Hatched (Diagonal)",
-    "Lane Marking - Other",
-    "Lane Marking - Stop Line",
-    "Lane Marking - Symbol (Bicycle)",
-    "Lane Marking - Symbol (Other)",
-    "Lane Marking - Text"
+    "Continuous",
+    "Dashed",
+    "Zebra",
+    "Text"
 )
 
 # Mapping from original Mapillary category ID to the zero-based index into MAPILLARY_CLASSES (plus 1 for one-based)
@@ -83,23 +67,7 @@ MAPILLARY_LABEL_MAP = {
     1:  1,
     2:  2,
     3:  3,
-    4:  4,
-    5:  5,
-    6:  6,
-    7:  7,
-    8:  8,
-    9:  9,
-    10: 10,
-    11: 11,
-    12: 12,
-    13: 13,
-    14: 14,
-    15: 15,
-    16: 16,
-    17: 17,
-    18: 18,
-    19: 19,
-    20: 20
+    4:  4
 }
 
 # Mapillary category names in order of their “id” fields
@@ -630,7 +598,7 @@ coco_base_config = Config({
     # Flip the image vertically with a probability of 1/2
     'augment_random_flip': False,
     # With uniform probability, rotate the image [0,90,180,270] degrees
-    'augment_random_rot90': False,
+    'augment_random_rot90': True,
 
     # Discard detections with width and height smaller than this (in absolute width and height)
     'discard_box_width': 4 / 550,
@@ -894,7 +862,7 @@ yolact_resnet50_pascal_config = yolact_resnet50_config.copy({
     'dataset': pascal_sbd_dataset,
     'num_classes': len(pascal_sbd_dataset.class_names) + 1,
 
-    'max_iter': 120000,
+    'max_iter': 300000,
     'lr_steps': (60000, 100000),
     
     'backbone': yolact_resnet50_config.backbone.copy({
@@ -908,7 +876,7 @@ yolact_mapillary_config = yolact_base_config.copy({
     'dataset' : mapillary_dataset,
     'num_classes': len(mapillary_dataset.class_names)+1,
     
-    'lr_steps':(150000, 220000, 270000, 290000),
+    'lr_steps':(160000, 230000, 270000, 290000),
     'max_iter': 300000
 })
 
@@ -927,7 +895,7 @@ yolact_mapillary_darknet_config = yolact_darknet53_config.copy({
     'num_classes': len(mapillary_dataset.class_names)+1,
 
     'lr_steps':(60000,80000,90000),
-    'max_iter': 100000
+    'max_iter': 300000
 })
 
 # ----------------------- YOLACT++ CONFIGS ----------------------- #
