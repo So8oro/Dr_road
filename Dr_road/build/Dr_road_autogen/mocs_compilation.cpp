@@ -2,5 +2,6 @@
 #include "EWIEGA46WW/moc_calendar.cpp"
 #include "EWIEGA46WW/moc_camera_handler.cpp"
 #include "EWIEGA46WW/moc_gps_handler.cpp"
+#include "EWIEGA46WW/moc_inference_thread.cpp"
 #include "EWIEGA46WW/moc_magnetometer_handler.cpp"
 #include "EWIEGA46WW/moc_mainwindow.cpp"

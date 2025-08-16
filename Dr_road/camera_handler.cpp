@@ -6,13 +6,13 @@
 #include <opencv2/opencv.hpp>
 
 void CameraThread::run() {
-    // ÀÔ·Â/Ãâ·Â Æú´õ´Â ¿ªÇÒ¸¸ ºÐ¸® (Ãß·ÐÀº MainWindow¿¡¼­ outputdir »ç¿ë)
-    const QString inputDir = "/home/ssafy/result/image/input";      // Ãß·Ð¿ë ÀÔ·Â Æú´õ
+    // AO¡¤A/Aa¡¤A ¨¡u¢¥o¢¥A ¢¯¨£CO¢¬¢¬ ¨¬¨¢¢¬¢ç (A©¬¡¤¨¢A¨¬ MainWindow¢¯¢®¨ù¡© outputdir ¡íc¢¯e)
+    const QString inputDir = "/home/ssafy/result/image/input";      // A©¬¡¤¨¢¢¯e AO¡¤A ¨¡u¢¥o
     QDir().mkpath(inputDir);
 
-    // µð½ºÇÃ·¹ÀÌ¿ë: UI¿¡¼­ ¹Ù·Î º¸¿©ÁÙ ÇÁ·¹ÀÓ
+    // ¥ì©£¨ö¨¬CA¡¤©öAI¢¯e: UI¢¯¢®¨ù¡© ©öU¡¤I ¨¬¢¬¢¯¨ÏAU CA¡¤©öAO
     if (!cap.open(0, cv::CAP_V4L2)) {
-        qDebug() << "[ERROR] Ä«¸Þ¶ó ¿­±â ½ÇÆÐ";
+        qDebug() << "[ERROR] A¡ì¢¬¨­¢Òo ¢¯¡©¡¾a ¨öC¨¡¨¢";
         return;
     }
     cap.set(cv::CAP_PROP_FRAME_WIDTH, 720);
@@ -32,7 +32,7 @@ void CameraThread::run() {
             continue;
         }
 
-        // UI¿¡ ½Ç½Ã°£ Ç¥½Ã
+        // UI¢¯¢® ¨öC¨öA¡Æ¡Ì C¡Í¨öA
         static bool printedResolution = false;
         if (!printedResolution) {
             qDebug() << "[INFO] First frame:" << frame.cols << "x" << frame.rows;
@@ -40,21 +40,21 @@ void CameraThread::run() {
         }
         emit frameReady(convertToQImage(frame));
 
-        // 2ÃÊ¸¶´Ù ÇÑ Àå¾¿ ÀÔ·Â Æú´õ¿¡ ÀúÀå (MainWindowÀÇ inferDir°¡ ÁÖ±âÀûÀ¸·Î Ã³¸®)
-        if (saveThrottle.elapsed() > 1000) { // 1ÃÊ
+        // 2AE¢¬¢Ò¢¥U CN Aa¨ú¢¯ AO¡¤A ¨¡u¢¥o¢¯¢® AuAa (MainWindowAC inferDir¡Æ¢® AO¡¾aAuA¢¬¡¤I A©ø¢¬¢ç)
+        if (saveThrottle.elapsed() > 1000) { // 1AE
             saveThrottle.restart();
 
             const QString fname = QString("frame.jpg");
             const QString fpath = inputDir + "/" + fname;
 
             if (cv::imwrite(fpath.toStdString(), frame)) {
-                emit imageSaved(fpath);  // ¡ç ÀúÀå Á÷ÈÄ ½Ã±×³Î ¹ßÇà
+                emit imageSaved(fpath);  // ¢®c AuAa A¡ÀEA ¨öA¡¾¡¿©øI ©ö©¬Ca
             } else {
-                qDebug() << "[WARN] ÇÁ·¹ÀÓ ÀúÀå ½ÇÆÐ:" << fpath;
+                qDebug() << "[WARN] CA¡¤©öAO AuAa ¨öC¨¡¨¢:" << fpath;
             }
         }
 
-        QThread::msleep(16); // ~60 FPS Ä¸Ã³ ·çÇÁ
+        QThread::msleep(16); // ~60 FPS A¢¬A©ø ¡¤cCA
     }
 }
 
@@ -65,12 +65,12 @@ cv::Mat CameraThread::getCameraFrame() {
 }
 
 QImage CameraThread::convertToQImage(const cv::Mat& mat) {
-    // BGR 3Ã¤³Î °¡Á¤
+    // BGR 3A¢´©øI ¡Æ¢®A¢´
     return QImage(mat.data, mat.cols, mat.rows, mat.step, QImage::Format_RGB888).rgbSwapped();
 }
 
 CameraThread::CameraThread(QObject *parent)
     : QThread(parent)
 {
-    // Ä«¸Þ¶ó ÃÊ±âÈ­´Â run()¿¡¼­ ¼öÇà
+    // A¡ì¢¬¨­¢Òo AE¡¾aE¡©¢¥A run()¢¯¢®¨ù¡© ¨ùoCa
 }

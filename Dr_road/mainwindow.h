@@ -25,7 +25,7 @@ public:
     ~MainWindow();
 
 private slots:
-    //void updateFrame();  // Ä«¸Þ¶ó ÇÁ·¹ÀÓ ¾÷µ¥ÀÌÆ®¿ë ½½·Ô
+    //void updateFrame();  // A¡ì¢¬¨­¢Òo CA¡¤©öAO ¨ú¡À¥ì¡ÍAI¨¡¢ç¢¯e ¨ö¨ö¡¤O
     void onDefectDetected(const QImage &img, const QString& imagePath);
     void onFrameReady(const QImage &img);
     void updateDateTime();

@@ -14,6 +14,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/Dr_road.dir/gps_handler.cpp.o.d"
   "CMakeFiles/Dr_road.dir/i2c_helper.cpp.o"
   "CMakeFiles/Dr_road.dir/i2c_helper.cpp.o.d"
+  "CMakeFiles/Dr_road.dir/inference_thread.cpp.o"
+  "CMakeFiles/Dr_road.dir/inference_thread.cpp.o.d"
   "CMakeFiles/Dr_road.dir/mag_module.cpp.o"
   "CMakeFiles/Dr_road.dir/mag_module.cpp.o.d"
   "CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.o"

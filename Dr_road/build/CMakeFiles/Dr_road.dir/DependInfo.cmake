@@ -14,6 +14,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/ssafy/1340574/S13P11A104/Dr_road/camera_handler.cpp" "CMakeFiles/Dr_road.dir/camera_handler.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/camera_handler.cpp.o.d"
   "/home/ssafy/1340574/S13P11A104/Dr_road/gps_handler.cpp" "CMakeFiles/Dr_road.dir/gps_handler.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/gps_handler.cpp.o.d"
   "/home/ssafy/1340574/S13P11A104/Dr_road/i2c_helper.cpp" "CMakeFiles/Dr_road.dir/i2c_helper.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/i2c_helper.cpp.o.d"
+  "/home/ssafy/1340574/S13P11A104/Dr_road/inference_thread.cpp" "CMakeFiles/Dr_road.dir/inference_thread.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/inference_thread.cpp.o.d"
   "/home/ssafy/1340574/S13P11A104/Dr_road/mag_module.cpp" "CMakeFiles/Dr_road.dir/mag_module.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/mag_module.cpp.o.d"
   "/home/ssafy/1340574/S13P11A104/Dr_road/magnetometer_handler.cpp" "CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/magnetometer_handler.cpp.o.d"
   "/home/ssafy/1340574/S13P11A104/Dr_road/main.cpp" "CMakeFiles/Dr_road.dir/main.cpp.o" "gcc" "CMakeFiles/Dr_road.dir/main.cpp.o.d"

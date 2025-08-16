@@ -94,6 +94,7 @@ void MagThread::run() {
             int offset_x = -85;//-159.5;;
             int offset_y = -30;//10;//157.5;
 
+
             float ax = (float)ax_raw;
             float ay = (float)ay_raw;
             float az = (float)az_raw;

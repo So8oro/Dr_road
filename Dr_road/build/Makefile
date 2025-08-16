@@ -286,6 +286,30 @@ i2c_helper.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/i2c_helper.cpp.s
 .PHONY : i2c_helper.cpp.s
 
+inference_thread.o: inference_thread.cpp.o
+.PHONY : inference_thread.o
+
+# target to build an object file
+inference_thread.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/inference_thread.cpp.o
+.PHONY : inference_thread.cpp.o
+
+inference_thread.i: inference_thread.cpp.i
+.PHONY : inference_thread.i
+
+# target to preprocess a source file
+inference_thread.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/inference_thread.cpp.i
+.PHONY : inference_thread.cpp.i
+
+inference_thread.s: inference_thread.cpp.s
+.PHONY : inference_thread.s
+
+# target to generate assembly for a file
+inference_thread.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Dr_road.dir/build.make CMakeFiles/Dr_road.dir/inference_thread.cpp.s
+.PHONY : inference_thread.cpp.s
+
 mag_module.o: mag_module.cpp.o
 .PHONY : mag_module.o
 
@@ -458,6 +482,9 @@ help:
 	@echo "... i2c_helper.o"
 	@echo "... i2c_helper.i"
 	@echo "... i2c_helper.s"
+	@echo "... inference_thread.o"
+	@echo "... inference_thread.i"
+	@echo "... inference_thread.s"
 	@echo "... mag_module.o"
 	@echo "... mag_module.i"
 	@echo "... mag_module.s"

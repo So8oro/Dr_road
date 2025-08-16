@@ -471,6 +471,9 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../gps_handler.h \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/QString \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/qstring.h \
+ /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/moc_inference_thread.cpp \
+ /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../inference_thread.h \
+ /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../py_evaluator.h \
  /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/moc_magnetometer_handler.cpp \
  /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../magnetometer_handler.h \
  /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/moc_mainwindow.cpp \
@@ -486,5 +489,4 @@ CMakeFiles/Dr_road.dir/Dr_road_autogen/mocs_compilation.cpp.o: \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/QDate \
  /usr/include/aarch64-linux-gnu/qt5/QtCore/QTime \
  /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../gps_handler.h \
- /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../camera_handler.h \
- /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../py_evaluator.h
+ /home/ssafy/1340574/S13P11A104/Dr_road/build/Dr_road_autogen/EWIEGA46WW/../../../camera_handler.h

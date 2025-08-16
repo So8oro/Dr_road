@@ -57,6 +57,8 @@ set(PROJECT_SOURCES
     python_bridge.h
     py_evaluator.cpp
     py_evaluator.h
+    inference_thread.cpp
+    inference_thread.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -100,6 +102,6 @@ add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(Dr_road)
 
-
+target_sources(your_app PRIVATE infer_worker.cpp infer_worker.h)
 target_include_directories(Dr_road PRIVATE ${Python3_INCLUDE_DIRS})
 endif()

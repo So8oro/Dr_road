@@ -202,6 +202,12 @@
 			null
 		],
 		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/inference_thread.h",
+			"MU",
+			"EWIEGA46WW/moc_inference_thread.cpp",
+			null
+		],
+		[
 			"/home/ssafy/1340574/S13P11A104/Dr_road/json.hpp",
 			"MU",
 			"EWIEGA46WW/moc_json.cpp",
@@ -315,6 +321,11 @@
 		],
 		[ "/home/ssafy/1340574/S13P11A104/Dr_road/gps_handler.cpp", "MU", null ],
 		[ "/home/ssafy/1340574/S13P11A104/Dr_road/i2c_helper.cpp", "MU", null ],
+		[
+			"/home/ssafy/1340574/S13P11A104/Dr_road/inference_thread.cpp",
+			"MU",
+			null
+		],
 		[ "/home/ssafy/1340574/S13P11A104/Dr_road/mag_module.cpp", "MU", null ],
 		[
 			"/home/ssafy/1340574/S13P11A104/Dr_road/magnetometer_handler.cpp",
