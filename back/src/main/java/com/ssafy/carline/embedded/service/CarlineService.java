@@ -137,6 +137,7 @@ public class CarlineService {
                 maxDmgPerc = box.get(i).dmgPerc();
             }
         }
+        log.info("최대 훼손도!!!!!!: {}", maxDmgPerc);
         return box.get(idx);
     }
 
