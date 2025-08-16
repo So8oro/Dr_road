@@ -4,7 +4,7 @@
       :auto-radius="true"
       :bubbles="bubbles"
       :center="center"
-      :level="9"
+      :level="8"
       :markers="markers"
       :show-radius="false"
       @center-changed="onCenterChanged"
@@ -57,7 +57,7 @@ const MODE_RADIUS_THRESHOLD = 4000
 const RELOAD_DEBOUNCE = 250
 
 /** 자동 새로고침(ms). 필요시 조정 */
-const AUTO_REFRESH_MS = 10000
+const AUTO_REFRESH_MS = 5000
 let autoTimer = null
 
 const center = ref({ lat: 37.5665, lng: 126.978 })
