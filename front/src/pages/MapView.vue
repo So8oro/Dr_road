@@ -45,7 +45,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import KakaoMap from '@/components/map/KakaoMap.vue'
 import PinDetailPanel from '@/components/map/PinDetailPanel.vue'
 import { fetchBubbles, fetchDamagedLanes, fetchPinDetail, normalizeMarkers } from '@/services/mapService'
@@ -55,6 +55,10 @@ import { useMapStore } from '@/stores/map'
 const MODE_RADIUS_THRESHOLD = 4000
 /** 디바운스(ms): 드래그/줌 종료 후 N ms 뒤에 조회 */
 const RELOAD_DEBOUNCE = 250
+
+/** 자동 새로고침(ms). 필요시 조정 */
+const AUTO_REFRESH_MS = 10000
+let autoTimer = null
 
 const center = ref({ lat: 37.5665, lng: 126.978 })
 const radius = ref(500)
@@ -172,6 +176,24 @@ async function onMarkerClick (point) {
     mapStore.setDetailLoading(false)
   }
 }
+
+// 페이지 진입 시 자동 새로고침 시작
+onMounted(() => {
+  // 중복 타이머 방지
+  if (autoTimer) clearInterval(autoTimer)
+  autoTimer = setInterval(() => {
+    // 로딩 중일 때는 건너뛰어 불필요한 취소를 줄임
+    if (!loading.value) reload()
+  }, AUTO_REFRESH_MS)
+})
+
+// 페이지 이탈 시 정리
+onBeforeUnmount(() => {
+  if (autoTimer) {
+    clearInterval(autoTimer)
+    autoTimer = null
+  }
+})
 
 // 첫 로드 시 1회 조회
 reload()
