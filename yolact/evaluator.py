@@ -17,7 +17,7 @@ class EvalSession:
     """Session class for C++ integration - handles model loading and inference"""
     
     def __init__(self, config='yolact_mapillary_config', 
-                 weights_path='weights/yolact_mapillary_101_100000.pth', cuda=True):
+                 weights_path='weights/yolact_mapillary_153_150000.pth', cuda=True):
         """
         Initialize the evaluation session and load the model
         
@@ -31,7 +31,7 @@ class EvalSession:
         self.weights_path = weights_path
         
         # Class configuration
-        self.class_names = {
+        self.class_names = { 
             1: "Continuous",
             2: "Dashed", 
             3: "Zebra",
@@ -48,6 +48,9 @@ class EvalSession:
         
         # Damage threshold
         self.damage_threshold = 0.10
+        
+        # Border exclusion distance (pixels)
+        self.border_exclusion_distance = 5
         
         # Set configuration
         set_cfg(config)
@@ -204,7 +207,7 @@ class EvalSession:
                 contours, _ = cv2.findContours(paint_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
                 cv2.drawContours(debug_img, contours, -1, (255, 0, 0), 2)  # Blue
                 
-                # Detect damage
+                # Detect damage (with border exclusion)
                 damage_mask, damage_ratio = self.detect_damage(img_resized, paint_mask)
                 
                 # Draw damage on debug image (red, fully opaque)
@@ -476,10 +479,41 @@ class EvalSession:
         
         return result_mask
     
+    def create_border_exclusion_mask(self, paint_mask, distance=5):
+        """
+        Create a mask that excludes pixels within 'distance' pixels from the border of paint_mask
+        
+        Args:
+            paint_mask: Binary mask of paint area
+            distance: Distance in pixels from border to exclude
+            
+        Returns:
+            Binary mask where True means the pixel should be excluded from damage detection
+        """
+        if np.sum(paint_mask) == 0:
+            return np.zeros_like(paint_mask, dtype=bool)
+        
+        # Create distance transform from the edges
+        # First, get the inverted mask (background)
+        inverted_mask = 255 - paint_mask
+        
+        # Calculate distance transform from the background
+        dist_transform = cv2.distanceTransform(paint_mask, cv2.DIST_L2, 5)
+        
+        # Create exclusion mask: exclude pixels within 'distance' from border
+        border_exclusion_mask = dist_transform <= distance
+        
+        return border_exclusion_mask
+    
     def detect_damage(self, img, paint_mask):
-        """Detect damaged areas within painted region"""
+        """Detect damaged areas within painted region, excluding border areas"""
         if np.sum(paint_mask) == 0:
             return np.zeros_like(paint_mask), 0.0
+        
+        # Create border exclusion mask
+        border_exclusion_mask = self.create_border_exclusion_mask(
+            paint_mask, self.border_exclusion_distance
+        )
         
         masked_img = cv2.bitwise_and(img, img, mask=paint_mask)
         
@@ -488,11 +522,18 @@ class EvalSession:
         
         gray = cv2.cvtColor(masked_img, cv2.COLOR_BGR2GRAY)
         
-        bright_mask = (paint_mask > 0) & (v >= 50)
+        # Calculate brightness threshold using only non-border pixels
+        paint_pixels_mask = (paint_mask > 0) & (~border_exclusion_mask)
+        
+        if np.sum(paint_pixels_mask) == 0:
+            # If all pixels are near border, fall back to original logic
+            paint_pixels_mask = paint_mask > 0
+        
+        bright_mask = paint_pixels_mask & (v >= 50)
         bright_pixels = gray[bright_mask]
         
         if len(bright_pixels) == 0:
-            paint_pixels = gray[paint_mask > 0]
+            paint_pixels = gray[paint_pixels_mask]
             if len(paint_pixels) == 0:
                 return np.zeros_like(paint_mask), 0.0
             mean_brightness = np.mean(paint_pixels)
@@ -500,12 +541,18 @@ class EvalSession:
             mean_brightness = np.mean(bright_pixels)
         
         threshold = mean_brightness * 0.8
-        damage_mask = np.zeros_like(paint_mask)
-        damage_mask[(paint_mask > 0) & (gray < threshold)] = 255
         
-        paint_area = np.sum(paint_mask > 0)
+        # Detect damage pixels
+        potential_damage_mask = (paint_mask > 0) & (gray < threshold)
+        
+        # Exclude border pixels from damage detection
+        damage_mask = np.zeros_like(paint_mask)
+        damage_mask[potential_damage_mask & (~border_exclusion_mask)] = 255
+        
+        # Calculate damage ratio excluding border area
+        valid_paint_area = np.sum(paint_pixels_mask)
         damage_area = np.sum(damage_mask > 0)
-        damage_ratio = damage_area / paint_area if paint_area > 0 else 0.0
+        damage_ratio = damage_area / valid_paint_area if valid_paint_area > 0 else 0.0
         damage_ratio = max(0.0, min(1.0, damage_ratio))
         
         return damage_mask, damage_ratio
@@ -517,7 +564,7 @@ def main():
                         help='Path to input image')
     parser.add_argument('--config', default='yolact_mapillary_config', type=str,
                         help='Config to use')
-    parser.add_argument('--weights', default='weights/yolact_mapillary_101_100000.pth', type=str,
+    parser.add_argument('--weights', default='weights/yolact_mapillary_153_150000.pth', type=str,
                         help='Path to model weights')
     parser.add_argument('--output', default='output', type=str,
                         help='Output directory')
@@ -553,7 +600,7 @@ def main():
 
 # For C++ integration
 def create_session(config='yolact_mapillary_config', 
-                  weights_path='weights/yolact_mapillary_101_100000.pth',
+                  weights_path='weights/yolact_mapillary_153_150000.pth',
                   cuda=True):
     """Create and return an EvalSession instance for C++ use"""
     return EvalSession(config=config, weights_path=weights_path, cuda=cuda)
