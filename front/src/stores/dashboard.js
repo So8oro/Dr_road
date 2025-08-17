@@ -65,7 +65,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
 
       // Load statistics for selected region with new API format
       const selectedRegion = regionsStore.selectedRegion
-      await statisticsStore.fetchAllStatistics('city', selectedRegion?.name || '강남구')
+      await statisticsStore.fetchAllStatistics(selectedRegion?.type || 'city', selectedRegion?.name || '강남구')
 
       console.log('Dashboard initialized successfully')
     } catch (error_) {
@@ -91,7 +91,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
 
       // Refresh all statistics with new API format
       const region = regionsStore.selectedRegion
-      await statisticsStore.fetchAllStatistics('city', region?.name || '강남구')
+      await statisticsStore.fetchAllStatistics(region?.type || 'city', region?.name || '강남구')
 
       console.log('Dashboard refreshed for region:', region?.name || '강남구')
     } catch (error_) {
@@ -133,7 +133,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
       regionsStore.updateSelectedRegion(region)
 
       // Refresh all statistics for new region
-      await statisticsStore.fetchAllStatistics('city', region?.name || '강남구')
+      await statisticsStore.fetchAllStatistics(region?.type || 'city', region?.name || '강남구')
 
       console.log('Region changed to:', region?.name)
     } catch (error_) {

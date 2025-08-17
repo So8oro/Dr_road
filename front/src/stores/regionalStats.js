@@ -128,7 +128,7 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
       const categoryMap = new Map()
 
       for (const item of state.rawData) {
-        for (const categoryData of item.list) {
+        for (const categoryData of item.categories) {
           if (!categoryMap.has(categoryData.category)) {
             categoryMap.set(categoryData.category, [])
           }
@@ -138,10 +138,10 @@ export const useRegionalStatsStore = defineStore('regionalStats', {
 
       // 결함 유형별 색상 정의
       const categoryColors = {
-        carline: '#FF6384', // Red
-        crosswalk: '#36A2EB', // Blue
-        blackice: '#FFCE56', // Yellow
-        pothole: '#4BC0C0', // Teal
+        CONTINUOUS: '#FF6384', // Red
+        DASHED: '#36A2EB', // Blue
+        ZEBRA: '#FFCE56', // Yellow
+        TEXT: '#4BC0C0', // Teal
       }
 
       // 데이터셋 생성

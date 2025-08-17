@@ -21,11 +21,6 @@ const routes = [
         name: 'Map',
         component: () => import('@/pages/MapView.vue'),
       },
-      {
-        path: 'sample',
-        name: 'Sample',
-        component: () => import('@/pages/SampleView.vue'),
-      },
     ],
   },
 ]

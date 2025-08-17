@@ -147,7 +147,7 @@
       const region = appStore.selectedRegion
 
       if (region && region.name) {
-        await statisticsStore.fetchDefectTypeStats('city', region.name, status, startDate, endDate)
+        await statisticsStore.fetchDefectTypeStats(region.type || 'city', region.name, status, startDate, endDate)
       }
     } catch (error_) {
       console.error('Failed to fetch defect type stats:', error_)

@@ -33,6 +33,17 @@ export const useDailyStatsStore = defineStore('dailyStats', {
   }),
 
   getters: {
+    // 안전한 숫자 변환 유틸 (문자열 '1,234' 같은 경우도 처리)
+    toSafeNumber: () => (value) => {
+      if (typeof value === 'number' && Number.isFinite(value)) return value
+      if (typeof value === 'string') {
+        const normalized = value.replace(/,/g, '')
+        const parsed = Number.parseFloat(normalized)
+        return Number.isFinite(parsed) ? parsed : 0
+      }
+      const num = Number(value)
+      return Number.isFinite(num) ? num : 0
+    },
     // 현재 지역 정보 (app store에서 가져옴)
     currentRegion: () => {
       const appStore = useAppStore()
@@ -107,6 +118,16 @@ export const useDailyStatsStore = defineStore('dailyStats', {
 
     // 차트용 데이터 변환
     processedChartData: state => {
+      const toNumber = (value) => {
+        if (typeof value === 'number' && Number.isFinite(value)) return value
+        if (typeof value === 'string') {
+          const normalized = value.replace(/,/g, '')
+          const parsed = Number.parseFloat(normalized)
+          return Number.isFinite(parsed) ? parsed : 0
+        }
+        const num = Number(value)
+        return Number.isFinite(num) ? num : 0
+      }
       if (!state.rawData || state.rawData.length === 0) {
         return {
           labels: [],
@@ -123,8 +144,22 @@ export const useDailyStatsStore = defineStore('dailyStats', {
         })
       })
 
-      const newData = state.rawData.map(item => item.new)
-      const completeData = state.rawData.map(item => item.complete)
+      const newData = state.rawData.map(item => {
+        const value = item.new !== undefined
+          ? item.new
+          : (item.new_count !== undefined
+            ? item.new_count
+            : (item.newCount !== undefined ? item.newCount : item.newly))
+        return toNumber(value)
+      })
+      const completeData = state.rawData.map(item => {
+        const value = item.complete !== undefined
+          ? item.complete
+          : (item.complete_count !== undefined
+            ? item.complete_count
+            : item.completeCount)
+        return toNumber(value)
+      })
 
       return {
         labels,

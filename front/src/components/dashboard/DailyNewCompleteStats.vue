@@ -235,6 +235,13 @@
     // 새 차트 생성
     const ctx = chartCanvas.value.getContext('2d')
 
+    // 동적으로 y축 최대값 계산 (데이터의 10% 여유)
+    const computedMaxY = Math.max(
+      0,
+      ...newData.map(v => Number(v) || 0),
+      ...completeData.map(v => Number(v) || 0),
+    )
+
     chartInstance = new Chart(ctx, {
       type: 'line',
       data: {
@@ -312,9 +319,12 @@
             ticks: { color: '#6B7280' },
           },
           y: {
+            type: 'linear',
             display: true,
             title: { display: true, text: '건수', color: '#374151', font: { weight: '600' } },
             beginAtZero: true,
+            min: 0,
+            max: Math.max(1, Math.ceil((Number.isFinite(computedMaxY) ? computedMaxY : 0) * 1.1)),
             grid: { color: 'rgba(148,163,184,.25)', drawBorder: false },
             ticks: { color: '#6B7280' },
           },

@@ -431,7 +431,7 @@ export const handlers = [
   }),
 
   // 기간 누적 통계 API
-  http.post('/api/stat/period/', async ({ request }) => {
+  http.post('/api/stat/period', async ({ request }) => {
     await simulateDelay()
 
     // 랜덤 에러 시뮬레이션

@@ -125,7 +125,7 @@ export const apiService = {
    * @returns {Promise<Object>} 기간 누적 통계 데이터
    */
   async getPeriodStatistics (locType, location, startDate, endDate) {
-    return apiRequest('/stat/period/', {
+    return apiRequest('/stat/period', {
       method: 'POST',
       body: JSON.stringify({
         loc_type: locType,

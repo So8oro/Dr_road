@@ -17,16 +17,16 @@
 
 <template>
   <div class="filter-controls">
-    <v-row :class="['g-4', { 'no-wrap-desktop': forceSingleRow }]" align="center" no-gutters>
+    <v-row align="center" :class="['g-4', { 'no-wrap-desktop': forceSingleRow }]" no-gutters>
       <v-col
         v-for="filter in filterList"
         :key="filter.key"
+        class="filter-col"
         :cols="filter.cols || 12"
         :data-filter-key="filter.key"
         :lg="filter.lg"
         :md="filter.md"
         :sm="filter.sm || 4"
-        class="filter-col"
       >
         <!-- 일간 선택시 날짜 선택기 -->
         <v-text-field
@@ -52,7 +52,9 @@
           :chips="filter.chips"
           :clearable="filter.clearable"
           :density="filter.density || 'compact'"
+          class="filter-select"
           :disabled="loading || filter.disabled"
+          hide-details="auto"
           :item-title="filter.itemTitle || 'label'"
           :item-value="filter.itemValue || 'value'"
           :items="getItems(filter)"
@@ -62,8 +64,6 @@
           :multiple="filter.multiple"
           :placeholder="filter.placeholder"
           :variant="filter.variant || 'outlined'"
-          class="filter-select"
-          hide-details="auto"
           @update:model-value="handleFilterChange(filter.key, $event)"
         >
           <!-- Custom prepend icon slot -->
