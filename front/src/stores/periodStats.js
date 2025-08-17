@@ -123,8 +123,8 @@ export const usePeriodStatsStore = defineStore('periodStats', {
         })
       })
 
-      const completeData = state.rawData.map(item => item.complete)
-      const incompleteData = state.rawData.map(item => item.incomplete)
+      const completeData = state.rawData.map(item => Number(item.complete) || 0)
+      const incompleteData = state.rawData.map(item => Number(item.incomplete) || 0)
 
       return {
         labels,
