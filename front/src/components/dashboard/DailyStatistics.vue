@@ -89,7 +89,7 @@
         </v-row>
 
         <!-- Summary -->
-        <v-divider class="my-4" />
+        <!-- <v-divider class="my-4" />
         <div class="summary-section text-center">
           <p class="text-h6 mb-2">
             총 이슈: <strong>{{ totalIssues }}</strong>
@@ -97,7 +97,7 @@
           <p class="text-body-2 text-grey">
             {{ region?.description || '지역을 선택하세요' }}
           </p>
-        </div>
+        </div> -->
       </v-card-text>
     </v-card>
   </div>

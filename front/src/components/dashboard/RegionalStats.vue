@@ -24,7 +24,7 @@
 
     <!-- Main Content -->
     <div v-else>
-      <h3>지역별 통계</h3>
+      <!-- <h3>지역별 통계</h3> -->
 
       <!-- District Type Message -->
       <div v-if="store.isDistrictType" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
@@ -45,14 +45,14 @@
         />
 
         <!-- Request Info -->
-        <div>
+        <!-- <div>
           <h4>요청 정보:</h4>
           <pre>{{ JSON.stringify(requestInfo, null, 2) }}</pre>
-        </div>
+        </div> -->
 
         <!-- Response Data -->
         <div>
-          <h4>응답 데이터:</h4>
+          <!-- <h4>응답 데이터:</h4> -->
 
           <!-- Chart Visualization -->
           <div style="margin-bottom: 20px;">
@@ -107,10 +107,10 @@
             </div>
           </div>
 
-          <pre>{{ JSON.stringify(store.chartData, null, 2) }}</pre>
+          <!-- <pre>{{ JSON.stringify(store.chartData, null, 2) }}</pre> -->
 
           <!-- 변경 사항 확인용 -->
-          <div v-if="store.chartData.length > 0" style="margin-top: 10px; padding: 10px; background: #202124; border-radius: 4px;">
+          <!-- <div v-if="store.chartData.length > 0" style="margin-top: 10px; padding: 10px; background: #202124; border-radius: 4px;">
             <strong>🔍 데이터 변화 확인:</strong><br>
             <span v-for="(item, index) in store.chartData" :key="index">
               {{ item.location }}:
@@ -120,26 +120,26 @@
               </span>
               <br>
             </span>
-          </div>
+          </div> -->
         </div>
 
         <!-- Filters State -->
-        <div>
+        <!-- <div>
           <h4>현재 필터:</h4>
           <pre>{{ JSON.stringify(store.filters, null, 2) }}</pre>
-        </div>
+        </div> -->
 
         <!-- Region Info -->
-        <div>
+        <!-- <div>
           <h4>선택된 지역:</h4>
           <pre>{{ JSON.stringify(store.currentRegion, null, 2) }}</pre>
-        </div>
+        </div> -->
 
         <!-- Date Range -->
-        <div>
+        <!-- <div>
           <h4>계산된 날짜 범위:</h4>
           <pre>{{ JSON.stringify(store.dateRange, null, 2) }}</pre>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>
