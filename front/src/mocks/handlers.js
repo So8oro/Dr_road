@@ -44,27 +44,43 @@ const generateLocalStats = () => {
 
 /**
  * 지역별 통계 데이터 생성 (API 명세 준수)
+ * - province → 하위 city 목록 기준으로 집계
+ * - city → 하위 district 목록 기준으로 집계
+ * @param {string} locType - 지역 타입 (province | city)
  * @param {string} location - 지역명
  * @param {string} status - 상태 (complete, new, incomplete)
  * @param {string} startDate - 시작 날짜
  * @param {string} endDate - 종료 날짜
  * @returns {Array} API 명세에 맞는 지역별 통계 데이터
  */
-const generateRegionalStats = (location, status, startDate, endDate) => {
-  console.log('🎭 지역별 통계 Mock 데이터 생성:', { location, status, startDate, endDate })
+const generateRegionalStats = (locType, location, status, startDate, endDate) => {
+  console.log('🎭 지역별 통계 Mock 데이터 생성:', { locType, location, status, startDate, endDate })
 
-  // 지역별 하위 동 목록 생성 (예: 강남구 → 압구정동, 신사동 등)
-  const subLocations = [
-    '압구정동', '신사동', '논현동', '역삼동', '도곡동',
-    '개포동', '대치동', '삼성동', '청담동', '수서동',
-  ]
+  // locType에 따라 하위 지역 목록 생성
+  let subLocations = []
+  if (locType === 'province') {
+    // 시도 하위: 시군구(city)
+    subLocations = REGIONS
+      .filter(r => r.type === 'city' && r.province === location)
+      .map(r => r.city)
+  } else if (locType === 'city') {
+    // 시군구 하위: 읍면동(district)
+    subLocations = REGIONS
+      .filter(r => r.type === 'district' && r.city === location)
+      .map(r => r.district)
+  }
+
+  // 하위 지역이 없을 경우, 최소한의 더미 목록 제공 (개발 편의)
+  if (!subLocations || subLocations.length === 0) {
+    subLocations = ['지역A', '지역B', '지역C', '지역D', '지역E']
+  }
 
   // 결함 유형별 기본 가중치
   const categoryWeights = {
-    carline: 1,
-    crosswalk: 0.8,
-    blackice: 0.6,
-    pothole: 0.4,
+    CONTINUOUS: 1,
+    DASHED: 0.8,
+    ZEBRA: 0.6,
+    TEXT: 0.4,
   }
 
   // 상태별 가중치 조정
@@ -74,21 +90,21 @@ const generateRegionalStats = (location, status, startDate, endDate) => {
     incomplete: 1,
   }
 
-  const data = subLocations.slice(0, 10).map(subLocation => {
-    const list = Object.entries(categoryWeights).map(([category, weight]) => {
+  const data = subLocations.slice(0, 20).map(subLocation => {
+    const categories = Object.entries(categoryWeights).map(([category, weight]) => {
       const baseCount = Math.floor(Math.random() * 10) + 1 // 1-10
       const statusWeight = statusMultiplier[status] || 1
       const finalCount = Math.round(baseCount * weight * statusWeight)
 
       return {
         category,
-        count: Math.max(1, finalCount), // 최소 1개
+        count: Math.max(0, finalCount),
       }
     })
 
     return {
       location: subLocation,
-      list,
+      categories,
     }
   })
 
@@ -753,7 +769,7 @@ export const handlers = [
       }
 
       // 정상 응답
-      const data = generateRegionalStats(location, status, start_date, end_date)
+      const data = generateRegionalStats(loc_type, location, status, start_date, end_date)
 
       return HttpResponse.json({
         success: true,
