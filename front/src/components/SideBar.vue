@@ -23,13 +23,6 @@
         to="/map"
         value="map"
       />
-      <v-list-item
-        :active="currentRoute === '/sample'"
-        prepend-icon="mdi-star"
-        title="Sample"
-        to="/sample"
-        value="sample"
-      />
     </v-list>
   </v-navigation-drawer>
 </template>
@@ -55,9 +48,6 @@
       }
       case '/map': {
         return 'map'
-      }
-      case '/sample': {
-        return 'sample'
       }
       default: {
         return null

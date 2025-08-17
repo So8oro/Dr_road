@@ -20,6 +20,5 @@ declare module 'vue-router/auto-routes' {
   export interface RouteNamedMap {
     '/DashboardView': RouteRecordInfo<'/DashboardView', '/DashboardView', Record<never, never>, Record<never, never>>,
     '/MapView': RouteRecordInfo<'/MapView', '/MapView', Record<never, never>, Record<never, never>>,
-    '/SampleView': RouteRecordInfo<'/SampleView', '/SampleView', Record<never, never>, Record<never, never>>,
   }
 }

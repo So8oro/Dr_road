@@ -13,26 +13,23 @@
       @radius-changed="onRadiusChanged"
     >
       <template #controls>
-        <div class="panel">
-          <div class="row">
-            <label>반경(m)</label>
-            <input
-              v-model.number="radius"
-              disabled
-              min="100"
-              step="100"
-              type="number"
-            >
-            <button class="reload-btn" :disabled="loading" @click="reload">
-              <span v-if="loading" class="btn-spinner" />
-              <span>{{ loading ? '조회 중...' : '현재 반경으로 조회' }}</span>
-            </button>
-          </div>
-          <!-- 현재 모드 표시 (선택) -->
-          <div class="row" style="margin-top:6px;font-size:12px;opacity:.75">
-            <span>모드: {{ modeLabel }}</span>
-          </div>
-        </div>
+        <v-card class="panel-card" elevation="2" rounded="lg">
+          <v-card-text class="pa-3">
+            <div class="row">
+              <label>반경(m)</label>
+              <input
+                v-model.number="radius"
+                disabled
+                min="100"
+                step="100"
+                type="number"
+              >
+            </div>
+            <div class="row subtle">
+              <v-chip class="mode-chip" size="small" variant="flat">{{ modeLabel }}</v-chip>
+            </div>
+          </v-card-text>
+        </v-card>
       </template>
     </KakaoMap>
 
@@ -178,27 +175,37 @@ reload()
 </script>
 
 <style scoped>
-.page-wrap { height: calc(100vh - 64px); position: relative; }
-.panel {
-  background: rgba(255,255,255,0.95);
-  padding: 8px 10px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+.page-wrap { height: 100vh; position: relative; }
+.panel-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(255,255,255,0.35));
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
 }
-.row { display: flex; gap: 8px; align-items: center; }
-input[type="number"] { width: 110px; }
-.reload-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border: 1px solid #1976d2; background: #1976d2;
-  color: #fff; border-radius: 6px;
+.row { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.row.subtle { margin-top: 6px; font-size: 12px; opacity: .9; }
+label { color: rgba(0,0,0,0.72); font-weight: 600; }
+input[type="number"] {
+  width: 110px; text-align: right;
+  background: transparent; border: none; outline: none; padding: 0;
+  color: rgba(0,0,0,0.9); font-weight: 700; font-size: 16px;
+  font-variant-numeric: tabular-nums; letter-spacing: .2px;
 }
-.reload-btn:disabled { opacity: .7; cursor: not-allowed; }
-.btn-spinner {
-  width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.5);
-  border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite;
+/* Remove native number spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+.mode-chip {
+  background: rgba(25,118,210,0.16) !important;
+  color: #0b5cad !important;
+  border: 1px solid rgba(25,118,210,0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-weight: 600;
 }
 .loading-overlay {
-  position: absolute; inset: 64px 0 0 256px; display: flex;
+  position: absolute; inset: 0; display: flex;
   align-items: center; justify-content: center; pointer-events: none;
 }
 .overlay-spinner {

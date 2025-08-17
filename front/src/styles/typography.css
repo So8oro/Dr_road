@@ -1,0 +1,44 @@
+/* Global typography and readability improvements */
+:root {
+  --app-heading-color: #111827; /* Gray 900 */
+  --app-body-color: #1f2937;    /* Gray 800 */
+  --app-muted-color: #6b7280;   /* Gray 500 */
+}
+
+/* Base text color */
+body, .v-application { color: var(--app-body-color); }
+
+/* Headings and titles */
+.text-h4, .text-h5, .text-h6,
+.v-card-title, .v-toolbar-title {
+  color: var(--app-heading-color) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+}
+
+/* Card title vertical rhythm */
+.v-card-title { line-height: 1.35; }
+
+/* Muted helper/subtitle */
+.text-grey, .text-grey-darken-1, .text-grey-lighten-1,
+.v-card-subtitle { color: var(--app-muted-color) !important; }
+
+/* Sidebar list readability */
+.v-navigation-drawer .v-list .v-list-item-title {
+  color: var(--app-heading-color);
+  font-weight: 600;
+}
+
+/* Dashboard cards inner headings often use text-h6 */
+.dashboard-view .text-h6 { font-weight: 700; }
+
+/* Map controls: labels stronger and aligned */
+.kakao-map-root .panel-card label {
+  font-weight: 700;
+  color: var(--app-heading-color);
+}
+
+/* Improve small caption readability */
+.caption, .text-caption { letter-spacing: 0.15px; }
+
+

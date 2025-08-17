@@ -34,56 +34,44 @@
     <!-- Content -->
     <v-card v-else class="daily-statistics-card mb-6" elevation="2">
       <v-card-title class="d-flex align-center justify-space-between">
-        <span>지역당일통계</span>
-        <v-chip
-          v-if="region?.name"
-          color="primary"
-          size="small"
-          variant="outlined"
-        >
+        <span class="text-h6">지역당일통계</span>
+        <v-chip v-if="region?.name" color="primary" size="small" variant="tonal">
           {{ region.name }}
         </v-chip>
       </v-card-title>
-
       <v-card-text class="pa-6">
-        <!-- Statistics Grid -->
-        <v-row class="statistics-grid">
-          <!-- New Issues -->
+        <v-row class="statistics-grid" no-gutters>
           <v-col cols="12" md="4">
             <div class="stat-item text-center">
-              <v-icon class="stat-icon mb-2" color="info" size="32">
-                mdi-plus-circle
-              </v-icon>
-              <h3 class="text-h4 font-weight-bold text-info">
-                {{ statistics?.new || 0 }}
-              </h3>
-              <p class="text-subtitle-1 text-grey">신규 이슈</p>
+              <v-icon class="stat-icon mb-2" color="info" size="28">mdi-plus-circle</v-icon>
+              <h3 class="text-h4 font-weight-bold text-info mb-1">{{ statistics?.new || 0 }}</h3>
+              <p class="text-body-2 text-medium-emphasis">신규 이슈</p>
             </div>
           </v-col>
 
           <!-- Completed Issues -->
           <v-col cols="12" md="4">
             <div class="stat-item text-center">
-              <v-icon class="stat-icon mb-2" color="success" size="32">
+              <v-icon class="stat-icon mb-2" color="success" size="28">
                 mdi-check-circle
               </v-icon>
-              <h3 class="text-h4 font-weight-bold text-success">
+              <h3 class="text-h4 font-weight-bold text-success mb-1">
                 {{ statistics?.completed || 0 }}
               </h3>
-              <p class="text-subtitle-1 text-grey">완료</p>
+              <p class="text-body-2 text-medium-emphasis">완료</p>
             </div>
           </v-col>
 
           <!-- Pending Issues -->
           <v-col cols="12" md="4">
             <div class="stat-item text-center">
-              <v-icon class="stat-icon mb-2" color="warning" size="32">
+              <v-icon class="stat-icon mb-2" color="warning" size="28">
                 mdi-clock-outline
               </v-icon>
-              <h3 class="text-h4 font-weight-bold text-warning">
+              <h3 class="text-h4 font-weight-bold text-warning mb-1">
                 {{ statistics?.pending || 0 }}
               </h3>
-              <p class="text-subtitle-1 text-grey">진행중</p>
+              <p class="text-body-2 text-medium-emphasis">진행중</p>
             </div>
           </v-col>
         </v-row>
@@ -139,31 +127,21 @@
 
 <style scoped>
 .daily-statistics-card {
-  border-radius: 16px;
-  transition: all 0.3s ease;
+  border-radius: 12px;
 }
 
-.daily-statistics-card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-.statistics-grid {
-  margin: 0;
-}
+.statistics-grid { margin: 0; }
 
 .stat-item {
   padding: 16px;
   border-radius: 12px;
   background: rgb(var(--v-theme-surface-variant));
-  transition: transform 0.2s ease;
 }
 
-.stat-item:hover {
-  transform: translateY(-2px);
-}
+.stat-icon { opacity: .9; }
 
-.stat-icon {
-  opacity: 0.8;
+@media (max-width: 600px) {
+  .stat-item { padding: 12px; }
 }
 
 .summary-section {

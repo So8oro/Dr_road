@@ -12,28 +12,31 @@
   <div class="period-statistics">
     <!-- Loading State -->
     <div v-if="store.loading">
-      <h3>기간 누적 통계</h3>
+      <h3 v-if="showTitle">기간 누적 통계</h3>
       <p>데이터를 불러오는 중...</p>
     </div>
 
     <!-- Error State -->
     <div v-else-if="store.error">
-      <h3>기간 누적 통계</h3>
+      <h3 v-if="showTitle">기간 누적 통계</h3>
       <p>오류: {{ store.error }}</p>
     </div>
 
     <!-- Main Content -->
     <div v-else>
-      <h3>기간 누적 통계</h3>
+      <h3 v-if="showTitle">기간 누적 통계</h3>
 
       <!-- Filter Controls -->
       <FilterControls
         ref="filterControlsRef"
         v-model="store.filters"
         :filters="filterConfig"
+        :force-single-row="true"
         :loading="store.loading"
         @filter-change="handleFilterChange"
       />
+      <!-- reserve space so this card matches the two-row filter height of the chart card -->
+      <div aria-hidden="true" class="filters-spacer" />
 
       <!-- Request Info -->
       <!-- <div>
@@ -46,10 +49,10 @@
         <!-- <h4>응답 데이터:</h4> -->
 
         <!-- Chart Visualization -->
-        <div style="margin-bottom: 20px;">
-          <div style="max-width: 800px; margin: 0 auto; min-height: 400px; position: relative;">
+        <div class="chart-flex">
+          <div class="chart-box">
             <!-- Loading State for Chart -->
-            <div v-if="store.loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
+            <div v-if="store.loading" class="chart-center">
               <div style="margin-bottom: 16px;">
                 <svg style="animation: spin 1s linear infinite; width: 40px; height: 40px;" viewBox="0 0 24 24">
                   <circle
@@ -81,7 +84,7 @@
             </div>
 
             <!-- Error State for Chart -->
-            <div v-else-if="store.error" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
+            <div v-else-if="store.error" class="chart-center text-muted">
               <div style="margin-bottom: 16px; font-size: 48px;">📊</div>
               <p style="margin: 0;">차트를 불러올 수 없습니다</p>
               <p style="margin: 4px 0 0 0; font-size: 14px;">{{ store.error }}</p>
@@ -91,7 +94,7 @@
             <canvas v-else-if="store.chartData.length > 0" ref="chartCanvas" />
 
             <!-- No Data State -->
-            <div v-else style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
+            <div v-else class="chart-center text-muted">
               <div style="margin-bottom: 16px; font-size: 48px;">📈</div>
               <p style="margin: 0;">표시할 데이터가 없습니다</p>
             </div>
@@ -147,6 +150,7 @@
   import FilterControls from '@/components/common/FilterControls.vue'
   import { usePeriodStatsStore } from '@/stores/periodStats'
   import { generateOptionsByUnit, getDefaultValueByUnit } from '@/utils/dateFilterOptions'
+  defineProps({ showTitle: { type: Boolean, default: true } })
 
   // Chart.js 컴포넌트 등록
   Chart.register(
@@ -271,15 +275,25 @@
       options: {
         responsive: true,
         maintainAspectRatio: true,
+        animation: { duration: 300 },
+        elements: { point: { radius: 3, hoverRadius: 5 } },
         plugins: {
           legend: {
-            position: 'top',
+            position: 'bottom',
+            align: 'start',
             labels: {
-              padding: 20,
+              padding: 12,
               usePointStyle: true,
+              boxWidth: 10,
+              boxHeight: 10,
+              color: '#4B5563',
+              font: { size: 12, weight: '600' },
             },
           },
           tooltip: {
+            backgroundColor: 'rgba(17,24,39,.9)',
+            padding: 10,
+            displayColors: false,
             mode: 'index',
             intersect: false,
             callbacks: {
@@ -293,38 +307,24 @@
               },
             },
           },
-          filler: {
-            propagate: false,
-          },
+          filler: { propagate: false },
         },
         scales: {
           x: {
             display: true,
-            title: {
-              display: true,
-              text: '날짜',
-            },
-            grid: {
-              display: false,
-            },
+            title: { display: true, text: '날짜', color: '#374151', font: { weight: '600' } },
+            grid: { display: false },
+            ticks: { color: '#6B7280' },
           },
           y: {
             display: true,
-            title: {
-              display: true,
-              text: '누적 건수',
-            },
+            title: { display: true, text: '누적 건수', color: '#374151', font: { weight: '600' } },
             beginAtZero: true,
-            grid: {
-              color: 'rgba(0, 0, 0, 0.1)',
-            },
+            grid: { color: 'rgba(148,163,184,.25)', drawBorder: false },
+            ticks: { color: '#6B7280' },
           },
         },
-        interaction: {
-          mode: 'nearest',
-          axis: 'x',
-          intersect: false,
-        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
       },
     })
   }
@@ -380,4 +380,10 @@
       transform: rotate(360deg);
     }
   }
+  .chart-flex { margin-bottom: 0; display: flex; flex: 1 1 auto; }
+  .chart-box { max-width: 800px; margin: 0 auto; min-height: 420px; position: relative; flex: 1 1 auto; }
+  .chart-center { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 420px; }
+  .text-muted { color: #666; }
+  /* height of one filter row to visually align with DefectTypeChart two-row filters */
+  .filters-spacer { height: 56px; }
 </style>

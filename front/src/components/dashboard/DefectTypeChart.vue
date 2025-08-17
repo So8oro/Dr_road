@@ -11,25 +11,34 @@
   <div class="defect-type-chart">
     <!-- Loading State -->
     <div v-if="store.loading">
-      <h3>결함 유형별 통계</h3>
+      <h3 v-if="showTitle">결함 유형별 통계</h3>
       <p>데이터를 불러오는 중...</p>
     </div>
 
     <!-- Error State -->
     <div v-else-if="store.error">
-      <h3>결함 유형별 통계</h3>
+      <h3 v-if="showTitle">결함 유형별 통계</h3>
       <p>오류: {{ store.error }}</p>
     </div>
 
     <!-- Main Content -->
     <div v-else>
-      <h3>결함 유형별 통계</h3>
+      <h3 v-if="showTitle">결함 유형별 통계</h3>
 
-      <!-- Filter Controls -->
+      <!-- Filter Controls: Row 1 (Status | Unit) -->
       <FilterControls
         ref="filterControlsRef"
         v-model="store.filters"
-        :filters="filterConfig"
+        :filters="filterConfigTop"
+        :force-single-row="true"
+        :loading="store.loading"
+        @filter-change="handleFilterChange"
+      />
+
+      <!-- Filter Controls: Row 2 (Value full width) -->
+      <FilterControls
+        v-model="store.filters"
+        :filters="filterConfigBottom"
         :loading="store.loading"
         @filter-change="handleFilterChange"
       />
@@ -45,10 +54,10 @@
         <!-- <h4>응답 데이터:</h4> -->
 
         <!-- Chart Visualization -->
-        <div style="margin-bottom: 20px;">
-          <div style="max-width: 500px; margin: 0 auto; min-height: 300px; position: relative;">
+        <div class="chart-flex">
+          <div class="chart-box">
             <!-- Loading State for Chart -->
-            <div v-if="store.loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px;">
+            <div v-if="store.loading" class="chart-center">
               <div style="margin-bottom: 16px;">
                 <svg style="animation: spin 1s linear infinite; width: 40px; height: 40px;" viewBox="0 0 24 24">
                   <circle
@@ -80,7 +89,7 @@
             </div>
 
             <!-- Error State for Chart -->
-            <div v-else-if="store.error" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; color: #666;">
+            <div v-else-if="store.error" class="chart-center text-muted">
               <div style="margin-bottom: 16px; font-size: 48px;">📊</div>
               <p style="margin: 0;">차트를 불러올 수 없습니다</p>
               <p style="margin: 4px 0 0 0; font-size: 14px;">{{ store.error }}</p>
@@ -90,7 +99,7 @@
             <canvas v-else-if="store.chartData.length > 0" ref="chartCanvas" />
 
             <!-- No Data State -->
-            <div v-else style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; color: #666;">
+            <div v-else class="chart-center text-muted">
               <div style="margin-bottom: 16px; font-size: 48px;">📈</div>
               <p style="margin: 0;">표시할 데이터가 없습니다</p>
             </div>
@@ -139,6 +148,7 @@
   import FilterControls from '@/components/common/FilterControls.vue'
   import { useDefectChartStore } from '@/stores/defectChart'
   import { generateOptionsByUnit, getDefaultValueByUnit } from '@/utils/dateFilterOptions'
+  defineProps({ showTitle: { type: Boolean, default: true } })
 
   // Chart.js 컴포넌트 등록
   Chart.register(ArcElement, DoughnutController, Legend, Tooltip)
@@ -167,8 +177,8 @@
     '#FFCE56', // Light Yellow
   ]
 
-  // Filter configuration
-  const filterConfig = computed(() => [
+  // Filter configurations split into two rows for layout control
+  const filterConfigTop = computed(() => [
     {
       key: 'status',
       label: '상태',
@@ -180,7 +190,9 @@
       defaultValue: 'incomplete',
       prependIcon: 'mdi-format-list-bulleted-type',
       cols: 12,
-      sm: 4,
+      sm: 6,
+      md: 6,
+      lg: 6,
     },
     {
       key: 'unit',
@@ -194,19 +206,25 @@
       defaultValue: 'monthly',
       prependIcon: 'mdi-calendar-range',
       cols: 12,
-      sm: 4,
-      cascadeTarget: 'value', // unit 변경시 value 드롭다운 자동 펼침
+      sm: 6,
+      md: 6,
+      lg: 6,
+      cascadeTarget: 'value',
     },
+  ])
+
+  const filterConfigBottom = computed(() => [
     {
       key: 'value',
       label: '세부 기간',
-      ref: 'valueSelect', // cascade를 위한 ref
+      ref: 'valueSelect',
       items: () => generateOptionsByUnit(store.filters.unit),
       defaultValue: getDefaultValueByUnit('monthly'),
       prependIcon: 'mdi-calendar',
       cols: 12,
-      sm: 4,
-      // 일간일 때는 날짜 선택기 표시
+      sm: 12,
+      md: 12,
+      lg: 12,
       customComponent: store.filters.unit === 'daily' ? 'date-picker' : null,
     },
   ])
@@ -336,4 +354,16 @@
       transform: rotate(360deg);
     }
   }
+  .chart-flex {
+    margin-bottom: 0;
+    display: flex;
+    flex: 1 1 auto;
+  }
+  .chart-box {
+    max-width: 560px; margin: 0 auto; min-height: 420px; position: relative; flex: 1 1 auto;
+  }
+  .chart-center {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 420px;
+  }
+  .text-muted { color: #666; }
 </style>

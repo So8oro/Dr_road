@@ -17,7 +17,7 @@
 
 <template>
   <div class="filter-controls">
-    <v-row>
+    <v-row :class="['g-4', { 'no-wrap-desktop': forceSingleRow }]" align="center" no-gutters>
       <v-col
         v-for="filter in filterList"
         :key="filter.key"
@@ -26,6 +26,7 @@
         :lg="filter.lg"
         :md="filter.md"
         :sm="filter.sm || 4"
+        class="filter-col"
       >
         <!-- 일간 선택시 날짜 선택기 -->
         <v-text-field
@@ -56,10 +57,13 @@
           :item-value="filter.itemValue || 'value'"
           :items="getItems(filter)"
           :label="filter.label"
+          :menu-props="{ maxHeight: 360 }"
           :model-value="props.modelValue[filter.key]"
           :multiple="filter.multiple"
           :placeholder="filter.placeholder"
           :variant="filter.variant || 'outlined'"
+          class="filter-select"
+          hide-details="auto"
           @update:model-value="handleFilterChange(filter.key, $event)"
         >
           <!-- Custom prepend icon slot -->
@@ -108,6 +112,10 @@
     modelValue: {
       type: Object,
       default: () => ({}),
+    },
+    forceSingleRow: {
+      type: Boolean,
+      default: false,
     },
   })
 
@@ -178,13 +186,79 @@
 .filter-controls {
   background: rgb(var(--v-theme-surface-variant));
   border-radius: 12px;
-  padding: 16px;
+  padding: 12px 14px; /* reduce vertical, slightly increase horizontal */
   transition: all 0.3s ease;
 }
-
-.filter-controls:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+/* Force single-row on desktop for screens that request it */
+@media (min-width: 960px) {
+  .no-wrap-desktop {
+    flex-wrap: nowrap;
+  }
+  .no-wrap-desktop > :deep(.v-col),
+  .no-wrap-desktop > .filter-col {
+    flex: 1 1 0;
+    min-width: 0; /* allow inputs to shrink and stay within the card */
+    max-width: none;
+  }
+  /* Ensure inputs shrink within their columns and never force overflow */
+  .no-wrap-desktop :deep(.v-input),
+  .no-wrap-desktop :deep(.v-field),
+  .no-wrap-desktop :deep(.v-select) {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .no-wrap-desktop :deep(.v-field__input) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
+
+/* Ensure select input text doesn't clip and has enough width */
+.filter-select :deep(.v-field__input) {
+  min-height: 40px;
+}
+
+.filter-select :deep(.v-select__selection-text) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* prevent long labels from pushing outside card */
+.filter-select :deep(.v-field) {
+  width: 100%;
+  max-width: 100%;
+}
+
+.filter-select :deep(.v-select) {
+  width: 100%;
+}
+
+/* Tighten column padding to fit three selects in a card */
+.filter-col { padding: 2px 10px; }
+
+/* vertical breathing room for each select */
+.filter-select { margin-bottom: 0; }
+
+/* Control row/column gaps globally for dropdown grids */
+.filter-controls :deep(.v-row) {
+  row-gap: 6px !important; /* smaller vertical spacing */
+  column-gap: 20px !important; /* roomier horizontal spacing */
+}
+
+/* Wider selects on large screens */
+@media (min-width: 1280px) {
+  [data-filter-key="status"],
+  [data-filter-key="unit"],
+  [data-filter-key="value"] {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+}
+
+/* Remove hover shadows to reduce visual noise */
 
 /* 로딩 상태 스타일 */
 .v-select:disabled {

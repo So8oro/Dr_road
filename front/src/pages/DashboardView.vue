@@ -8,60 +8,98 @@
 <template>
   <div class="dashboard-view">
     <!-- Region Search Component -->
-    <RegionSearch
-      :error="error"
-      :loading="loading"
-      @region-change="handleRegionChange"
-    />
-
-    <!-- Dashboard Content Sections -->
-    <div v-if="hasData" class="dashboard-content">
-      <!-- Daily Statistics Section -->
-      <DailyStatistics
-        :error="statisticsError"
-        :loading="statisticsLoading"
-        :region="appStore.selectedRegion"
-        :statistics="currentStatus"
+    <v-container fluid class="pa-0">
+      <RegionSearch
+        :error="error"
+        :loading="loading"
+        @region-change="handleRegionChange"
       />
 
-      <!-- Defect Type Chart Section -->
-      <DefectTypeChart
-        :defect-data="defectTypeStats"
-        :error="statisticsError"
-        :loading="statisticsLoading"
-        :selected-region="appStore.selectedRegion"
-        @status-change="handleDefectStatusChange"
-      />
+      <!-- Dashboard Content Sections -->
+      <div v-if="hasData" class="dashboard-content">
+        <v-row class="g-6 align-stretch">
+          <!-- KPI Card -->
+          <v-col cols="12">
+            <DailyStatistics
+              :error="statisticsError"
+              :loading="statisticsLoading"
+              :region="appStore.selectedRegion"
+              :statistics="currentStatus"
+            />
+          </v-col>
 
-      <!-- Period Statistics Section -->
-      <PeriodStatistics />
+          <!-- Left column: line charts -->
+          <v-col cols="12" lg="8" class="d-flex">
+            <v-card class="equal-height-card w-100">
+              <v-card-title class="d-flex align-center justify-space-between">
+                <span class="text-h6">기간 누적 통계</span>
+              </v-card-title>
+              <v-card-text>
+                <PeriodStatistics :show-title="false" />
+              </v-card-text>
+            </v-card>
+          </v-col>
 
-      <!-- Daily New/Complete Statistics Section -->
-      <DailyNewCompleteStats />
+          <!-- Right column: pie only -->
+          <v-col cols="12" lg="4" class="d-flex">
+            <v-card class="equal-height-card w-100">
+              <v-card-title class="d-flex align-center justify-space-between">
+                <span class="text-h6">결함 유형 통계</span>
+              </v-card-title>
+              <v-card-text>
+                <DefectTypeChart
+                  :show-title="false"
+                  :defect-data="defectTypeStats"
+                  :error="statisticsError"
+                  :loading="statisticsLoading"
+                  :selected-region="appStore.selectedRegion"
+                  @status-change="handleDefectStatusChange"
+                />
+              </v-card-text>
+            </v-card>
+          </v-col>
 
-      <!-- Regional Statistics Section -->
-      <RegionalStats />
+          <!-- Full width rows for wide axes -->
+          <v-col cols="12">
+            <v-card>
+              <v-card-title class="d-flex align-center justify-space-between">
+                <span class="text-h6">일별 신규/완료 통계</span>
+              </v-card-title>
+              <v-card-text>
+                <DailyNewCompleteStats :show-title="false" />
+              </v-card-text>
+            </v-card>
+          </v-col>
 
-      <!-- Future Dashboard Sections -->
-      <!-- TODO: Add more dashboard components here -->
-      <!-- - Analytics Component -->
-      <!-- - Reports Component -->
-    </div>
+          <!-- Move Regional Stats to very bottom -->
+          <v-col cols="12">
+            <v-card>
+              <v-card-title class="d-flex align-center justify-space-between">
+                <span class="text-h6">지역별 통계</span>
+              </v-card-title>
+              <v-card-text>
+                <RegionalStats :show-title="false" />
+              </v-card-text>
+            </v-card>
+          </v-col>
+        </v-row>
+      </div>
 
-    <!-- No Data State -->
-    <div v-else-if="!loading" class="no-data-state">
-      <v-card>
-        <v-card-text class="text-center pa-8">
-          <v-icon class="mb-4" color="grey-lighten-1" size="64">
-            mdi-chart-line
-          </v-icon>
-          <h3 class="text-h5 mb-2">데이터가 없습니다</h3>
-          <p class="text-body-1 text-grey">
-            선택한 지역의 데이터를 불러올 수 없습니다.
-          </p>
-        </v-card-text>
-      </v-card>
-    </div>
+      <!-- No Data State -->
+      <div v-else-if="!loading" class="no-data-state">
+        <v-card>
+          <v-card-text class="text-center pa-8">
+            <v-icon class="mb-4" color="grey-lighten-1" size="64">
+              mdi-chart-line
+            </v-icon>
+            <h3 class="text-h5 mb-2">데이터가 없습니다</h3>
+            <p class="text-body-1 text-grey">
+              선택한 지역의 데이터를 불러올 수 없습니다.
+            </p>
+          </v-card-text>
+        </v-card>
+      </div>
+    </v-container>
   </div>
 </template>
 
@@ -127,15 +165,20 @@
 </script>
 
 <style scoped>
-.dashboard-view {
-  padding: 24px;
-}
+.dashboard-view { padding: 16px; }
+.dashboard-content { margin-top: 16px; }
+.no-data-state { margin-top: 32px; }
 
-.dashboard-content {
-  margin-top: 24px;
+/* Make two top cards (PeriodStatistics and DefectTypeChart) equal height */
+.equal-height-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
-
-.no-data-state {
-  margin-top: 48px;
+.equal-height-card :deep(.v-card-title) { min-height: 52px; }
+.equal-height-card :deep(.v-card-text) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 </style>

@@ -18,6 +18,7 @@ import App from './App.vue'
 
 // Styles
 import 'unfonts.css'
+import '@/styles/typography.css'
 
 // MSW 시작 및 앱 마운트
 const startApp = async () => {

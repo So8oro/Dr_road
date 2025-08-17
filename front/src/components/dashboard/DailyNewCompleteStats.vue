@@ -12,25 +12,26 @@
   <div class="daily-new-complete-stats">
     <!-- Loading State -->
     <div v-if="store.loading">
-      <h3>일별 신규/완료 통계</h3>
+      <h3 v-if="showTitle">일별 신규/완료 통계</h3>
       <p>데이터를 불러오는 중...</p>
     </div>
 
     <!-- Error State -->
     <div v-else-if="store.error">
-      <h3>일별 신규/완료 통계</h3>
+      <h3 v-if="showTitle">일별 신규/완료 통계</h3>
       <p>오류: {{ store.error }}</p>
     </div>
 
     <!-- Main Content -->
     <div v-else>
-      <h3>일별 신규/완료 통계</h3>
+      <h3 v-if="showTitle">일별 신규/완료 통계</h3>
 
       <!-- Filter Controls -->
       <FilterControls
         ref="filterControlsRef"
         v-model="store.filters"
         :filters="filterConfig"
+        :force-single-row="true"
         :loading="store.loading"
         @filter-change="handleFilterChange"
       />
@@ -47,7 +48,7 @@
 
         <!-- Chart Visualization -->
         <div style="margin-bottom: 20px;">
-          <div style="max-width: 800px; margin: 0 auto; min-height: 400px; position: relative;">
+          <div style="max-width: 1200px; margin: 0 auto; min-height: 420px; position: relative;">
             <!-- Loading State for Chart -->
             <div v-if="store.loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
               <div style="margin-bottom: 16px;">
@@ -146,6 +147,7 @@
   import FilterControls from '@/components/common/FilterControls.vue'
   import { useDailyStatsStore } from '@/stores/dailyStats'
   import { generateOptionsByUnit, getDefaultValueByUnit } from '@/utils/dateFilterOptions'
+  defineProps({ showTitle: { type: Boolean, default: true } })
 
   // Chart.js 컴포넌트 등록
   Chart.register(
@@ -269,15 +271,25 @@
       options: {
         responsive: true,
         maintainAspectRatio: true,
+        animation: { duration: 300 },
+        elements: { point: { radius: 3, hoverRadius: 5 } },
         plugins: {
           legend: {
-            position: 'top',
+            position: 'bottom',
+            align: 'start',
             labels: {
-              padding: 20,
+              padding: 12,
               usePointStyle: true,
+              boxWidth: 10,
+              boxHeight: 10,
+              color: '#4B5563',
+              font: { size: 12, weight: '600' },
             },
           },
           tooltip: {
+            backgroundColor: 'rgba(17,24,39,.9)',
+            padding: 10,
+            displayColors: false,
             mode: 'index',
             intersect: false,
             callbacks: {
@@ -295,31 +307,19 @@
         scales: {
           x: {
             display: true,
-            title: {
-              display: true,
-              text: '날짜',
-            },
-            grid: {
-              display: false,
-            },
+            title: { display: true, text: '날짜', color: '#374151', font: { weight: '600' } },
+            grid: { display: false },
+            ticks: { color: '#6B7280' },
           },
           y: {
             display: true,
-            title: {
-              display: true,
-              text: '건수',
-            },
+            title: { display: true, text: '건수', color: '#374151', font: { weight: '600' } },
             beginAtZero: true,
-            grid: {
-              color: 'rgba(0, 0, 0, 0.1)',
-            },
+            grid: { color: 'rgba(148,163,184,.25)', drawBorder: false },
+            ticks: { color: '#6B7280' },
           },
         },
-        interaction: {
-          mode: 'nearest',
-          axis: 'x',
-          intersect: false,
-        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
       },
     })
   }

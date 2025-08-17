@@ -12,19 +12,19 @@
   <div class="regional-stats">
     <!-- Loading State -->
     <div v-if="store.loading">
-      <h3>지역별 통계</h3>
+      <h3 v-if="showTitle">지역별 통계</h3>
       <p>데이터를 불러오는 중...</p>
     </div>
 
     <!-- Error State -->
     <div v-else-if="store.error">
-      <h3>지역별 통계</h3>
+      <h3 v-if="showTitle">지역별 통계</h3>
       <p>오류: {{ store.error }}</p>
     </div>
 
     <!-- Main Content -->
     <div v-else>
-      <!-- <h3>지역별 통계</h3> -->
+      <h3 v-if="showTitle">지역별 통계</h3>
 
       <!-- District Type Message -->
       <div v-if="store.isDistrictType" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #666;">
@@ -40,6 +40,7 @@
           ref="filterControlsRef"
           v-model="store.filters"
           :filters="filterConfig"
+          :force-single-row="true"
           :loading="store.loading"
           @filter-change="handleFilterChange"
         />
@@ -56,7 +57,7 @@
 
           <!-- Chart Visualization -->
           <div style="margin-bottom: 20px;">
-            <div style="max-width: 800px; margin: 0 auto; min-height: 400px; position: relative;">
+            <div style="max-width: 1200px; margin: 0 auto; min-height: 420px; position: relative;">
               <!-- Loading State for Chart -->
               <div v-if="store.loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
                 <div style="margin-bottom: 16px;">
@@ -159,6 +160,7 @@
   import FilterControls from '@/components/common/FilterControls.vue'
   import { useRegionalStatsStore } from '@/stores/regionalStats'
   import { generateOptionsByUnit, getDefaultValueByUnit } from '@/utils/dateFilterOptions'
+  defineProps({ showTitle: { type: Boolean, default: true } })
 
   // Chart.js 컴포넌트 등록
   Chart.register(
@@ -274,15 +276,25 @@
         options: {
           responsive: true,
           maintainAspectRatio: true,
+          animation: { duration: 300 },
+          elements: { bar: { borderRadius: 4, borderWidth: 0 } },
           plugins: {
             legend: {
-              position: 'top',
+              position: 'bottom',
+              align: 'start',
               labels: {
-                padding: 20,
+                padding: 12,
                 usePointStyle: true,
+                boxWidth: 10,
+                boxHeight: 10,
+                color: '#4B5563',
+                font: { size: 12, weight: '600' },
               },
             },
             tooltip: {
+              backgroundColor: 'rgba(17,24,39,.9)',
+              padding: 10,
+              displayColors: false,
               mode: 'index',
               intersect: false,
               callbacks: {
@@ -299,28 +311,20 @@
           },
           scales: {
             x: {
-              stacked: true, // Chart.js 공식 문서 패턴
-              display: true,
-              title: {
-                display: true,
-                text: '지역',
-              },
+              stacked: true,
+              grid: { display: false, drawBorder: false },
+              ticks: { maxRotation: 0, autoSkip: true, color: '#6B7280', font: { size: 12, weight: '600' } },
+              title: { display: true, text: '지역', color: '#374151', font: { weight: '600' } },
             },
             y: {
-              stacked: true, // Chart.js 공식 문서 패턴
-              display: true,
-              title: {
-                display: true,
-                text: '건수',
-              },
+              stacked: true,
               beginAtZero: true,
+              grid: { color: 'rgba(148,163,184,.25)', drawBorder: false },
+              ticks: { color: '#6B7280', font: { size: 12 } },
+              title: { display: true, text: '건수', color: '#374151', font: { weight: '600' } },
             },
           },
-          interaction: {
-            mode: 'nearest',
-            axis: 'x',
-            intersect: false,
-          },
+          interaction: { mode: 'nearest', axis: 'x', intersect: false },
         },
       })
     } catch (error) {
