@@ -1,0 +1,5 @@
+1. 백엔드는 docker-compose.yml 실행시키시면 됩니다. 
+
+2. 프론트 .env파일
+VITE_KAKAO_MAP_APP_KEY=1ce3f1770de7dc110242b8941a0e1079
+VITE_API_BASE_URL=http://i13a104.p.ssafy.io:8080/api
