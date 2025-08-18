@@ -22,7 +22,7 @@ public interface DailyStatRepository extends JpaRepository<Carline, Long> {
         d.date AS date,
         (
             SELECT COUNT(*) FROM carline c1
-            WHERE DATE(c1.found_at) = d.date
+            WHERE c1.found_at >= d.date AND c1.found_at < DATE_ADD(d.date, INTERVAL 1 DAY)
               AND (
                   (:locType = 'province' AND c1.province = :location) OR
                   (:locType = 'city' AND c1.city = :location) OR
@@ -31,7 +31,9 @@ public interface DailyStatRepository extends JpaRepository<Carline, Long> {
         ) AS newCount,
         (
             SELECT COUNT(*) FROM carline c2
-            WHERE DATE(c2.repaired_at) = d.date
+            WHERE c2.is_repaired = true
+              AND c2.repaired_at >= d.date
+              AND c2.repaired_at < DATE_ADD(d.date, INTERVAL 1 DAY)
               AND (
                   (:locType = 'province' AND c2.province = :location) OR
                   (:locType = 'city' AND c2.city = :location) OR

@@ -1,4 +1,4 @@
-package com.ssafy.carline.dataLookup.dto.request;
+package com.ssafy.carline.dataLookup.dto.response;
 
 public record CategoryDto (
     String category,

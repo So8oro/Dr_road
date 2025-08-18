@@ -1,7 +1,7 @@
 package com.ssafy.carline.dataLookup.dto.response;
 
 public interface RegionalStatDto {
-    String getLocation();
+    String getRegion();
     String getCategory();
     Integer getCount();
 }

@@ -36,20 +36,20 @@ public class CarlineService {
     @Transactional
     public void receiveCarline(MultipartFile img, EmbedRequestDto requestDto) throws IOException {
 
-        // 이미지 유무
-        if (img == null || img.isEmpty()) {
-            throw new CustomException(ErrorCode.INVALID_IMAGE_EXCEPTION);
-        }
-        // 이미지 타입 체크 (jpg/png/gif 등)
-        String contentType = img.getContentType();
-        if (!contentType.equals("image/jpeg") && !contentType.equals("image/png")) {
-            throw new CustomException(ErrorCode.UNSUPPORTED_IMAGE_TYPE_EXCEPTION);
-        }
-        // 이미지 용량 체크 (예: 5MB 이하)
-        long maxSize = 5 * 1024 * 1024;
-        if (img.getSize() > maxSize) {
-            throw new CustomException(ErrorCode.IMAGE_TOO_LARGE_EXCEPTION);
-        }
+//        // 이미지 유무
+//        if (img == null || img.isEmpty()) {
+//            throw new CustomException(ErrorCode.INVALID_IMAGE_EXCEPTION);
+//        }
+//        // 이미지 타입 체크 (jpg/png/gif 등)
+//        String contentType = img.getContentType();
+//        if (!contentType.equals("image/jpeg") && !contentType.equals("image/png")) {
+//            throw new CustomException(ErrorCode.UNSUPPORTED_IMAGE_TYPE_EXCEPTION);
+//        }
+//        // 이미지 용량 체크 (예: 5MB 이하)
+//        long maxSize = 5 * 1024 * 1024;
+//        if (img.getSize() > maxSize) {
+//            throw new CustomException(ErrorCode.IMAGE_TOO_LARGE_EXCEPTION);
+//        }
 
         log.info("[차선 데이터 수신] 이미지 이름: {}, box 개수: {}", img.getOriginalFilename(), requestDto.box().size());
         BoxDto maxDmgPercBox = maxBox(requestDto.box());
@@ -124,8 +124,8 @@ public class CarlineService {
             String[] split = latlon.split(",");
             double lat = Double.parseDouble(split[0]);
             double lon = Double.parseDouble(split[1]);
-            if (isWithinRange(centerLat, centerLon, lat, lon, 0.001)) {
-                log.debug("[중복] 기존 좌표와 100m 이내: ({},{} <-> {},{})", centerLat, centerLon, lat, lon);
+            if (isWithinRange(centerLat, centerLon, lat, lon, 0.00001)) {
+                log.debug("[중복] 기존 좌표와 1m 이내: ({},{} <-> {},{})", centerLat, centerLon, lat, lon);
                 duplicated = true;
                 break;
             }
